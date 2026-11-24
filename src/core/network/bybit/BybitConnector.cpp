@@ -333,6 +333,7 @@ void BybitConnector::fetchAvailableSymbols()
 				{
 					syncCtx->accumulateSymbols.append({ symbol, marketType });
 				}
+				syncCtx->accumulateTickSizes.insert(ByBitParser::parseInstrumentTickSizes(raw));
 			}
 			syncCtx->pendingRequests--;
 			if (syncCtx->pendingRequests == 0)

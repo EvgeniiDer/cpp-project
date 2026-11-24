@@ -1,0 +1,319 @@
+<title>Карта рыночных данных</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Раскладка: слева направо идёт путь данных (сеть, шина, сбор, анализ, файлы); пронумерованные шаги внизу повторяют порядок стрелок */
+  :root {
+    --bg: #f5f6f7;
+    --surface: #ffffff;
+    --fg: #1b2226;
+    --muted: #5d6a71;
+    --line: #c9d1d5;
+    --flow: #0f766e;
+    --flow-soft: #dff2ef;
+    --file: #a8570c;
+    --file-soft: #fbeedb;
+    --bus-soft: #e8edf0;
+    --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12171a; --surface: #1a2125; --fg: #e6ebed; --muted: #95a3aa; --line: #34424a;
+      --flow: #5fd3c6; --flow-soft: #17302d; --file: #f0b35c; --file-soft: #33260f; --bus-soft: #222c31;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12171a; --surface: #1a2125; --fg: #e6ebed; --muted: #95a3aa; --line: #34424a;
+    --flow: #5fd3c6; --flow-soft: #17302d; --file: #f0b35c; --file-soft: #33260f; --bus-soft: #222c31;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--bg); color: var(--fg); font-family: var(--font); line-height: 1.5;
+    padding-block: 28px 48px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+  h1 { font-size: 1.7rem; margin: 0 0 6px; font-weight: 600; text-wrap: balance; }
+  h2 { font-size: 1.05rem; margin: 0 0 12px; font-weight: 600; }
+  p { margin: 0; max-width: 68ch; color: var(--muted); }
+  code, .m { font-family: var(--mono); font-size: 0.86em; }
+  figure { margin: 0; }
+  figcaption { margin-top: 10px; color: var(--muted); font-size: 0.9rem; max-width: 80ch; }
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  svg { display: block; min-width: 980px; width: 100%; height: auto; color: var(--fg); }
+
+  /* элементы схемы */
+  .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; }
+  .net { fill: var(--bus-soft); stroke: var(--line); stroke-width: 1.2; }
+  .bus { fill: var(--bus-soft); stroke: var(--muted); stroke-width: 1.2; }
+  .core { fill: var(--flow-soft); stroke: var(--flow); stroke-width: 1.4; }
+  .inner { fill: var(--surface); stroke: var(--flow); stroke-width: 1; }
+  .file { fill: var(--file-soft); stroke: var(--file); stroke-width: 1.4; }
+  .t { font: 600 13px var(--font); fill: var(--fg); }
+  .s { font: 400 11px var(--font); fill: var(--muted); }
+  .mm { font: 500 10.5px var(--mono); fill: var(--fg); }
+  .lane { font: 600 10.5px var(--font); fill: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  .arr { fill: none; stroke: var(--flow); stroke-width: 1.8; marker-end: url(#head); }
+  .arr.cmd { stroke-dasharray: 5 4; }
+  .arr.out { stroke: var(--file); marker-end: url(#headf); }
+  .bd { fill: var(--flow); }
+  .bd.out { fill: var(--file); }
+  .bn { font: 600 11px var(--font); fill: #fff; text-anchor: middle; }
+  :root:not([data-theme="light"]) .bn { color: inherit; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bn { fill: #0d1214; } }
+  :root[data-theme="dark"] .bn { fill: #0d1214; }
+
+  /* список шагов */
+  ol.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 10px 28px; }
+  ol.steps li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; min-width: 0; align-items: start; }
+  .num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--flow); color: #fff; font: 600 12px var(--font); font-variant-numeric: tabular-nums; }
+  .num.out { background: var(--file); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .num { color: #0d1214; } }
+  :root[data-theme="dark"] .num { color: #0d1214; }
+  ol.steps b { font-weight: 600; }
+  ol.steps span { color: var(--muted); }
+
+  /* таблицы */
+  .tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { white-space: nowrap; }
+  td .no { color: var(--muted); }
+
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+  .three > div { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; background: var(--surface); min-width: 0; }
+  .three h3 { margin: 0 0 6px; font-size: 0.95rem; font-weight: 600; }
+  .three p { font-size: 0.9rem; }
+  .three .path { display: block; margin-top: 8px; font-family: var(--mono); font-size: 0.78rem; color: var(--file); word-break: break-all; }
+</style>
+
+<main>
+  <header>
+    <h1>Карта рыночных данных</h1>
+    <p>Как стакан и сделки Bybit доходят до файла <code>dataset_test_N.csv</code> и журнала событий. Схема описывает текущее состояние кода для BTCUSDT.</p>
+  </header>
+
+  <figure>
+    <div class="scroll">
+      <svg viewBox="0 0 1260 680" role="img" aria-label="Путь данных: Bybit присылает стакан и сделки, EventBus раздаёт их коллектору и менеджеру истории, детекторы заполняют строку признаков, экспортёр пишет CSV, журнал событий пишет свой файл.">
+        <defs>
+          <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--flow)"/></marker>
+          <marker id="headf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--file)"/></marker>
+        </defs>
+
+        <!-- подписи колонок -->
+        <text class="lane" x="10" y="28">Сеть</text>
+        <text class="lane" x="180" y="28">Коннектор</text>
+        <text class="lane" x="370" y="28">Шина</text>
+        <text class="lane" x="550" y="28">Сбор</text>
+        <text class="lane" x="800" y="28">Анализ</text>
+        <text class="lane" x="1050" y="28">Журнал</text>
+
+        <!-- сеть -->
+        <rect class="net" x="10" y="70" width="130" height="80" rx="6"/>
+        <text class="t" x="75" y="98" text-anchor="middle">Bybit WebSocket</text>
+        <text class="s" x="75" y="116" text-anchor="middle">orderbook.50</text>
+        <text class="s" x="75" y="131" text-anchor="middle">publicTrade</text>
+
+        <rect class="net" x="10" y="340" width="130" height="80" rx="6"/>
+        <text class="t" x="75" y="368" text-anchor="middle">Bybit REST</text>
+        <text class="s" x="75" y="386" text-anchor="middle">instruments-info</text>
+        <text class="s" x="75" y="401" text-anchor="middle">шаг цены</text>
+
+        <!-- коннектор -->
+        <rect class="box" x="180" y="50" width="150" height="400" rx="6"/>
+        <text class="t" x="255" y="82" text-anchor="middle">BybitConnector</text>
+        <text class="s" x="255" y="102" text-anchor="middle">WebSocket-пулы</text>
+        <text class="s" x="255" y="117" text-anchor="middle">REST-запросы</text>
+        <text class="t" x="255" y="160" text-anchor="middle">ByBitParser</text>
+        <text class="s" x="255" y="180" text-anchor="middle">разбор JSON в стакан,</text>
+        <text class="s" x="255" y="195" text-anchor="middle">сделки, шаги цены</text>
+
+        <!-- шина -->
+        <rect class="bus" x="370" y="50" width="130" height="400" rx="6"/>
+        <text class="t" x="435" y="82" text-anchor="middle">EventBus</text>
+        <text class="s" x="435" y="100" text-anchor="middle">сигналы Qt</text>
+        <text class="mm" x="435" y="140" text-anchor="middle">orderBook</text>
+        <text class="mm" x="435" y="154" text-anchor="middle">Received</text>
+        <text class="mm" x="435" y="186" text-anchor="middle">tradeReceived</text>
+        <text class="mm" x="435" y="218" text-anchor="middle">instrumentTick</text>
+        <text class="mm" x="435" y="232" text-anchor="middle">SizesLoaded</text>
+
+        <!-- менеджер данных -->
+        <rect class="box" x="550" y="40" width="200" height="90" rx="6"/>
+        <text class="t" x="650" y="68" text-anchor="middle">MarketDataManager</text>
+        <text class="s" x="650" y="87" text-anchor="middle">кэш символов и шагов цены,</text>
+        <text class="s" x="650" y="102" text-anchor="middle">подписка на потоки</text>
+
+        <!-- коллектор -->
+        <rect class="core" x="550" y="190" width="200" height="150" rx="6"/>
+        <text class="t" x="650" y="218" text-anchor="middle">DatasetTestCollector</text>
+        <text class="s" x="650" y="237" text-anchor="middle">только Bybit BTCUSDT</text>
+        <text class="s" x="650" y="262" text-anchor="middle">OrderBookModel: свой стакан</text>
+        <text class="s" x="650" y="277" text-anchor="middle">(snapshot + delta)</text>
+        <text class="s" x="650" y="302" text-anchor="middle">таймер экспорта: 60 с</text>
+
+        <!-- менеджер истории -->
+        <rect class="core" x="800" y="150" width="200" height="300" rx="6"/>
+        <text class="t" x="900" y="174" text-anchor="middle">OrderBookHistoryManager</text>
+        <text class="s" x="900" y="192" text-anchor="middle">recordState на каждый кадр</text>
+
+        <rect class="inner" x="815" y="210" width="170" height="40" rx="4"/>
+        <text class="mm" x="900" y="227" text-anchor="middle">SpoofDetector</text>
+        <text class="s" x="900" y="242" text-anchor="middle">подмена заявок</text>
+
+        <rect class="inner" x="815" y="260" width="170" height="40" rx="4"/>
+        <text class="mm" x="900" y="277" text-anchor="middle">IcebergDetector</text>
+        <text class="s" x="900" y="292" text-anchor="middle">скрытый объём</text>
+
+        <rect class="inner" x="815" y="310" width="170" height="40" rx="4"/>
+        <text class="mm" x="900" y="327" text-anchor="middle">AggressiveIcebergDetector</text>
+        <text class="s" x="900" y="342" text-anchor="middle">sweep на 2+ уровня</text>
+
+        <text class="t" x="900" y="383" text-anchor="middle">OrderBookFeatureRow</text>
+        <text class="s" x="900" y="401" text-anchor="middle">одна строка признаков на кадр</text>
+        <text class="s" x="900" y="416" text-anchor="middle">окно хранится в памяти</text>
+
+        <!-- журнал событий -->
+        <rect class="core" x="1050" y="215" width="190" height="100" rx="6"/>
+        <text class="t" x="1145" y="243" text-anchor="middle">MarketEventLog</text>
+        <text class="s" x="1145" y="262" text-anchor="middle">события sweep в памяти</text>
+        <text class="s" x="1145" y="277" text-anchor="middle">и на диске, подсчёт</text>
+        <text class="s" x="1145" y="292" text-anchor="middle">повторов рядом по цене</text>
+
+        <rect class="file" x="1050" y="400" width="190" height="64" rx="6"/>
+        <text class="mm" x="1145" y="426" text-anchor="middle">Bybit_BTCUSDT</text>
+        <text class="mm" x="1145" y="442" text-anchor="middle">_events.csv</text>
+        <text class="s" x="1145" y="478" text-anchor="middle">папка logs/ проекта</text>
+
+        <!-- экспорт -->
+        <rect class="core" x="550" y="470" width="200" height="90" rx="6"/>
+        <text class="t" x="650" y="498" text-anchor="middle">OrderBookCsvExporter</text>
+        <text class="s" x="650" y="517" text-anchor="middle">таблица featureColumns()</text>
+        <text class="s" x="650" y="532" text-anchor="middle">на базе CsvColumns.h</text>
+
+        <rect class="file" x="550" y="600" width="200" height="56" rx="6"/>
+        <text class="mm" x="650" y="624" text-anchor="middle">dataset_test_N.csv</text>
+        <text class="s" x="650" y="642" text-anchor="middle">рядом с exe, 23 колонки</text>
+
+        <!-- стрелки -->
+        <path class="arr" d="M140 110 H178"/>
+        <path class="arr" d="M140 380 H178"/>
+        <path class="arr" d="M330 250 H368"/>
+        <path class="arr" d="M500 85 H548"/>
+        <path class="arr" d="M500 265 H548"/>
+        <path class="arr" d="M435 50 V18 H900 V148"/>
+        <path class="arr" d="M750 265 H798"/>
+        <path class="arr out" d="M985 335 H1020 V290 H1048"/>
+        <path class="arr out" d="M1145 315 V398"/>
+        <path class="arr cmd" d="M650 190 V132"/>
+        <path class="arr" d="M650 340 V468"/>
+        <path class="arr" d="M900 450 V515 H752"/>
+        <path class="arr out" d="M650 560 V598"/>
+
+        <!-- номера шагов -->
+        <g>
+          <circle class="bd" cx="159" cy="110" r="11"/><text class="bn" x="159" y="114">1</text>
+          <circle class="bd" cx="159" cy="380" r="11"/><text class="bn" x="159" y="384">2</text>
+          <circle class="bd" cx="349" cy="250" r="11"/><text class="bn" x="349" y="254">3</text>
+          <circle class="bd" cx="524" cy="85" r="11"/><text class="bn" x="524" y="89">4</text>
+          <circle class="bd" cx="524" cy="265" r="11"/><text class="bn" x="524" y="269">5</text>
+          <circle class="bd" cx="650" cy="18" r="11"/><text class="bn" x="650" y="22">6</text>
+          <circle class="bd" cx="775" cy="265" r="11"/><text class="bn" x="775" y="269">7</text>
+          <circle class="bd" cx="1020" cy="312" r="11"/><text class="bn" x="1020" y="316">9</text>
+          <circle class="bd out" cx="1145" cy="357" r="11"/><text class="bn" x="1145" y="361">10</text>
+          <circle class="bd" cx="650" cy="160" r="11"/><text class="bn" x="650" y="164">0</text>
+          <circle class="bd" cx="650" cy="405" r="11"/><text class="bn" x="650" y="409">11</text>
+          <circle class="bd" cx="900" cy="483" r="11"/><text class="bn" x="900" y="487">12</text>
+          <circle class="bd out" cx="650" cy="580" r="11"/><text class="bn" x="650" y="584">13</text>
+          <circle class="bd" cx="1000" cy="192" r="11"/><text class="bn" x="1000" y="196">8</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption>Бирюзовые линии: данные. Пунктир: команда (один раз при старте). Оранжевые линии и файлы: то, что остаётся на диске. Номера соответствуют списку ниже.</figcaption>
+  </figure>
+
+  <section>
+    <h2>Что происходит по шагам</h2>
+    <ol class="steps">
+      <li><span class="num">0</span><div><b>Старт.</b> <span>Коллектор просит MarketDataManager подписаться на стакан и сделки BTCUSDT.</span></div></li>
+      <li><span class="num">1</span><div><b>Стакан и сделки.</b> <span>Bybit присылает первый снимок стакана, потом дельты, и поток сделок.</span></div></li>
+      <li><span class="num">2</span><div><b>Шаг цены.</b> <span>REST-запрос instruments-info возвращает tickSize для каждого символа.</span></div></li>
+      <li><span class="num">3</span><div><b>В шину.</b> <span>Коннектор превращает ответы в события EventBus.</span></div></li>
+      <li><span class="num">4</span><div><b>Кэш.</b> <span>MarketDataManager запоминает символы и шаги цены.</span></div></li>
+      <li><span class="num">5</span><div><b>Коллектору.</b> <span>Получает стакан, ведёт свой OrderBookModel, и ловит шаг цены (onTickSizesLoaded).</span></div></li>
+      <li><span class="num">6</span><div><b>Сделки напрямую.</b> <span>Менеджер истории подписан на tradeReceived сам, коллектор их не видит.</span></div></li>
+      <li><span class="num">7</span><div><b>Кадр.</b> <span>Коллектор вызывает recordState(кадр) и watch(символ, tickSize). Без tickSize &gt; 0 кадры выбрасываются.</span></div></li>
+      <li><span class="num">8</span><div><b>Детекторы.</b> <span>Каждый кадр проходит detect(ctx, row), и каждый детектор дописывает свои поля в строку.</span></div></li>
+      <li><span class="num">9</span><div><b>Событие.</b> <span>AggressiveIcebergDetector пишет sweep в MarketEventLog и спрашивает у него число повторов.</span></div></li>
+      <li><span class="num out">10</span><div><b>Файл событий.</b> <span>Журнал дописывает строку в logs/*_events.csv.</span></div></li>
+      <li><span class="num">11</span><div><b>Раз в минуту.</b> <span>Коллектор забирает строки у менеджера (takeHistory) и вызывает экспортёр.</span></div></li>
+      <li><span class="num">12</span><div><b>Строки признаков.</b> <span>Экспортёр получает их из менеджера в виде OrderBookFeatureRow.</span></div></li>
+      <li><span class="num out">13</span><div><b>Датасет.</b> <span>Экспортёр пишет заголовок и строки из одной таблицы колонок, плюс target.</span></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Кто за что отвечает</h2>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Класс</th><th>Отвечает за</th><th>Не отвечает за</th></tr></thead>
+        <tbody>
+          <tr><td><code>BybitConnector, ByBitParser</code></td><td>Соединение с Bybit, разбор ответов</td><td class="no">Решения о том, что с данными делать</td></tr>
+          <tr><td><code>EventBus</code></td><td>Доставка сигналов между частями программы</td><td class="no">Хранение данных</td></tr>
+          <tr><td><code>MarketDataManager</code></td><td>Подписки на потоки, кэш символов и шагов цены</td><td class="no">Анализ стакана</td></tr>
+          <tr><td><code>DatasetTestCollector</code></td><td>Свой стакан, таймер, вызов экспортёра</td><td class="no">Расчёт признаков</td></tr>
+          <tr><td><code>OrderBookHistoryManager</code></td><td>Склейка кадров, сделок и детекторов, окно истории</td><td class="no">Формат файла</td></tr>
+          <tr><td><code>IOrderBookFeatureDetector</code> и детекторы</td><td>Каждый считает свои поля строки признаков</td><td class="no">Запись на диск</td></tr>
+          <tr><td><code>MarketEventLog</code></td><td>Журнал событий sweep, подсчёт повторов</td><td class="no">Строки датасета</td></tr>
+          <tr><td><code>OrderBookFeatureRow</code></td><td>Одна строка признаков (данные)</td><td class="no">Любая логика</td></tr>
+          <tr><td><code>CsvColumns.h</code></td><td>Фабрика колонок: make, timeColumn, header, appendValues</td><td class="no">Список конкретных колонок</td></tr>
+          <tr><td><code>OrderBookCsvExporter</code></td><td>Таблица колонок featureColumns(), расчёт target, запись CSV</td><td class="no">Сбор данных</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Куда лезть, если нужно</h2>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Задача</th><th>Где менять</th></tr></thead>
+        <tbody>
+          <tr><td>Новая колонка в CSV</td><td>Поле в <code>OrderBookFeatureRow.h</code>, затем одна строка в <code>featureColumns()</code> в <code>OrderBookCsvExporter.cpp</code></td></tr>
+          <tr><td>Новый детектор</td><td>Класс от <code>IOrderBookFeatureDetector</code>, <code>push_back</code> в конструкторе <code>OrderBookHistoryManager</code>, поля в строке признаков</td></tr>
+          <tr><td>Порог sweep, ширина зоны повторов</td><td>Константы в <code>AggressiveIcebergDetector.h</code></td></tr>
+          <tr><td>Другая монета или несколько монет</td><td>Создание <code>DatasetTestCollector</code> в <code>MainWindow.cpp</code></td></tr>
+          <tr><td>Срок хранения журнала</td><td><code>kEventLogRetentionMs</code> в <code>OrderBookHistoryManager.cpp</code></td></tr>
+          <tr><td>Куда пишутся логи</td><td><code>PROJECT_LOG_DIR</code> в <code>CMakeLists.txt</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Три файла, которые легко перепутать</h2>
+    <div class="three">
+      <div>
+        <h3>dataset_test_N.csv</h3>
+        <p>Одна строка на кадр стакана: признаки и target. Из него учится CatBoost.</p>
+        <span class="path">out/build/windows-x64-debug/</span>
+      </div>
+      <div>
+        <h3>Bybit_BTCUSDT_events.csv</h3>
+        <p>Только события sweep: время, сторона, цена, объём. Нужен для счётчиков повторов.</p>
+        <span class="path">cpp-project/logs/</span>
+      </div>
+      <div>
+        <h3>docs/ROADMAP.md</h3>
+        <p>Не данные, а заметки: что сделано, что отложено и почему.</p>
+        <span class="path">cpp-project/docs/</span>
+      </div>
+    </div>
+  </section>
+</main>

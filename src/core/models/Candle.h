@@ -5,7 +5,7 @@
 
 struct Candle
 {
-	int64_t timestamp;  // Unix timestamp in milliseconds
+	int64_t timestamp;  // Unix timestamp in seconds
 	double open;       // Opening price
 	double high;       // Highest price
 	double low;        // Lowest price

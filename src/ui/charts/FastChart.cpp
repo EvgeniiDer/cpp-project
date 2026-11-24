@@ -131,7 +131,9 @@ void FastChart::paintGL()
 		width(),  //int widgetWidth
 		height(),  //int widgetHeight
 		m_settings.priceAxisWidth, //float priceAxisWidth
-		m_settings.timeAxisHeight  //float timeAxisHeight
+		m_settings.timeAxisHeight,  //float timeAxisHeight
+		&m_candleLayer->getCandles(),
+		m_currentInterval.toSeconds()
 	};
 
 	for (const std::unique_ptr<IChartLayer>& layer : m_layers)

@@ -176,18 +176,22 @@ core/storage/BinaryStorage.h, core/network/finam, ui/watchlist, ui/portfolio.
 - [x] 3. MarketEventLog: countNear, запись/чтение файла, evictStale, грязный файл
 - [x] 4. AggressiveIcebergDetector: 11 тестов (14 прогонов, порог 90% таблицей),
       включая ask repeatCount и забывание старых событий
-- [ ] 5. Подключить детектор в OrderBookHistoryManager (#include, push_back
+- [x] 5. Подключить детектор в OrderBookHistoryManager (#include, push_back
       в конструкторе, MarketEventLog в watch(), m_eventLog.get() 8-м элементом
-      в DetectionContext)
-- [ ] 6. Проверить в живом приложении через DatasetTestCollector
-      (bidSweepLevels/askSweepLevels в CSV)
+      в DetectionContext). Путь журнала: PROJECT_LOG_DIR из CMake (logs/ в проекте)
+- [~] 6. Проверить в живом приложении через DatasetTestCollector
+      Сделано 11.11: tickSize теперь грузится, dataset_test_N.csv пишется,
+      23 колонки, sweep-колонки заполняются (см. раздел 4).
+      Осталось: дождаться событий в logs/*_events.csv, прогнать 2-3 монеты,
+      оценить repeat-счётчики (в первом файле все нули)
 
 ### Этап 4: Order Flow / ML (по src/README.md)
 - [x] Интерфейс IOrderBookFeatureDetector
 - [x] SpoofDetector, IcebergDetector
 - [x] OrderBookHistoryManager работает через вектор детекторов
 - [x] AggressiveIcebergDetector (в src/README.md ещё помечен как "в планах")
-- [ ] OrderBookCsvExporter: экспорт полей Iceberg и sweep-полей
+- [x] OrderBookCsvExporter: sweep-поля (8 колонок, таблица CsvColumns)
+- [ ] OrderBookCsvExporter: поля Iceberg (в таблице featureColumns() это 1 строка на поле)
 - [ ] train_catboost.py: убрать классификатор SPOOF_SIDES, обучать на
       price-movement target, сигналы использовать как input features
 - [ ] ALOR/MOEX-коннектор (JWT, часы сессий)
@@ -206,6 +210,147 @@ core/storage/BinaryStorage.h, core/network/finam, ui/watchlist, ui/portfolio.
   агрегация 5 минуток из минуток прямо в памяти
 - Масштабирование: правый край остаётся у границы графика, левый смещается
 - Пользовательские индикаторы: Lua, Compute Shaders или визуальные ноды
+
+## 4. Как это работает (шаги 5-6): карта для себя
+
+### Путь данных от биржи до файлов
+Bybit WebSocket -> EventBus (orderBookReceived, tradeReceived)
+ -> DatasetTestCollector (только Bybit BTCUSDT, создаётся в MainWindow)
+ -> OrderBookHistoryManager::recordState (на каждый кадр стакана)
+ -> детекторы (SpoofDetector, IcebergDetector, AggressiveIcebergDetector)
+ -> заполняют OrderBookFeatureRow (одна строка признаков на кадр)
+ -> раз в минуту DatasetTestCollector::onExportTimer -> OrderBookCsvExporter
+ -> dataset_test_N.csv (рабочая папка exe: out/build/windows-x64-debug)
+Отдельная ветка: AggressiveIcebergDetector -> MarketEventLog -> logs/<биржа>_<символ>_events.csv
+
+### За что отвечает каждый класс
+- DatasetTestCollector: подписки на потоки, таймер экспорта. Не считает признаки.
+- OrderBookHistoryManager: склеивает кадры, сделки и детекторы, хранит окно истории.
+- Детекторы: каждый считает свои поля строки признаков (IOrderBookFeatureDetector).
+- MarketEventLog: журнал событий для счётчиков повторов (память + файл). Не знает про CSV.
+- OrderBookFeatureRow: одна строка признаков. Это НЕ события и НЕ файл, а данные.
+- CsvColumns.h: фабрика колонок: make (поле структуры), timeColumn (из timestamp).
+- OrderBookCsvExporter: featureColumns() = единственная таблица колонок, из неё и
+  заголовок, и значения. Новая колонка = одна строка. target считается отдельно
+  (computeTarget: цена через 60 с выше или нет).
+
+### Три разных файла, не путать
+1. dataset_test_N.csv - признаки на каждый кадр, для обучения CatBoost
+2. logs/..._events.csv - только события sweep (для счётчиков повторов)
+3. ROADMAP/логи консоли - для людей
+
+### Что было сломано и починено 11.11
+Симптом: rows in window: 0, файлов нет. Причина: tickSize = 0, recordState выбрасывал
+каждый кадр. В BybitConnector::fetchAvailableSymbols хэш accumulateTickSizes никто не
+наполнял (парсер parseInstrumentTickSizes был, но не вызывался). Теперь наполняется,
+в консоли: Cched tick size..., tickSize updated: 0.1.
+
+### Первый живой результат (dataset_test_2.csv, ~2560 строк, 5 минут BTCUSDT)
+- Колонок 23. Sweep: bid 7 строк, ask 2 строки. Все repeat-счётчики = 0.
+- target=1 всего около 5%. Стоит проверить: сравнение строгое (>), цена без
+  изменения даёт 0; плюс одно 5-минутное окно может быть в нисходящем движении.
+
+### Новые отложенные решения
+- [ ] ВАЖНО: tickSize хранится хэшем symbol -> шаг, и одинаковые тикеры из разных
+      категорий (spot/linear) перезаписывают друг друга. 4 запроса идут параллельно,
+      побеждает тот, кто ответил последним: для BTCUSDT может выйти 0.01 (spot) вместо
+      0.1 (linear), и пороги детектора станут в 10 раз уже без единой ошибки.
+      Признак: Cched tick size 1389 при 1547 символах. Быстрое решение: писать шаги
+      только из категории linear (if category == "linear" перед insert в
+      BybitConnector::fetchAvailableSymbols). Правильное: ключ "рынок|символ"
+      (меняет сигнал, кэш MarketDataManager и getTickSize).
+- [ ] fetchAvailableSymbols: instruments-info для linear/inverse отдаёт по умолчанию
+      500 записей (макс. 1000, дальше cursor); пагинации нет. Добавить limit=1000 в запрос
+      и проверить, сколько символов пришло из linear.
+- [ ] fetchAvailableSymbols: pendingRequests = 4 зашит числом, взять
+      SYMBOL_CATEGORIES.size().
+- [ ] fetchAvailableSymbols: при ошибке сети категория пропадает молча (будет снова
+      tickSize = 0 и rows in window: 0). Добавить qWarning с категорией и errorString.
+- [ ] ByBitParser: один и тот же JSON парсится дважды (символы и шаги цены); можно
+      объединить в один проход.
+- [ ] ИДЕЯ (11.11): детектор "степпера": повторяющаяся серия сметаний у одной цены
+      или ступенчатое движение заявки вслед за ценой. Сейчас этого нет: AggressiveIceberg
+      ловит только факт "съедено 2+ уровня подряд" и считает повторы рядом по цене
+      (repeat_wide/narrow), но не определяет, один ли это участник.
+- [ ] Первые результаты 2-часового прогона BTCUSDT (11.11): 905 sweep-событий (464 bid,
+      441 ask), 1.15 млн строк в 114 файлах; sweep-строк около 0.36%; repeat-счётчики
+      ненулевые (wide ~730, narrow 150-210). target=1 в 45.9% строк. После sweep по аскам
+      цена через 60 с выше в 53.9%, после sweep по бидам в 43.9% (сдвиг небольшой, строки
+      внутри одного события коррелируют, нужна оценка на уровне событий).
+- [ ] Событие в logs/*_events.csv: цена пишется как 74092.100000000006; вывести через
+      QString::number(price, 'f', N).
+- [ ] Коллектор создан только на BTCUSDT; для 2-3 монет нужен список символов в MainWindow.
+- [ ] Путь logs/ через PROJECT_LOG_DIR годится для разработки; перед релизом перенести в AppData.
+- [ ] DatasetTestCollector.cpp: убрать лишний #include<QDateTime>
+
+## 5. Следующий этап: слой sweep на графике (план на 12.11)
+
+Цель: видеть события sweep прямо на свечном графике (сначала история, потом онлайн),
+чтобы глазами оценить шум, дробление объёма и повторы.
+
+### Схема
+AggressiveIcebergDetector -> MarketEventLog::record(event)
+ -> обработчик (std::function) в журнале -> OrderBookHistoryManager (знает биржу и символ)
+ -> EventBus::marketEventDetected(exchange, symbol, MarketEvent)
+ -> FastChart (фильтр по своему символу и рынку) -> SweepLayer::addMarker -> update()
+В шину идут только события (около 8 в минуту), а не строки датасета.
+
+### Шаги (код пишу сам, помощник предлагает фрагменты в чате и проверяет)
+- [ ] Подготовка: закончить `CandleTimeAxis::indexAt()` и сверить `Projection` с
+      координатами свечей. Заготовки обоих классов уже есть.
+- [ ] 1. SweepMarker {timestamp, isAsk, price, qty} в types/
+- [ ] 2. `SweepLayer` рисует метку поверх свечного графика через `QPainter` в `paintUI`.
+      Для sweep из журнала использовать точку или горизонтальную линию на ширину свечи.
+      Хранить выбор формы в `MarkerStyle` и держать рисование форм отдельно от размещения
+      меток, чтобы позже можно было добавить, например, звезду. Рисовать только внутри
+      области графика и выбирать события видимого диапазона бинарным поиском.
+      Для яркости метки ещё нужно определить меру: объём отдельного sweep, число событий
+      на свече или на уровне цены, либо сочетание этих показателей.
+- [ ] 3. FastChart: m_sweepLayer, создать в конструкторе между свечами и осями,
+      setSweepMarkers(), очищать при switchSymbol
+- [ ] 4. История: прочитать logs/<биржа>_<символ>_events.csv (статическая функция чтения
+      без создания журнала, путь через eventLogPath) и отдать слою. Смотреть глазами
+- [ ] 5. MarketEventLog: необязательный обработчик std::function<void(const MarketEvent&)>
+      в record(); тест в MarketEventLogTest (вызывается на каждый record, без обработчика
+      не падает)
+- [ ] 6. EventBus::marketEventDetected + qRegisterMetaType<MarketEvent>; обработчик вешает
+      OrderBookHistoryManager::watch()
+- [ ] 7. FastChart подписывается на сигнал, фильтрует по exchange/symbol, добавляет маркер
+
+### Порядок открытия графика (история + онлайн)
+1) очистить слой; 2) сначала подписаться на шину, события пока в буфер;
+3) прочитать файл и положить историю; 4) добавить из буфера то, чего ещё нет.
+Дубли: record() пишет в файл ДО уведомления, поэтому событие может быть и в файле, и в
+сигнале. Ключ события: (timestamp, side, price); проверять достаточно хвост вектора.
+
+### Заметки
+- Маркеры есть только за время работы приложения; слева от них свечи без маркеров.
+- Символ графика должен совпадать с символом лога (сейчас только BTCUSDT PERP).
+- Агрегация маркеров по свече при сильном отдалении понадобится, когда событий станет
+  много (недели данных).
+- Параметр "минимальный объём" в слое: убираем мелочь и сразу видим, что остаётся.
+  Связано с темой шума и дробления (см. ниже).
+
+### Принцип: шаблоны и концепты (решено 14.11)
+Шаблон и концепт (concept/requires) вводим только там, где код реально работает с
+несколькими типами. Если тип один, пишем обычный класс: CandleTimeAxis и Projection
+остаются простыми классами в .h без шаблона. Оправданное место: TimeSortedSeries<T> с
+концептом Timestamped (сегодня события, потом сделки и другое). Концепты учим по мере
+появления таких мест, наперёд не обобщаем.
+
+### Шум и дробление объёма (обсуждали 11.11)
+На 905 событиях BTCUSDT: 54% событий меньше 0.05 BTC, но это всего 7.8 из 470.7 BTC
+(около 1.7% объёма). Серии одной стороны с паузой до 3 с: 204 события, 62 серии в сумме
+дают 0.5 BTC и больше; серий, где ВСЕ части меньше 0.05, нет. Идеи, не удалять, а
+добавлять признаки для CatBoost: сумма объёма sweep по стороне за последние N секунд,
+число sweep за окно, объём относительно обычного на этой цене. Порог должен быть
+относительным (связан с масштабированием констант под инструмент).
+- [ ] Оценка на уровне событий (изменение цены через 60 с после каждого sweep), а не по
+      строкам датасета (строки внутри события сильно коррелируют)
+
+### Прочее
+- [ ] dataset_test_N.csv пишется в рабочую папку exe (out/build/windows-x64-debug);
+      вынести в отдельную папку (как PROJECT_LOG_DIR) и добавить в .gitignore
 
 ---
 Статусы взяты из src/README.md и из работы над тестами; README мог устареть,

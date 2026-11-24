@@ -4,6 +4,9 @@
 #include<QMatrix4x4>
 #include<QPointF>
 #include<QPainter>
+#include<vector>
+
+struct Candle;
 
 namespace chart
 {
@@ -45,9 +48,12 @@ namespace chart
 	    int widgetWidth = 0;
 	    int widgetHeight = 0;
 
-    // Сюда прокидываем размеры из настроек для удобства слоев
-	   float priceAxisWidth = 0.0f;
-	   float timeAxisHeight = 0.0f;
+       // Сюда прокидываем размеры из настроек для удобства слоев
+	    float priceAxisWidth = 0.0f;
+	    float timeAxisHeight = 0.0f;
+
+		const std::vector<Candle>* candles = nullptr;
+		qint64 candleDurationSec = 0;
 	};
 	struct CameraStat
 	{

@@ -13,6 +13,7 @@ DatasetTestCollector::DatasetTestCollector(MarketDataManager* dataManager, const
 	,m_collector(5, 5LL * 60 * 1000, this)
 {
 	double tickSize = m_dataManager ? m_dataManager->getTickSize(exchange, symbol) : 0.0;
+	qDebug() << "[DatasetTestCollector] tickSize at start" << tickSize;
 	m_collector.watch(exchange, symbol, tickSize);
 	QObject::connect(&EventBus::instance(), &EventBus::orderBookReceived, this, &DatasetTestCollector::onOrderBookReceived, Qt::UniqueConnection);
 	QObject::connect(&EventBus::instance(), &EventBus::instrumentTickSizesLoaded, this, &DatasetTestCollector::onTickSizesLoaded, Qt::UniqueConnection);
