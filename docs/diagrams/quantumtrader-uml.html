@@ -1,0 +1,3212 @@
+<!doctype html>
+<html lang="en" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>QuantumTrader · обзорная UML</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+
+</head>
+<body>
+<iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="QuantumTrader · обзорная UML" data-srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;QuantumTrader · обзорная UML&lt;/title&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(26 28 31 / 49.4%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 16px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans:
+    -apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;,
+    Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;,
+    &quot;Segoe UI Symbol&quot;;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 8px);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 17 17&#x27;%3E%3Cpath d=&#x27;M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z&#x27;/%3E%3C/svg%3E&quot;);
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html &gt; body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-weight: var(--font-weight-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  font-weight: inherit;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+.table {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: calc(var(--font-size-base) * 1.5);
+  line-height: 1.3333333333;
+}
+
+h2 {
+  font-size: calc(var(--font-size-base) * 1.25);
+  line-height: 1.4;
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 1.125);
+  line-height: 1.5555555556;
+}
+h4 {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+h5,
+h6 {
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+pre,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--font-size-base) * 0.875);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-family: var(--font-sans);
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.table :is(th, td):not(:last-child) {
+  padding-inline-end: calc(var(--font-size-base) * 1.5);
+}
+
+.table-responsive &gt; .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead :is(th, td) {
+  border-bottom-color: var(--border-strong, var(--input));
+  padding-block: calc(var(--font-size-base) / 2);
+  line-height: var(--font-size-base);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.table tbody :is(th, td) {
+  padding-block: calc(var(--font-size-base) * 0.625);
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 8px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align=&quot;right&quot;]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align=&quot;center&quot;]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+#widget &gt; :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-color: color-mix(
+    in oklab,
+    light-dark(var(--primary-foreground), var(--foreground)) 5%,
+    transparent
+  );
+  border-radius: var(--radius-2xl);
+  color: light-dark(var(--primary-foreground), var(--foreground));
+  background: light-dark(var(--foreground), var(--popover));
+  box-shadow: 0 8px 18px rgb(15 23 42 / 20%);
+  letter-spacing: -0.15px;
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+}
+
+small,
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+/* Match inline alignment without overriding a containing flex or grid layout. */
+.btn,
+.nav-link,
+.form-control,
+.form-select,
+.form-range,
+.form-check {
+  vertical-align: middle;
+}
+
+.btn,
+.nav-link {
+  --btn-size: calc(12px + 2 * var(--control-spacing, 12px));
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: inherit;
+  font-family: var(--font-sans);
+  height: fit-content;
+  min-height: var(--btn-size);
+  padding-inline: var(--control-spacing, 12px);
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.btn {
+  border-color: var(--border);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+/* Codex Button size=&quot;compact&quot;; appearance stays with the button variant. */
+.btn-sm {
+  --btn-size: 24px;
+  padding-inline: 8px;
+  font-size: calc(var(--font-size-base) * 12 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 12 / 16), 1px);
+  line-height: 16px;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-link:not(:disabled):not([aria-disabled=&quot;true&quot;]):hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.btn-primary {
+  border-color: var(--border);
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: border-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: border-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--muted-foreground);
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(&gt; .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel &gt; [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel &gt; [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host&#x27;s design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+/* Keep authored mockup button styles out of the shared carousel chrome. */
+.viz-carousel-controls button,
+.viz-carousel-picker &gt; summary {
+  display: flex !important;
+  height: auto !important;
+  min-height: 30px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  padding: 0 6px !important;
+  -webkit-app-region: no-drag;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: inherit !important;
+  background: transparent !important;
+  font: inherit !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-picker &gt; summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls &gt; button {
+  --icon-size: 16px;
+  width: 30px !important;
+  padding: 0 !important;
+}
+
+.viz-carousel-picker &gt; summary {
+  padding-inline: 12px !important;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls &gt; button &gt; svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls &gt; button::before,
+.viz-carousel-picker &gt; summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: &quot;&quot;;
+  pointer-events: none;
+}
+
+.viz-carousel-controls &gt; button:hover::before,
+.viz-carousel-picker &gt; summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker &gt; summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker &gt; summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options &gt; button {
+  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
+  width: 100% !important;
+  min-height: 28px;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  font-size: var(--font-size-small) !important;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options &gt; [aria-current=&quot;true&quot;],
+.viz-carousel-options &gt; button:hover {
+  background: var(--viz-carousel-hover) !important;
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled=&quot;true&quot;] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--popover) 96%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.4285714286;
+}
+.form-control:is(
+  [type=&quot;file&quot;],
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;],
+  [type=&quot;color&quot;]
+) {
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  line-height: 18px;
+}
+.form-control:is(
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;]
+) {
+  padding-inline: var(--control-spacing, 12px);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type=&quot;file&quot;] {
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+  padding: 0;
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+  min-height: calc(10px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  margin-inline-end: var(--control-spacing, 12px);
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  resize: vertical;
+  min-height: 96px;
+  padding: 8px 10px;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.form-control:disabled {
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  opacity: 1;
+}
+.form-control[aria-invalid=&quot;true&quot;] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  margin: 0;
+  /* The secondary icon role is 14px at compact density and 16px at web density. */
+  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
+  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
+  padding: 0 calc(16px + var(--icon-size)) 0 12px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+  background-position:
+    calc(100% - 12px - var(--icon-size) / 2) 50%,
+    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
+  cursor: var(--cursor-interaction, default);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.form-select :is(option, optgroup) {
+  color: var(--popover-foreground);
+  background-color: var(--popover);
+}
+
+.form-select :is(option, optgroup):disabled {
+  color: var(--muted-foreground);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.form-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.form-select:disabled {
+  opacity: 0.4;
+}
+
+.form-check {
+  display: flex;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  corner-shape: round;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  width: calc(10px + var(--control-spacing, 12px) / 2);
+  height: calc(10px + var(--control-spacing, 12px) / 2);
+  border-color: var(--border-strong, var(--input));
+  border-radius: calc(var(--radius-sm) / 2);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:is(:checked, :indeterminate) {
+  border-color: var(--border-strong, var(--input));
+  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+  background-color: var(--foreground);
+}
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:indeterminate::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 65%;
+  height: 6.65%;
+  margin: auto;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  mask: none;
+  content: &quot;&quot;;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  border-radius: var(--radius-full);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--primary-foreground) 0 3px,
+    var(--foreground) 3px
+  );
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;radio&quot;]:disabled,
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;radio&quot;]:disabled
+  + .form-check-label {
+  opacity: 0.5;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  content: &quot;&quot;;
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  border-color: #fff;
+  background: #fff;
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--blue);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-top: -9px;
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Outline the native track and thumb, preserving the larger input hit area. */
+.form-range:focus-visible::-webkit-slider-runnable-track {
+  outline: 2px auto Highlight;
+  outline-color: -webkit-focus-ring-color;
+}
+
+.form-range::-moz-range-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.form-range:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed=&quot;true&quot;],
+  [aria-selected=&quot;true&quot;],
+  .is-selected
+) {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--blue);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Web recipes are the default, including on renderers without inline style queries. */
+@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
+  /* Match the host&#x27;s proportional text-sm scale at every text preference. */
+  .tooltip,
+  .viz-badge,
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 14 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
+    );
+  }
+
+  .btn-sm {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 12 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 12 / 14), 1px)
+    );
+  }
+
+  .btn,
+  .nav-link,
+  .form-select {
+    border-radius: if(
+      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
+    );
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+    border-radius: if(
+      style(--corner-shape: round): calc(var(--radius-sm) / 2);
+        else: calc(var(--radius-lg) * 0.4)
+    );
+  }
+
+  .tooltip {
+    font-weight: if(
+      style(--corner-shape: round): 600; else: var(--font-weight-normal)
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(&gt; .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker &gt; summary,
+  .form-control,
+  .form-select {
+    --btn-size: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+  .form-control:is(
+    [type=&quot;file&quot;],
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;week&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;color&quot;]
+  ) {
+    height: 44px;
+    min-height: 44px;
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+
+  .form-control[type=&quot;file&quot;]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type=&quot;color&quot;] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;week&quot;]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: &quot;&quot;;
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html&gt;body{padding:0}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;script type=&quot;application/json&quot; id=&quot;codex-visualization-widget-state&quot;&gt;__CODEX_VISUALIZATION_WIDGET_STATE__&lt;/script&gt;
+&lt;script&gt;(() =&gt; {
+  const root = document.documentElement;
+  const mediaQuery = globalThis.matchMedia(&quot;(prefers-color-scheme: dark)&quot;);
+  const apply = Reflect.apply;
+  const isArray = Array.isArray;
+  const hasOwn = Object.hasOwn;
+  const parentWindow = globalThis.parent;
+  const stringify = JSON.stringify;
+  const parse = JSON.parse;
+  const encode = TextEncoder.prototype.encode.bind(new TextEncoder());
+  const initialStateElement = document.getElementById(
+    &quot;codex-visualization-widget-state&quot;,
+  );
+  const initialGlobals = parse(initialStateElement?.textContent ?? &quot;{}&quot;);
+  initialStateElement?.remove();
+  /** @type {Record&lt;string, unknown&gt; | null} */
+  let state = initialGlobals.widgetState ?? null;
+  const statePersistence = initialGlobals.statePersistence ?? &quot;none&quot;;
+  let nextStateRequestId = 0;
+  /** @type {Map&lt;number, { resolve: () =&gt; void; reject: (error: Error) =&gt; void; timeout: ReturnType&lt;typeof globalThis.setTimeout&gt;; serializedState: string }&gt;} */
+  const pendingStateWrites = new Map();
+  const persistenceError = () =&gt;
+    Object.assign(
+      new Error(&quot;The host could not persist the widget state update&quot;),
+      {
+        code: -32000,
+        data: { code: &quot;widget_state_persistence_failed&quot;, retryable: false },
+      },
+    );
+  /**
+   * @param {object} prototype
+   * @param {string} property
+   */
+  const getPrototypeGetter = (prototype, property) =&gt; {
+    // oxlint-disable-next-line typescript/unbound-method -- invoked through captured Reflect.apply
+    const getter = Object.getOwnPropertyDescriptor(prototype, property)?.get;
+    if (getter == null) {
+      throw new Error(`Missing ${property} getter`);
+    }
+    return getter;
+  };
+  const getMessageData = getPrototypeGetter(MessageEvent.prototype, &quot;data&quot;);
+  const getMessagePorts = getPrototypeGetter(MessageEvent.prototype, &quot;ports&quot;);
+  const getMessageSource = getPrototypeGetter(MessageEvent.prototype, &quot;source&quot;);
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const addHostMessageListener = MessagePort.prototype.addEventListener;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const postHostMessage = MessagePort.prototype.postMessage;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const startHostPort = MessagePort.prototype.start;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const stopMessagePropagation = Event.prototype.stopImmediatePropagation;
+  /** @type {MessagePort | null} */
+  let hostPort = null;
+  const postToHost = (type, payload) =&gt; {
+    if (hostPort != null) {
+      apply(postHostMessage, hostPort, [{ type, ...payload }]);
+    }
+  };
+  const openExternal = ({ href }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;open-external&quot;, { href });
+    }
+  };
+  const sendFollowUpMessage = ({ context, prompt, title }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;follow-up&quot;, { context, prompt, title });
+    }
+    return Promise.resolve();
+  };
+  /**
+   * @param {Record&lt;string, unknown&gt; | ((previous: Record&lt;string, unknown&gt; | null) =&gt; Record&lt;string, unknown&gt;)} next
+   * @returns {Promise&lt;void&gt;}
+   */
+  const setWidgetState = async (next) =&gt; {
+    const nextState = typeof next === &quot;function&quot; ? next(state) : next;
+    if (
+      nextState == null ||
+      typeof nextState !== &quot;object&quot; ||
+      isArray(nextState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const inputState = stringify(
+      nextState,
+      (_key, /** @type {unknown} */ value) =&gt; {
+        if (
+          typeof value === &quot;undefined&quot; ||
+          typeof value === &quot;function&quot; ||
+          typeof value === &quot;symbol&quot; ||
+          (typeof value === &quot;number&quot; &amp;&amp; !Number.isFinite(value))
+        ) {
+          throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+        }
+        return value;
+      },
+    );
+    const parsedState = parse(inputState);
+    if (
+      parsedState == null ||
+      typeof parsedState !== &quot;object&quot; ||
+      isArray(parsedState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const storedState = {
+      modelContent: null,
+      privateContent: null,
+      ...parsedState,
+    };
+    const serializedState = stringify(storedState);
+    if (encode(serializedState).length &gt; 16 * 1024) {
+      throw new TypeError(
+        &quot;Widget state must be a JSON object of at most 16 KiB&quot;,
+      );
+    }
+    if (
+      hasOwn(storedState, &quot;imageIds&quot;) &amp;&amp;
+      (!isArray(storedState.imageIds) ||
+        storedState.imageIds.some(
+          (/** @type {unknown} */ id) =&gt; typeof id !== &quot;string&quot;,
+        ))
+    ) {
+      throw new TypeError(&quot;Widget state imageIds must be an array of strings&quot;);
+    }
+    if (storedState.imageIds?.length &gt; 0) {
+      throw Object.assign(
+        new TypeError(&quot;Visualization state does not support image attachments&quot;),
+        { code: -32602, data: { code: &quot;images_unsupported&quot; } },
+      );
+    }
+    state = storedState;
+    globalThis.openai.widgetState = state;
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: { widgetState: state } },
+      }),
+    );
+    if (statePersistence === &quot;none&quot;) {
+      throw persistenceError();
+    }
+    const id = ++nextStateRequestId;
+    return new Promise((resolve, reject) =&gt; {
+      const timeout = globalThis.setTimeout(() =&gt; {
+        pendingStateWrites.delete(id);
+        reject(persistenceError());
+      }, 30_000);
+      pendingStateWrites.set(id, { resolve, reject, timeout, serializedState });
+      postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+    });
+  };
+  const bindingElement = document.getElementById(&quot;codex-visualization-bindings&quot;);
+  const mockElement = document.getElementById(&quot;codex-connector-mocks&quot;);
+  const fileElement = document.getElementById(&quot;codex-preview-files&quot;);
+  const connectorGlobals = {};
+  if (bindingElement != null || mockElement != null || fileElement != null) {
+    const bindings = parse(bindingElement?.textContent ?? &quot;{}&quot;);
+    bindingElement?.remove();
+    const values = new Map();
+    for (const [name, binding] of Object.entries(bindings)) {
+      if (binding.type === &quot;json&quot;) values.set(name, structuredClone(binding.value));
+    }
+    const pending = [bindings];
+    while (pending.length) {
+      const object = pending.pop();
+      Object.freeze(object);
+      for (const child of Object.values(object)) {
+        if (child !== null &amp;&amp; typeof child === &quot;object&quot;) pending.push(child);
+      }
+    }
+    const updates = [];
+    if (mockElement != null) {
+      const mocks = Object.entries(parse(mockElement.textContent));
+      mockElement.remove();
+      for (const [name, value] of mocks) {
+        values.set(name, value);
+        updates.push({ name, revision: 1, state: &quot;ready&quot;, value: { type: &quot;json&quot;, value } });
+      }
+    }
+    if (fileElement != null) {
+      const files = parse(fileElement.textContent);
+      fileElement.remove();
+      const blobs = new Map();
+      const urls = [];
+      for (const [name, binding] of Object.entries(bindings)) {
+        if (binding.type !== &quot;file&quot; || !hasOwn(files, binding.path)) continue;
+        const file = files[binding.path];
+        let blob = blobs.get(binding.path);
+        if (blob == null) {
+          const bytes = Uint8Array.fromBase64?.(file.base64) ??
+            Uint8Array.from(atob(file.base64), (char) =&gt; char.charCodeAt(0));
+          blob = new Blob([bytes], { type: file.mimeType });
+          blobs.set(binding.path, blob);
+        }
+        const url = URL.createObjectURL(blob);
+        urls.push(url);
+        values.set(name, { name: file.name, blob, url });
+        updates.push({ name, revision: 1, state: &quot;ready&quot;, value: { type: &quot;file&quot;, ...file } });
+      }
+      globalThis.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+        // A persisted pagehide can restore this same document and its subscriptions.
+        if (event.persisted) return;
+        for (const url of urls) URL.revokeObjectURL(url);
+        urls.length = 0;
+      });
+    }
+    if (mockElement != null || fileElement != null) connectorGlobals.visualizationData = { updates };
+    connectorGlobals.visualization = {
+      get bindings() {
+        return bindings;
+      },
+      /** @param {string} name @param {(value: unknown) =&gt; void} callback */
+      onData(name, callback) {
+        if (typeof callback !== &quot;function&quot;) {
+          throw new TypeError(&quot;onData requires a callback&quot;);
+        }
+        try {
+          callback(values.get(name));
+        } catch (error) {
+          // oxlint-disable-next-line no-console -- Keep authored callback failures local.
+          console.error(&quot;Live visualization data callback failed&quot;, error);
+        }
+        // A static preview delivers the current value once per subscription.
+        return () =&gt; {};
+      },
+    };
+  }
+  const syncTheme = () =&gt; {
+    const theme = mediaQuery.matches ? &quot;dark&quot; : &quot;light&quot;;
+    root.dataset.theme = theme;
+    globalThis.openai = {
+      ...globalThis.openai,
+      ...connectorGlobals,
+      openExternal,
+      sendFollowUpMessage,
+      setWidgetState,
+      theme,
+      visualizationStyleVariables: {},
+      visualizationTheme: theme,
+      widgetState: state,
+      statePersistence,
+      stateModelContext: &quot;none&quot;,
+    };
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: globalThis.openai },
+      }),
+    );
+  };
+  const sendHeight = () =&gt; {
+    postToHost(&quot;height&quot;, {
+      height: Math.ceil(
+        Math.max(
+          document.body.scrollHeight,
+          document.body.getBoundingClientRect().height,
+        ),
+      ),
+    });
+  };
+
+  globalThis.addEventListener(
+    &quot;message&quot;,
+    (event) =&gt; {
+      const data = apply(getMessageData, event, []);
+      const ports = apply(getMessagePorts, event, []);
+      const source = apply(getMessageSource, event, []);
+      if (
+        hostPort != null ||
+        source !== parentWindow ||
+        typeof data !== &quot;object&quot; ||
+        data?.type !== &quot;codex-visualization-initialize&quot; ||
+        !isArray(ports) ||
+        ports.length !== 1
+      ) {
+        return;
+      }
+      apply(stopMessagePropagation, event, []);
+      const nextHostPort = ports[0];
+      try {
+        apply(addHostMessageListener, nextHostPort, [
+          &quot;message&quot;,
+          (event) =&gt; {
+            const data = apply(getMessageData, event, []);
+            if (typeof data === &quot;object&quot; &amp;&amp; data?.type === &quot;measure&quot;) {
+              sendHeight();
+            } else if (
+              typeof data === &quot;object&quot; &amp;&amp;
+              data?.type === &quot;widget-state-result&quot;
+            ) {
+              /** @type {unknown} */
+              const id = data.id;
+              if (typeof id !== &quot;number&quot;) {
+                return;
+              }
+              const pending = pendingStateWrites.get(id);
+              if (pending != null) {
+                pendingStateWrites.delete(id);
+                globalThis.clearTimeout(pending.timeout);
+                if (data.ok === true) {
+                  pending.resolve();
+                } else {
+                  pending.reject(persistenceError());
+                }
+              }
+            }
+          },
+        ]);
+        apply(startHostPort, nextHostPort, []);
+      } catch {
+        return;
+      }
+      hostPort = nextHostPort;
+      for (const [id, { serializedState }] of pendingStateWrites) {
+        postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+      }
+      sendHeight();
+    },
+    { capture: true },
+  );
+  document.currentScript?.remove();
+  mediaQuery.addEventListener(&quot;change&quot;, syncTheme);
+  globalThis.addEventListener(&quot;click&quot;, (event) =&gt; {
+    if (event.defaultPrevented) {
+      return;
+    }
+    let element = null;
+    if (event.target instanceof globalThis.Element) {
+      element = event.target;
+    } else if (event.target instanceof globalThis.Node) {
+      element = event.target.parentElement;
+    }
+    const link = element?.closest(&quot;a[href]&quot;);
+    const href = link?.getAttribute(&quot;href&quot;);
+    if (href == null) {
+      return;
+    }
+    if (href.startsWith(&quot;#&quot;)) {
+      let id;
+      try {
+        id = decodeURIComponent(href.slice(1));
+      } catch {
+        return;
+      }
+      const target = id.length === 0 ? root : document.getElementById(id);
+      if (
+        target == null ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      event.preventDefault();
+      postToHost(&quot;scroll-to&quot;, {
+        top: target.getBoundingClientRect().top + globalThis.scrollY,
+      });
+      return;
+    }
+    event.preventDefault();
+    openExternal({ href });
+  });
+  new ResizeObserver(sendHeight).observe(document.body);
+  syncTheme();
+})();
+&lt;/script&gt;
+&lt;section id=&quot;qt-uml&quot;&gt;
+&lt;header&gt;&lt;h1&gt;QuantumTrader · обзорная UML&lt;/h1&gt;&lt;div class=&quot;muted&quot;&gt;Локальная рабочая копия · main / 495d075 + незакоммиченные изменения · 25 ноября 2026&lt;/div&gt;&lt;/header&gt;
+&lt;nav class=&quot;uml-tabs&quot; role=&quot;tablist&quot; aria-label=&quot;Подсистемы&quot;&gt;&lt;/nav&gt;
+&lt;section id=&quot;qt-panel&quot; role=&quot;tabpanel&quot; tabindex=&quot;0&quot;&gt;
+&lt;div class=&quot;tools&quot;&gt;
+ &lt;span id=&quot;qt-section&quot;&gt;&lt;/span&gt;
+ &lt;div class=&quot;zoom&quot; aria-label=&quot;Масштаб&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; id=&quot;qt-minus&quot; aria-label=&quot;Уменьшить&quot;&gt;−&lt;/button&gt;&lt;output id=&quot;qt-scale&quot;&gt;100%&lt;/output&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; id=&quot;qt-plus&quot; aria-label=&quot;Увеличить&quot;&gt;+&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; id=&quot;qt-fit&quot;&gt;По ширине&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id=&quot;qt-legend&quot; aria-label=&quot;Легенда&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;qt-viewport&quot; tabindex=&quot;0&quot; aria-label=&quot;UML-полотно. Перетащите фон для прокрутки.&quot;&gt;
+&lt;svg id=&quot;qt-map&quot; role=&quot;group&quot; aria-labelledby=&quot;qt-map-title&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;/svg&gt;
+&lt;/div&gt;
+&lt;aside id=&quot;qt-class-members&quot; role=&quot;tooltip&quot; hidden&gt;&lt;/aside&gt;
+&lt;div id=&quot;qt-detail&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+&lt;details id=&quot;qt-index&quot;&gt;&lt;summary&gt;Все связи на схеме&lt;/summary&gt;&lt;ol&gt;&lt;/ol&gt;&lt;/details&gt;
+&lt;details id=&quot;qt-notes&quot;&gt;&lt;summary&gt;Проверка по исходникам и ограничения&lt;/summary&gt;&lt;dl&gt;&lt;/dl&gt;&lt;/details&gt;
+&lt;/section&gt;
+&lt;/section&gt;
+&lt;style&gt;
+#qt-uml { display:grid; gap:.65rem; color:var(--foreground); }
+#qt-uml h1{margin:0 0 .2rem}
+#qt-uml .muted{color:var(--muted-foreground)}
+#qt-uml #qt-panel {display:grid;gap:.55rem}
+#qt-uml .uml-tabs{display:flex;flex-wrap:wrap;gap:.25rem}
+#qt-uml .uml-tabs [aria-selected=true]{background:var(--accent);color:var(--accent-foreground)}
+#qt-uml .tools {display:flex;gap:.75rem;justify-content:space-between;align-items:center;flex-wrap:wrap;}
+#qt-uml .zoom {display:flex;gap:.25rem;align-items:center}
+#qt-uml output{min-width:3.3em;text-align:center;font-variant-numeric:tabular-nums}
+#qt-uml #qt-legend{display:flex;gap:.25rem .8rem; flex-wrap:wrap; color:var(--muted-foreground);}
+#qt-uml #qt-legend span{display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap}
+#qt-uml #qt-viewport{width:100%;height:auto;min-height:240px;overflow:auto;resize:vertical;overscroll-behavior-x:contain;background:var(--background);border:1px solid var(--border);border-radius:.45rem;cursor:grab;user-select:none;}
+#qt-uml #qt-viewport[data-dragging]{cursor:grabbing}
+#qt-uml #qt-map{display:block;max-width:none}
+#qt-uml #qt-map text{font-family:inherit;fill:var(--foreground)}
+#qt-uml #qt-map .group{fill:var(--muted);fill-opacity:.46;stroke:var(--border)}
+#qt-uml #qt-map .group-name{fill:var(--muted-foreground);font-size:16px;font-weight:500}
+#qt-uml #qt-map .node rect{fill:var(--card);stroke:var(--border);stroke-width:1.6}
+#qt-uml #qt-map .node[data-central] rect{fill:var(--accent);stroke:var(--ring)}
+#qt-uml #qt-map .node[data-active] rect,#qt-uml #qt-map .node:focus rect{stroke:var(--ring);stroke-width:3}
+#qt-uml #qt-map .node-label{font-size:16px;font-weight:500}
+#qt-uml #qt-map .node-info{font-size:13px;fill:var(--muted-foreground)}
+#qt-uml .own,#qt-uml .assoc{color:var(--foreground)}
+#qt-uml .qt{color:var(--blue,var(--viz-series-1,var(--foreground)))}
+#qt-uml .isa{color:var(--foreground)}
+#qt-uml .call{color:var(--foreground)}
+#qt-uml .flow{color:var(--muted-foreground)}
+#qt-uml .plan{color:var(--orange,var(--viz-series-2,var(--foreground)))}
+#qt-uml path.line{fill:none;stroke:currentColor;stroke-width:.85}
+#qt-uml .qt path.line{stroke-width:1.2}
+#qt-uml .plan path.line{stroke-width:1.15;stroke-dasharray:8 5}
+#qt-uml .flow path.line{stroke-dasharray:1.5 3.5}
+#qt-uml .call path.line{stroke-dasharray:6 3}
+#qt-uml .own path.line,#qt-uml #qt-mark-own path,#qt-uml #qt-legend .own svg{color:#000}
+#qt-uml .own path.line,#qt-uml #qt-mark-own path,#qt-uml #qt-legend .own svg text{filter:drop-shadow(0 0 1px #bababa)}
+#qt-uml #qt-mark-own{overflow:visible}
+#qt-uml .edge rect{fill:var(--background);stroke:currentColor;stroke-width:1.2}
+#qt-uml .edge text{font-size:13.5px;font-variant-numeric:tabular-nums}
+#qt-uml .edge[data-active] path.line,#qt-uml .edge:focus path.line{stroke-width:1.8}
+#qt-uml .edge[data-active] rect,#qt-uml .edge:focus rect{stroke-width:2.6}
+#qt-uml [data-dim]{opacity:.20}
+#qt-uml .hit{fill:none;stroke:transparent;stroke-width:12}
+#qt-uml #qt-class-members{
+ position:fixed; z-index:5; box-sizing:border-box; width:max-content;
+ max-width:min(36rem,calc(100vw - 16px)); max-height:min(29rem,calc(100vh - 16px));
+ overflow:auto; overscroll-behavior:contain;
+ color:var(--popover-foreground,var(--foreground)); background:var(--popover,var(--card));
+ border:1px solid var(--ring,var(--border)); border-radius:.45rem;
+}
+#qt-uml #qt-class-members[hidden]{display:none}
+#qt-uml #qt-class-members strong,#qt-uml #qt-class-members section{display:block;padding:.38rem .65rem}
+#qt-uml #qt-class-members strong{position:sticky;top:0;background:inherit}
+#qt-uml #qt-class-members section{border-top:1px solid var(--border)}
+#qt-uml #qt-class-members .access{margin-bottom:.22rem;color:var(--muted-foreground)}
+#qt-uml #qt-class-members ul{margin:0;padding:0;list-style:none}
+#qt-uml #qt-class-members li+li{margin-top:.14rem}
+#qt-uml #qt-class-members code{color:inherit;white-space:normal;overflow-wrap:anywhere}
+#qt-uml #qt-detail{padding:.2rem 0;min-height:2.1em}
+#qt-uml #qt-detail button,#qt-uml #qt-index button{white-space:normal;text-align:left}
+#qt-uml #qt-index ol{display:grid;gap:.2rem; padding-left:1.75rem}
+#qt-uml #qt-notes dl{margin:.5rem 0}
+#qt-uml #qt-notes dt{font-weight:500;margin-top:.45rem}
+#qt-uml #qt-notes dd{margin:0;color:var(--muted-foreground);overflow-wrap:anywhere}
+#qt-uml .evidence{overflow-wrap:anywhere}
+&lt;/style&gt;
+&lt;script&gt;
+(() =&gt; {
+const views = [{&quot;title&quot;:&quot;Обзор&quot;,&quot;desc&quot;:&quot;Рабочие потоки от Bybit до файлов и интерфейса&quot;,&quot;groups&quot;:[[&quot;Сеть и управление&quot;,12,20,1304,224],[&quot;Шина и подписчики&quot;,12,262,1304,208],[&quot;Признаки и хранение&quot;,12,492,1304,328]],&quot;nodes&quot;:[[&quot;by&quot;,&quot;Bybit&quot;,&quot;«внешняя система»&quot;,24,75],[&quot;ws&quot;,&quot;WebSocketWorker&quot;,&quot;QWebSocket · JSON&quot;,285,66],[&quot;pool&quot;,&quot;WebSocketPool&quot;,&quot;пул по URL и потоку&quot;,547,66],[&quot;conn&quot;,&quot;BybitConnector&quot;,&quot;REST · маршрутизация WS&quot;,808,66],[&quot;md&quot;,&quot;MarketDataManager&quot;,&quot;фабрика · подписки · кэш&quot;,1075,66],[&quot;parser&quot;,&quot;ByBitParser&quot;,&quot;«static» · simdjson&quot;,808,161],[&quot;hist&quot;,&quot;CandleHistoryManager&quot;,&quot;REST · накопление свечей&quot;,1075,161],[&quot;bus&quot;,&quot;EventBus&quot;,&quot;«singleton» · Qt signals&quot;,808,306],[&quot;orders&quot;,&quot;OrderBookContainer&quot;,&quot;стакан → OrderBookClassic&quot;,24,395],[&quot;sales&quot;,&quot;TimeAndSalesContainer&quot;,&quot;лента → TimeAndSalesWidget&quot;,285,395],[&quot;chart&quot;,&quot;FastChart&quot;,&quot;история и live → CandleLayer&quot;,547,395],[&quot;ds&quot;,&quot;DatasetCollector&quot;,&quot;Bybit · BTCUSDT · PERP&quot;,1075,395],[&quot;journal&quot;,&quot;MarketEventLog&quot;,&quot;повторы · память + диск&quot;,24,615],[&quot;sweep&quot;,&quot;AggressiveIcebergDetector&quot;,&quot;sweep · счётчики повторов&quot;,285,615],[&quot;det&quot;,&quot;IOrderBookFeatureDetector&quot;,&quot;Spoof · Iceberg · Aggressive&quot;,547,540],[&quot;obh&quot;,&quot;OrderBookHistoryManager&quot;,&quot;окно признаков · сделки&quot;,808,540],[&quot;model&quot;,&quot;OrderBookModel&quot;,&quot;снимок + дельты&quot;,1075,540],[&quot;ef&quot;,&quot;*_events.csv&quot;,&quot;«файл» · MarketEvent&quot;,24,736],[&quot;row&quot;,&quot;OrderBookFeatureRow&quot;,&quot;«struct» · признаки кадра&quot;,547,730],[&quot;csv&quot;,&quot;OrderBookCsvExporter&quot;,&quot;схема колонок · target +60 с&quot;,808,730],[&quot;df&quot;,&quot;dataset_test_N.csv&quot;,&quot;«файл» · табличные признаки&quot;,1075,730]],&quot;edges&quot;:[[&quot;by&quot;,&quot;ws&quot;,&quot;flow&quot;,&quot;WS JSON&quot;],[&quot;ws&quot;,&quot;pool&quot;,&quot;qt&quot;,&quot;messageReceived&quot;],[&quot;pool&quot;,&quot;conn&quot;,&quot;qt&quot;,&quot;messageReceived&quot;],[&quot;conn&quot;,&quot;parser&quot;,&quot;call&quot;,&quot;parse*&quot;],[&quot;md&quot;,&quot;conn&quot;,&quot;own&quot;,&quot;QObject parent · через фабрику IExchangeConnector&quot;],[&quot;md&quot;,&quot;hist&quot;,&quot;own&quot;,&quot;QObject parent · один менеджер на биржу&quot;],[&quot;conn&quot;,&quot;hist&quot;,&quot;qt&quot;,&quot;historyChunkLoaded через IExchangeConnector&quot;],[&quot;hist&quot;,&quot;bus&quot;,&quot;qt&quot;,&quot;deepHistoryReady&quot;],[&quot;conn&quot;,&quot;bus&quot;,&quot;qt&quot;,&quot;orderBookReceived · tradeReceived · liveCandleReceived · REST-метаданные&quot;],[&quot;bus&quot;,&quot;orders&quot;,&quot;qt&quot;,&quot;orderBookReceived&quot;],[&quot;bus&quot;,&quot;sales&quot;,&quot;qt&quot;,&quot;tradeReceived&quot;],[&quot;bus&quot;,&quot;chart&quot;,&quot;qt&quot;,&quot;deepHistoryReady · liveCandleReceived&quot;],[&quot;bus&quot;,&quot;ds&quot;,&quot;qt&quot;,&quot;orderBookReceived · instrumentTickSizesLoaded&quot;],[&quot;bus&quot;,&quot;obh&quot;,&quot;qt&quot;,&quot;tradeReceived → буфер сделок&quot;],[&quot;ds&quot;,&quot;md&quot;,&quot;call&quot;,&quot;subscribeToStream: OrderBook + Trades · getTickSize&quot;],[&quot;md&quot;,&quot;conn&quot;,&quot;call&quot;,&quot;connect · (un)subscribeQuotes&quot;],[&quot;ds&quot;,&quot;model&quot;,&quot;own&quot;,&quot;m_book · по значению · setData / applyDelta&quot;],[&quot;ds&quot;,&quot;obh&quot;,&quot;own&quot;,&quot;m_collector · по значению · watch / recordState / takeHistory&quot;],[&quot;obh&quot;,&quot;det&quot;,&quot;own&quot;,&quot;unique_ptr · reset / detect&quot;],[&quot;sweep&quot;,&quot;det&quot;,&quot;isa&quot;,&quot;реализует интерфейс&quot;],[&quot;sweep&quot;,&quot;journal&quot;,&quot;call&quot;,&quot;countNear → record(Sweep)&quot;],[&quot;obh&quot;,&quot;journal&quot;,&quot;own&quot;,&quot;unique_ptr · создаёт в watch()&quot;],[&quot;journal&quot;,&quot;ef&quot;,&quot;flow&quot;,&quot;loadFromDisk / appendToDisk&quot;],[&quot;obh&quot;,&quot;row&quot;,&quot;flow&quot;,&quot;формирует строки&quot;],[&quot;ds&quot;,&quot;csv&quot;,&quot;call&quot;,&quot;таймер 60 с → exportToCsv(takeHistory())&quot;],[&quot;row&quot;,&quot;csv&quot;,&quot;flow&quot;,&quot;копия окна признаков&quot;],[&quot;csv&quot;,&quot;df&quot;,&quot;flow&quot;,&quot;запись в рабочую папку&quot;]]},{&quot;title&quot;:&quot;Сеть и свечи&quot;,&quot;desc&quot;:&quot;Управление подписками, обратный поток WS и постраничное чтение REST&quot;,&quot;groups&quot;:[[&quot;Клиент и REST&quot;,12,20,1304,343],[&quot;WebSocket и публикация&quot;,12,382,1304,315]],&quot;nodes&quot;:[[&quot;fc&quot;,&quot;FastChart&quot;,&quot;setContext / смена / lazy load&quot;,24,74],[&quot;md&quot;,&quot;MarketDataManager&quot;,&quot;registry · connector · history&quot;,285,74],[&quot;hist&quot;,&quot;CandleHistoryManager&quot;,&quot;один буфер на биржу&quot;,547,74],[&quot;iface&quot;,&quot;IExchangeConnector&quot;,&quot;«интерфейс» · QObject&quot;,808,74],[&quot;by&quot;,&quot;Bybit HTTP&quot;,&quot;«REST» · time / instruments / kline&quot;,1075,74],[&quot;ctx&quot;,&quot;MarketContext&quot;,&quot;«struct» · рынок · поток · chartId&quot;,24,236],[&quot;bus&quot;,&quot;EventBus&quot;,&quot;«singleton» · события и метаданные&quot;,285,236],[&quot;bad&quot;,&quot;historyLoadFailed&quot;,&quot;«Qt signal» · получатель отсутствует&quot;,547,236],[&quot;conn&quot;,&quot;BybitConnector&quot;,&quot;PERP → linear&quot;,808,236],[&quot;net&quot;,&quot;QNetworkAccessManager&quot;,&quot;указатель · parent отсутствует&quot;,1075,236],[&quot;wire&quot;,&quot;Bybit WS&quot;,&quot;«внешняя система» · public feeds&quot;,24,514],[&quot;sock&quot;,&quot;QWebSocket&quot;,&quot;textMessageReceived&quot;,285,514],[&quot;worker&quot;,&quot;WebSocketWorker&quot;,&quot;ping/pong · reconnect&quot;,547,514],[&quot;pool&quot;,&quot;WebSocketPool&quot;,&quot;refCount по topic&quot;,808,514],[&quot;parser&quot;,&quot;ByBitParser&quot;,&quot;«static» · парсит REST и WS&quot;,1075,514]],&quot;edges&quot;:[[&quot;fc&quot;,&quot;md&quot;,&quot;call&quot;,&quot;requestHistory · subscribeToStream · unsubscribeFromStream&quot;],[&quot;fc&quot;,&quot;ctx&quot;,&quot;flow&quot;,&quot;формирует контекст запроса&quot;],[&quot;md&quot;,&quot;hist&quot;,&quot;own&quot;,&quot;QObject parent · loadDeepHistory(ctx)&quot;],[&quot;md&quot;,&quot;iface&quot;,&quot;own&quot;,&quot;QObject parent через фабрику · активный connector&quot;],[&quot;hist&quot;,&quot;iface&quot;,&quot;call&quot;,&quot;fetchHistory · до 1000 свечей за запрос&quot;],[&quot;iface&quot;,&quot;hist&quot;,&quot;qt&quot;,&quot;historyChunkLoaded → onChunkLoaded&quot;],[&quot;conn&quot;,&quot;iface&quot;,&quot;isa&quot;,&quot;реализует интерфейс&quot;],[&quot;conn&quot;,&quot;net&quot;,&quot;call&quot;,&quot;GET → обработчик QNetworkReply::finished&quot;],[&quot;net&quot;,&quot;by&quot;,&quot;flow&quot;,&quot;ping · instruments-info · kline&quot;],[&quot;conn&quot;,&quot;bad&quot;,&quot;qt&quot;,&quot;REST error → emit · слотов нет&quot;],[&quot;hist&quot;,&quot;bus&quot;,&quot;qt&quot;,&quot;deepHistoryReady(chartId, exchange, symbol, candles)&quot;],[&quot;bus&quot;,&quot;fc&quot;,&quot;qt&quot;,&quot;deepHistoryReady · liveCandleReceived&quot;],[&quot;bus&quot;,&quot;md&quot;,&quot;qt&quot;,&quot;availableSymbolsLoaded · instrumentTickSizesLoaded → кэш&quot;],[&quot;conn&quot;,&quot;bus&quot;,&quot;qt&quot;,&quot;публикует метаданные, статус и рыночные данные&quot;],[&quot;conn&quot;,&quot;parser&quot;,&quot;call&quot;,&quot;parseHistory · parseInstrumentTickSizes · parse* WS&quot;],[&quot;conn&quot;,&quot;pool&quot;,&quot;own&quot;,&quot;QObject parent · создаёт лениво по wsUrl + streamType&quot;],[&quot;conn&quot;,&quot;pool&quot;,&quot;call&quot;,&quot;subscribe/unsubscribe(topic, payload)&quot;],[&quot;pool&quot;,&quot;worker&quot;,&quot;own&quot;,&quot;QObject parent · переиспользует worker&quot;],[&quot;worker&quot;,&quot;sock&quot;,&quot;own&quot;,&quot;QObject parent · также владеет двумя QTimer&quot;],[&quot;wire&quot;,&quot;sock&quot;,&quot;flow&quot;,&quot;kline.* · orderbook.* · publicTrade.*&quot;],[&quot;sock&quot;,&quot;worker&quot;,&quot;qt&quot;,&quot;textMessageReceived → onTextMessageReceived&quot;],[&quot;worker&quot;,&quot;pool&quot;,&quot;qt&quot;,&quot;messageReceived · statusChanged&quot;],[&quot;pool&quot;,&quot;conn&quot;,&quot;qt&quot;,&quot;messageReceived → onWsMessageReceived&quot;]]},{&quot;title&quot;:&quot;Детекторы и CSV&quot;,&quot;desc&quot;:&quot;Два вида CSV и три входа аналитики: кадры стакана, сделки, шаг цены&quot;,&quot;groups&quot;:[[&quot;Вход и состояние&quot;,12,20,1304,225],[&quot;Расчёт признаков и журнал&quot;,12,263,1304,353],[&quot;Экспорт и офлайн-обучение&quot;,12,634,1304,230]],&quot;nodes&quot;:[[&quot;md&quot;,&quot;MarketDataManager&quot;,&quot;кэш шага цены · подписки&quot;,24,71],[&quot;bus&quot;,&quot;EventBus&quot;,&quot;стакан · сделки · tick sizes&quot;,285,71],[&quot;ds&quot;,&quot;DatasetCollector&quot;,&quot;фильтр exchange + symbol&quot;,547,71],[&quot;book&quot;,&quot;OrderBookModel&quot;,&quot;m_book · локальный снимок&quot;,808,71],[&quot;timer&quot;,&quot;QTimer&quot;,&quot;m_exportTimer · 60 секунд&quot;,1075,71],[&quot;ctx&quot;,&quot;DetectionContext&quot;,&quot;«struct» · кадры, сделки, лог&quot;,24,320],[&quot;obh&quot;,&quot;OrderBookHistoryManager&quot;,&quot;глубина 5 · окно 5 мин&quot;,285,320],[&quot;iface&quot;,&quot;IOrderBookFeatureDetector&quot;,&quot;«интерфейс» · detect/reset&quot;,547,320],[&quot;spoof&quot;,&quot;SpoofDetector&quot;,&quot;признаки снятия ликвидности&quot;,808,320],[&quot;ice&quot;,&quot;IcebergDetector&quot;,&quot;пассивное пополнение уровня&quot;,1075,320],[&quot;row&quot;,&quot;OrderBookFeatureRow&quot;,&quot;«struct» · хранится в deque&quot;,24,494],[&quot;log&quot;,&quot;MarketEventLog&quot;,&quot;deque · retention 1 час&quot;,285,494],[&quot;me&quot;,&quot;MarketEvent&quot;,&quot;«struct» · тип Sweep&quot;,547,494],[&quot;agg&quot;,&quot;AggressiveIcebergDetector&quot;,&quot;sweep и повторы по цене&quot;,808,494],[&quot;math&quot;,&quot;DetectorMath&quot;,&quot;«namespace» · работа с ценой&quot;,1075,494],[&quot;df&quot;,&quot;dataset_test_N.csv&quot;,&quot;«файл» · рабочая папка&quot;,24,755],[&quot;csv&quot;,&quot;OrderBookCsvExporter&quot;,&quot;static exportToCsv&quot;,285,755],[&quot;ef&quot;,&quot;*_events.csv&quot;,&quot;«файл» · журнал событий&quot;,547,755],[&quot;cols&quot;,&quot;CsvColumns&quot;,&quot;«namespace» · схема записи&quot;,808,755],[&quot;train&quot;,&quot;train_catboost.py&quot;,&quot;«офлайн» · модели bid / ask&quot;,1075,755]],&quot;edges&quot;:[[&quot;bus&quot;,&quot;ds&quot;,&quot;qt&quot;,&quot;orderBookReceived · instrumentTickSizesLoaded&quot;],[&quot;bus&quot;,&quot;obh&quot;,&quot;qt&quot;,&quot;tradeReceived · сохраняет в m_pendingTrades&quot;],[&quot;ds&quot;,&quot;md&quot;,&quot;call&quot;,&quot;getTickSize · подписка на стакан и сделки&quot;],[&quot;ds&quot;,&quot;book&quot;,&quot;own&quot;,&quot;по значению · applyDelta/setData → snapshot&quot;],[&quot;ds&quot;,&quot;timer&quot;,&quot;own&quot;,&quot;QTimer по значению&quot;],[&quot;timer&quot;,&quot;ds&quot;,&quot;qt&quot;,&quot;timeout → onExportTimer&quot;],[&quot;ds&quot;,&quot;obh&quot;,&quot;own&quot;,&quot;по значению · также QObject parent = collector&quot;],[&quot;ds&quot;,&quot;obh&quot;,&quot;call&quot;,&quot;watch · recordState(snapshot.timestamp, book.snapshot()) · takeHistory&quot;],[&quot;obh&quot;,&quot;ctx&quot;,&quot;flow&quot;,&quot;передаёт текущий/предыдущий кадр, сделки и журнал&quot;],[&quot;obh&quot;,&quot;iface&quot;,&quot;own&quot;,&quot;3 unique_ptr · reset/detect(ctx, row)&quot;],[&quot;spoof&quot;,&quot;iface&quot;,&quot;isa&quot;,&quot;реализует&quot;],[&quot;ice&quot;,&quot;iface&quot;,&quot;isa&quot;,&quot;реализует&quot;],[&quot;agg&quot;,&quot;iface&quot;,&quot;isa&quot;,&quot;реализует&quot;],[&quot;spoof&quot;,&quot;math&quot;,&quot;call&quot;,&quot;priceEqual · sumTradedQtyNearPrice&quot;],[&quot;ice&quot;,&quot;math&quot;,&quot;call&quot;,&quot;sumTradedQtyNearPrice&quot;],[&quot;agg&quot;,&quot;math&quot;,&quot;call&quot;,&quot;sumTradedQtyAtPriceByAggressor&quot;],[&quot;obh&quot;,&quot;log&quot;,&quot;own&quot;,&quot;unique_ptr · пересоздаёт при watch()&quot;],[&quot;agg&quot;,&quot;log&quot;,&quot;call&quot;,&quot;countNear до record → прежние повторы&quot;],[&quot;agg&quot;,&quot;me&quot;,&quot;flow&quot;,&quot;создаёт MarketEventType::Sweep&quot;],[&quot;log&quot;,&quot;me&quot;,&quot;own&quot;,&quot;deque&lt;MarketEvent&gt; по значению&quot;],[&quot;log&quot;,&quot;ef&quot;,&quot;flow&quot;,&quot;читает при watch() · дописывает при record()&quot;],[&quot;obh&quot;,&quot;row&quot;,&quot;flow&quot;,&quot;хранит строки · takeHistory возвращает копию&quot;],[&quot;ds&quot;,&quot;csv&quot;,&quot;call&quot;,&quot;от 2 строк → exportToCsv(rows, path, 60 с)&quot;],[&quot;csv&quot;,&quot;row&quot;,&quot;flow&quot;,&quot;берёт поля признаков и midPrice&quot;],[&quot;csv&quot;,&quot;cols&quot;,&quot;call&quot;,&quot;featureColumns → header/appendValues&quot;],[&quot;csv&quot;,&quot;df&quot;,&quot;flow&quot;,&quot;пишет строки с доступным горизонтом&quot;],[&quot;df&quot;,&quot;train&quot;,&quot;flow&quot;,&quot;read_csv · ручной запуск, отдельный процесс&quot;]]},{&quot;title&quot;:&quot;Интерфейс и владение&quot;,&quot;desc&quot;:&quot;Создание окон, виджеты, слои и переключение инструмента&quot;,&quot;groups&quot;:[[&quot;Запуск и dock-окна&quot;,12,20,1304,238],[&quot;Свечной график, стакан и лента&quot;,12,278,1304,346],[&quot;Ввод и тема&quot;,12,642,1304,229]],&quot;nodes&quot;:[[&quot;main&quot;,&quot;main()&quot;,&quot;AppInitializer::setupGraphiccs()&quot;,24,72],[&quot;mw&quot;,&quot;MainWindow&quot;,&quot;корень QObject-дерева&quot;,285,72],[&quot;wm&quot;,&quot;WindowManager&quot;,&quot;фабрики окон&quot;,547,72],[&quot;am&quot;,&quot;ActionManager&quot;,&quot;QAction::triggered&quot;,808,72],[&quot;ads&quot;,&quot;ads::CDockManager&quot;,&quot;centralWidget · dock-дерево&quot;,1075,72],[&quot;ds&quot;,&quot;DatasetCollector&quot;,&quot;QObject child MainWindow&quot;,24,172],[&quot;md&quot;,&quot;MarketDataManager&quot;,&quot;QObject child MainWindow&quot;,285,172],[&quot;bus&quot;,&quot;EventBus&quot;,&quot;источники данных и symbolChanged&quot;,547,172],[&quot;dock&quot;,&quot;ads::CDockWidget&quot;,&quot;вложенный QWidget-обёртка&quot;,1075,172],[&quot;cc&quot;,&quot;ChartContainer&quot;,&quot;создаёт chartId · группа 0&quot;,24,332],[&quot;fc&quot;,&quot;FastChart&quot;,&quot;QOpenGLWidget&quot;,285,332],[&quot;layers&quot;,&quot;IChartLayer&quot;,&quot;Grid · Candle · Axis · Crosshair&quot;,547,332],[&quot;oc&quot;,&quot;OrderBookContainer&quot;,&quot;snapshot / delta&quot;,808,332],[&quot;tc&quot;,&quot;TimeAndSalesContainer&quot;,&quot;tradeReceived&quot;,1075,332],[&quot;tf&quot;,&quot;TimeFrameWidget&quot;,&quot;intervalChanged&quot;,24,508],[&quot;symbol&quot;,&quot;SymbolLineEdit&quot;,&quot;QLineEdit · автодополнение&quot;,285,508],[&quot;obm&quot;,&quot;OrderBookModel&quot;,&quot;m_model по значению&quot;,547,508],[&quot;ob&quot;,&quot;OrderBookClassic&quot;,&quot;наследует OrderBookBase&quot;,808,508],[&quot;tw&quot;,&quot;TimeAndSalesWidget&quot;,&quot;addTick / clear&quot;,1075,508],[&quot;theme&quot;,&quot;ThemeManager&quot;,&quot;«singleton» · QSS&quot;,24,730],[&quot;ed&quot;,&quot;ThemeEditorWidget&quot;,&quot;Apply Global Style&quot;,285,730],[&quot;qss&quot;,&quot;QssEditor&quot;,&quot;QPlainTextEdit&quot;,547,730],[&quot;css&quot;,&quot;CssHighlighter&quot;,&quot;parent = QTextDocument&quot;,808,730]],&quot;edges&quot;:[[&quot;main&quot;,&quot;mw&quot;,&quot;own&quot;,&quot;стек main() · после QApplication&quot;],[&quot;mw&quot;,&quot;am&quot;,&quot;own&quot;,&quot;QObject parent&quot;],[&quot;mw&quot;,&quot;wm&quot;,&quot;own&quot;,&quot;QObject parent&quot;],[&quot;mw&quot;,&quot;ads&quot;,&quot;own&quot;,&quot;centralWidget / QObject parent&quot;],[&quot;mw&quot;,&quot;md&quot;,&quot;own&quot;,&quot;QObject parent&quot;],[&quot;mw&quot;,&quot;ds&quot;,&quot;own&quot;,&quot;QObject parent · после connectTo(Bybit)&quot;],[&quot;am&quot;,&quot;wm&quot;,&quot;call&quot;,&quot;QAction callback → createWindow&quot;],[&quot;wm&quot;,&quot;ads&quot;,&quot;call&quot;,&quot;addDockWidget после фабрики&quot;],[&quot;ads&quot;,&quot;dock&quot;,&quot;own&quot;,&quot;dock-дерево ADS · DockWidgetDeleteOnClose&quot;],[&quot;dock&quot;,&quot;cc&quot;,&quot;own&quot;,&quot;через QWidget-обёртку · по запросу меню&quot;],[&quot;dock&quot;,&quot;oc&quot;,&quot;own&quot;,&quot;через QWidget-обёртку · по запросу меню&quot;],[&quot;dock&quot;,&quot;tc&quot;,&quot;own&quot;,&quot;через QWidget-обёртку · по запросу меню&quot;],[&quot;dock&quot;,&quot;ed&quot;,&quot;own&quot;,&quot;через QWidget-обёртку · по запросу меню&quot;],[&quot;cc&quot;,&quot;fc&quot;,&quot;own&quot;,&quot;QObject parent · setChartId / setContext&quot;],[&quot;fc&quot;,&quot;layers&quot;,&quot;own&quot;,&quot;unique_ptr&lt;IChartLayer&gt; · четыре реализации&quot;],[&quot;cc&quot;,&quot;tf&quot;,&quot;own&quot;,&quot;QObject parent&quot;],[&quot;tf&quot;,&quot;fc&quot;,&quot;qt&quot;,&quot;intervalChanged → switchInterval&quot;],[&quot;cc&quot;,&quot;symbol&quot;,&quot;own&quot;,&quot;QObject parent&quot;],[&quot;oc&quot;,&quot;symbol&quot;,&quot;own&quot;,&quot;отдельный экземпляр · QObject parent&quot;],[&quot;tc&quot;,&quot;symbol&quot;,&quot;own&quot;,&quot;отдельный экземпляр · QObject parent&quot;],[&quot;oc&quot;,&quot;ob&quot;,&quot;own&quot;,&quot;QObject parent · setData/applyDelta через OrderBookBase&quot;],[&quot;ob&quot;,&quot;obm&quot;,&quot;own&quot;,&quot;в базовом OrderBookBase · по значению&quot;],[&quot;tc&quot;,&quot;tw&quot;,&quot;own&quot;,&quot;QObject parent · addTick/clear&quot;],[&quot;bus&quot;,&quot;fc&quot;,&quot;qt&quot;,&quot;deepHistoryReady · liveCandleReceived&quot;],[&quot;bus&quot;,&quot;oc&quot;,&quot;qt&quot;,&quot;orderBookReceived&quot;],[&quot;bus&quot;,&quot;tc&quot;,&quot;qt&quot;,&quot;tradeReceived&quot;],[&quot;bus&quot;,&quot;cc&quot;,&quot;qt&quot;,&quot;symbolChanged · exchange и совпавшая положительная группа&quot;],[&quot;bus&quot;,&quot;oc&quot;,&quot;qt&quot;,&quot;symbolChanged · exchange и совпавшая положительная группа&quot;],[&quot;bus&quot;,&quot;tc&quot;,&quot;qt&quot;,&quot;symbolChanged · фильтрует только exchange&quot;],[&quot;cc&quot;,&quot;bus&quot;,&quot;qt&quot;,&quot;symbolChanged при собственной положительной группе&quot;],[&quot;oc&quot;,&quot;bus&quot;,&quot;qt&quot;,&quot;symbolChanged при собственной положительной группе&quot;],[&quot;tc&quot;,&quot;bus&quot;,&quot;qt&quot;,&quot;symbolChanged с groupId = 0&quot;],[&quot;fc&quot;,&quot;md&quot;,&quot;call&quot;,&quot;requestHistory · (un)subscribe Kline&quot;],[&quot;oc&quot;,&quot;md&quot;,&quot;call&quot;,&quot;(un)subscribe OrderBook&quot;],[&quot;tc&quot;,&quot;md&quot;,&quot;call&quot;,&quot;(un)subscribe Trades&quot;],[&quot;theme&quot;,&quot;mw&quot;,&quot;qt&quot;,&quot;themeChanged → qApp-&gt;setStyleSheet&quot;],[&quot;ed&quot;,&quot;theme&quot;,&quot;call&quot;,&quot;кнопка применяет QSS&quot;],[&quot;ed&quot;,&quot;qss&quot;,&quot;own&quot;,&quot;QObject parent&quot;],[&quot;qss&quot;,&quot;css&quot;,&quot;own&quot;,&quot;через document()&quot;],[&quot;ds&quot;,&quot;md&quot;,&quot;assoc&quot;,&quot;получает через конструктор · хранит QPointer&lt;MarketDataManager&gt;&quot;]]},{&quot;title&quot;:&quot;Планы и заготовки&quot;,&quot;desc&quot;:&quot;Пунктир показывает проектируемые соединения из §5 ROADMAP. Существующие определения подписаны отдельно.&quot;,&quot;groups&quot;:[[&quot;Рабочие компоненты и план sweep&quot;,12,20,1304,322],[&quot;Без подтверждённого подключения&quot;,12,360,1304,341]],&quot;nodes&quot;:[[&quot;agg&quot;,&quot;AggressiveIcebergDetector&quot;,&quot;реализован · пишет Sweep&quot;,24,65],[&quot;log&quot;,&quot;MarketEventLog&quot;,&quot;реализован · память и диск&quot;,285,65],[&quot;obh&quot;,&quot;OrderBookHistoryManager&quot;,&quot;реализован · watch()&quot;,547,65],[&quot;bus&quot;,&quot;EventBus&quot;,&quot;marketEventDetected отсутствует&quot;,808,65],[&quot;fc&quot;,&quot;FastChart&quot;,&quot;свечи · подписки на sweep нет&quot;,1075,65],[&quot;file&quot;,&quot;*_events.csv&quot;,&quot;реализован · файл журнала&quot;,285,223],[&quot;series&quot;,&quot;MarketEventSeries&quot;,&quot;alias · вне MarketEventLog&quot;,547,223],[&quot;axis&quot;,&quot;CandleTimeAxis&quot;,&quot;реализованы методы · без вызовов&quot;,808,223],[&quot;sweep&quot;,&quot;SweepLayer&quot;,&quot;объявлен · .cpp пуст&quot;,1075,223],[&quot;lp&quot;,&quot;LinkManager&quot;,&quot;реализован · вызовов нет&quot;,24,423],[&quot;deps&quot;,&quot;ChartDependencies&quot;,&quot;поле LinkManager* · без сборки&quot;,285,423],[&quot;predict&quot;,&quot;MarketPredictor&quot;,&quot;реализован · вне UI и коллектора&quot;,547,423],[&quot;wrap&quot;,&quot;ModelCalcerWrapper&quot;,&quot;CatBoost · runtime wrapper&quot;,808,423],[&quot;lay&quot;,&quot;IChartLayer&quot;,&quot;интерфейс слоёв&quot;,1075,423],[&quot;cluster&quot;,&quot;OrderBookCluster&quot;,&quot;закомментирован/отключён&quot;,24,570],[&quot;planned&quot;,&quot;watchlist · portfolio&quot;,&quot;«план» · также Finam, индикаторы, BinaryStorage&quot;,285,570],[&quot;time&quot;,&quot;TimeSortedSeries&lt;T&gt;&quot;,&quot;шаблон · не хранилище журнала&quot;,547,570],[&quot;projection&quot;,&quot;Projection&quot;,&quot;inline-реализация · без вызовов&quot;,808,570]],&quot;edges&quot;:[[&quot;agg&quot;,&quot;log&quot;,&quot;call&quot;,&quot;countNear / record&quot;],[&quot;obh&quot;,&quot;log&quot;,&quot;own&quot;,&quot;unique_ptr · watch()&quot;],[&quot;log&quot;,&quot;file&quot;,&quot;flow&quot;,&quot;append / загрузка самого журнала&quot;],[&quot;log&quot;,&quot;obh&quot;,&quot;plan&quot;,&quot;план · callback в record()&quot;],[&quot;obh&quot;,&quot;bus&quot;,&quot;plan&quot;,&quot;план · emit marketEventDetected&quot;],[&quot;bus&quot;,&quot;fc&quot;,&quot;plan&quot;,&quot;план · подписка и фильтр&quot;],[&quot;fc&quot;,&quot;sweep&quot;,&quot;plan&quot;,&quot;план · слой и передача событий&quot;],[&quot;file&quot;,&quot;sweep&quot;,&quot;plan&quot;,&quot;план · история → слой через график&quot;],[&quot;sweep&quot;,&quot;axis&quot;,&quot;plan&quot;,&quot;план · привязка времени к свече&quot;],[&quot;sweep&quot;,&quot;projection&quot;,&quot;plan&quot;,&quot;план · проекция в пиксели&quot;],[&quot;sweep&quot;,&quot;lay&quot;,&quot;isa&quot;,&quot;наследование уже объявлено&quot;],[&quot;deps&quot;,&quot;lp&quot;,&quot;flow&quot;,&quot;указатель в ChartDependencies · нет подтверждённого владельца&quot;],[&quot;predict&quot;,&quot;wrap&quot;,&quot;own&quot;,&quot;unique_ptr · CalcFlat(8 свечных признаков)&quot;],[&quot;series&quot;,&quot;time&quot;,&quot;flow&quot;,&quot;using MarketEventSeries = TimeSortedSeries&lt;MarketEvent, SameMarketEvent&gt;&quot;]]}];
+const notes = [[[&quot;Сеть и сигналы&quot;,&quot;src/core/network/bybit/{BybitConnector,WebSocketPool,WebSocketWorker}.cpp · src/core/events/EventBus.h&quot;],[&quot;Запуск&quot;,&quot;src/ui/frame/MainWindow.cpp · src/core/managers/MarketDataManager.cpp · src/core/marketdata/DatasetCollector.cpp&quot;],[&quot;Порядок запуска&quot;,&quot;MainWindow регистрирует фабрику и подключает Bybit, затем создаёт DatasetCollector. Коллектор сразу просит OrderBook и Trades. Асинхронные метаданные приходят отдельно. При tickSize ≤ 0 строки отбрасываются.&quot;],[&quot;Два экземпляра модели&quot;,&quot;DatasetCollector обновляет свой OrderBookModel. В видимом стакане отдельная модель живёт внутри OrderBookBase. Оба получают исходный поток через EventBus.&quot;],[&quot;Направление&quot;,&quot;Запросы подписок идут через MarketDataManager. Входящие рыночные данные BybitConnector публикует прямо на EventBus.&quot;]],[[&quot;Подписки и темы&quot;,&quot;src/core/network/bybit/BybitConnector.cpp · WebSocketPool.cpp · WebSocketWorker.cpp&quot;],[&quot;REST и график&quot;,&quot;src/core/storage/CandleHistoryManager.cpp · src/ui/charts/FastChart.cpp · src/core/events/EventBus.h&quot;],[&quot;Ключ шага цены&quot;,&quot;BybitConnector объединяет шаги из spot, linear, inverse и option по symbol. При повторе ключа последнее полученное значение может относиться к другому рынку. Запросы instruments-info не обходят cursor.&quot;],[&quot;Контекст истории&quot;,&quot;Менеджер хранит один текущий контекст на биржу и проверяет страницы по symbol. При параллельных запросах графиков возможны смешение истории одного символа или потеря страниц другого. FastChart фильтрует уже итоговый сигнал по chartId, exchange и symbol.&quot;],[&quot;Ошибки REST&quot;,&quot;historyLoadFailed испускается, получатель отсутствует. При неудачной ленивой догрузке m_isLoadingHistory может остаться true. QNetworkAccessManager создаётся без родителя и явного удаления.&quot;],[&quot;Контекст live&quot;,&quot;Pool разделён по URL и типу потока. EventBus передаёт exchange и symbol, свечам дополнительно interval. marketType отсутствует в live-сигналах, поэтому фильтры не различают одинаковый symbol на разных рынках.&quot;]],[[&quot;Коллектор и окно&quot;,&quot;src/core/marketdata/DatasetCollector.{h,cpp} · OrderBookHistoryManager.cpp · OrderBookCsvExporter.cpp&quot;],[&quot;Детекторы и журнал&quot;,&quot;src/core/marketdata/detectors/ · src/core/marketdata/log/MarketEventLog.cpp · CMakeLists.txt&quot;],[&quot;Кадры&quot;,&quot;recordState получает timestamp входного кадра Bybit и восстановленный snapshot. Для строки нужны положительный tickSize, непустые стороны и положительный спред. watch() пересоздаёт журнал и сбрасывает детекторы.&quot;],[&quot;Два назначения CSV&quot;,&quot;MarketEventLog дописывает события в PROJECT_LOG_DIR из CMake (есть запасной путь AppData/event_logs). Экспортёр раз в минуту берёт копию скользящего окна и пишет dataset_test_N.csv относительно текущей папки. Для target сравнивает midPrice с первой строкой на горизонте ≥ 60 с.&quot;],[&quot;Заготовка каталога&quot;,&quot;createRunDirectory() в незакоммиченном DatasetCollector.cpp не вызывается. Кроме того, успешный mkpath() ошибочно трактуется как сбой. Успешные экспорты пока пишутся по прежнему пути.&quot;],[&quot;Порядок времени&quot;,&quot;Вытеснение строк и событий обрабатывает очередь с головы. Проверки порядка вставки нет. Бинарный поиск будущего кадра в экспортёре предполагает сортировку по времени.&quot;],[&quot;Офлайн&quot;,&quot;ml/train_catboost.py читает подходящие CSV из заданной папки отдельным запуском. Связь с runtime MarketPredictor не подтверждена.&quot;]],[[&quot;Запуск и фабрики&quot;,&quot;src/main.cpp · src/ui/frame/{MainWindow,WindowManager,ActionManager}.cpp&quot;],[&quot;Рендеринг и фильтры&quot;,&quot;src/ui/charts/{ChartContainer,FastChart}.cpp · src/ui/charts/orderbook/ · src/ui/charts/timeandsales/&quot;],[&quot;Состояние исторических и live-свечей&quot;,&quot;Итог REST фильтруется по chartId, бирже и символу. Live дополнительно требует совпавший интервал и загруженную непустую историю.&quot;],[&quot;Смена символа&quot;,&quot;ChartContainer и OrderBookContainer принимают broadcast только для совпавшей положительной группы. Оба начинают с 0, мест вызова setLinkGroupId() в src нет. TimeAndSalesContainer принимает любой groupId той же биржи и публикует 0, поэтому смена символа может затронуть другие ленты этой же биржи.&quot;],[&quot;Состояние интерфейса&quot;,&quot;Сетевой статус в MainWindow уходит в qDebug. `Tools.Properties` создаёт пустой QWidget.&quot;]],[[&quot;План&quot;,&quot;docs/ROADMAP.md, §5 · история маркеров и онлайн-публикация sweep&quot;],[&quot;Сверка с кодом&quot;,&quot;src/core/events/EventBus.h · src/core/marketdata/log/MarketEventLog.* · src/ui/charts/layers/SweepLayer.* · src/ui/charts/FastChart.cpp&quot;],[&quot;Уже написано&quot;,&quot;CandleTimeAxis::indexAt() и visibleTimeRange() определены в .cpp. Projection реализован inline. SweepLayer объявлен, cpp пуст. Вызовов этих компонентов из рабочего графика не найдено.&quot;],[&quot;Риск заготовки&quot;,&quot;visibleTimeRange() обращается к свечам без собственной проверки пустого диапазона. Текущий график этот метод не вызывает.&quot;],[&quot;Отдельные компоненты&quot;,&quot;LinkManager, MarketPredictor и MarketEventSeries имеют определения, но текущий поток их не использует. OrderBookCluster отключён.&quot;]]];
+const classMembers = {
+ EventBus: [[&quot;public&quot;,[&quot;static EventBus&amp; instance()&quot;,&quot;EventBus(const EventBus&amp;) = delete&quot;,&quot;EventBus&amp; operator=(const EventBus&amp;) = delete&quot;]],[&quot;signals&quot;,[&quot;void networkStatusChanged(const QString&amp; exchange, const QString&amp; status)&quot;,&quot;void deepHistoryReady(int chartId, const QString&amp; exchange, const QString&amp; symbol, const std::vector&lt;Candle&gt;&amp; candles)&quot;,&quot;void liveCandleReceived(const QString&amp; exchange, const QString&amp; symbol, const ChartInterval&amp; interval, const Candle&amp; candle)&quot;,&quot;void symbolChanged(const QString&amp; exchange, const QString&amp; symbol, int linkGroupId = 0)&quot;,&quot;void availableSymbolsLoaded(const QString&amp; exchange, const QList&lt;std::pair&lt;QString, QString&gt;&gt;&amp; symbols)&quot;,&quot;void instrumentTickSizesLoaded(const QString&amp; exchange, const QHash&lt;QString, double&gt;&amp; tickSizes)&quot;,&quot;void orderBookReceived(const QString&amp; exchange, const QString&amp; symbol, const OrderBookSnapshot&amp; snapshot, bool isDelta)&quot;,&quot;void tradeReceived(const QString&amp; exchange, const QString&amp; symbol, const TradeTick&amp; tick)&quot;]],[&quot;private&quot;,[&quot;explicit EventBus(QObject* parent = nullptr)&quot;,&quot;~EventBus() override = default&quot;]]],
+ DatasetCollector: [[&quot;public&quot;,[&quot;explicit DatasetCollector(MarketDataManager* dataManager, const QString&amp; exchange, const QString&amp; symbol, QObject* parent = nullptr)&quot;]],[&quot;public slots&quot;,[&quot;void onOrderBookReceived(const QString&amp; exchange, const QString&amp; symbol, const OrderBookSnapshot&amp; snapshot, bool isDelta)&quot;,&quot;void onTickSizesLoaded(const QString&amp; exchange, const QHash&lt;QString, double&gt;&amp; tickSizes)&quot;,&quot;void onExportTimer()&quot;]],[&quot;private&quot;,[&quot;QPointer&lt;MarketDataManager&gt; m_dataManager&quot;,&quot;QString m_exchange&quot;,&quot;QString m_symbol&quot;,&quot;OrderBookModel m_currentOrderBook&quot;,&quot;OrderBookHistoryManager m_featureHistory&quot;,&quot;QTimer m_exportTimer&quot;,&quot;QString m_runDirectory&quot;,&quot;int m_exportCounter = 0&quot;]]],
+ DetectionContext: [[&quot;public&quot;,[&quot;const OrderBookSnapshot* prevBook = nullptr&quot;,&quot;bool hasPrevBook = false&quot;,&quot;const OrderBookSnapshot* currentBook = nullptr&quot;,&quot;qint64 currentTimestamp = 0&quot;,&quot;double tickTolerance = 0.0&quot;,&quot;const std::vector&lt;TradeTick&gt;* pendingTrades = nullptr&quot;,&quot;int depthLevels = 5&quot;,&quot;MarketEventLog* eventLog = nullptr&quot;]]],
+ OrderBookHistoryManager: [[&quot;public&quot;,[&quot;explicit OrderBookHistoryManager(int depthLevels = 5, qint64 retentionsMs = OrderBookConfig::kDefaultRetentionMs, QObject* parent = nullptr)&quot;,&quot;void watch(const QString&amp; exchange, const QString&amp; symbol, double tickSize)&quot;,&quot;void recordState(qint64 currentTimestamp, const OrderBookSnapshot&amp; currentBook)&quot;,&quot;QVector&lt;OrderBookFeatureRow&gt; takeHistory() const&quot;,&quot;void clearHistory()&quot;]],[&quot;public slots&quot;,[&quot;void onTradeReceived(const QString&amp; exchange, const QString&amp; symbol, const TradeTick&amp; tick)&quot;]],[&quot;private&quot;,[&quot;int m_depthLevels&quot;,&quot;qint64 m_retentionMs&quot;,&quot;std::deque&lt;OrderBookFeatureRow&gt; m_historyRows&quot;,&quot;OrderBookSnapshot m_prev1&quot;,&quot;OrderBookSnapshot m_prev2&quot;,&quot;bool m_hasPrev1 = false&quot;,&quot;bool m_hasPrev2 = false&quot;,&quot;QString m_watchedExchange&quot;,&quot;QString m_watchedSymbol&quot;,&quot;double m_tickSize = 0.0&quot;,&quot;std::vector&lt;TradeTick&gt; m_pendingTrades&quot;,&quot;bool m_tickSizeWarned = false&quot;,&quot;std::vector&lt;std::unique_ptr&lt;IOrderBookFeatureDetector&gt;&gt; m_detectors&quot;,&quot;std::unique_ptr&lt;MarketEventLog&gt; m_eventLog&quot;,&quot;void evicOldRows(qint64 currentTimestamp)&quot;,&quot;float calcDepthImbalance(const OrderBookSnapshot&amp; book) const&quot;]]],
+ IOrderBookFeatureDetector: [[&quot;public&quot;,[&quot;virtual ~IOrderBookFeatureDetector() = default&quot;,&quot;virtual void detect(const DetectionContext&amp; ctx, OrderBookFeatureRow&amp; outRow) = 0&quot;,&quot;[[nodiscard]] virtual QString name() const = 0&quot;,&quot;virtual void reset()&quot;]]],
+ OrderBookFeatureRow: [[&quot;public&quot;,[&quot;qint64 timestamp&quot;,&quot;double bestBid&quot;,&quot;double bestAsk&quot;,&quot;double spread&quot;,&quot;float imbalanceL1&quot;,&quot;float imbalanceSma3&quot;,&quot;float bidSpoofDrop&quot;,&quot;float askSpoofDrop&quot;,&quot;float bidFakeRatio&quot;,&quot;float askFakeRatio&quot;,&quot;float volumeDepthBids&quot;,&quot;float volumeDepthAsks&quot;,&quot;double midPrice&quot;,&quot;int bidIcebergRefillCount&quot;,&quot;int askIcebergRefillCount&quot;,&quot;float bidIcebergRefillQty&quot;,&quot;float askIcebergRefillQty&quot;,&quot;int bidIcebergInstantRefillCount&quot;,&quot;int askIcebergInstantRefillCount&quot;,&quot;float bidIcebergInstantRefillQty&quot;,&quot;float askIcebergInstantRefillQty&quot;,&quot;int bidSweepLevels&quot;,&quot;int askSweepLevels&quot;,&quot;float bidSweepQty&quot;,&quot;float askSweepQty&quot;,&quot;float bidSweepRestedQty&quot;,&quot;float askSweepRestedQty&quot;,&quot;int bidSweepRepeatCount&quot;,&quot;int bidSweepRepeatCountNarrow&quot;,&quot;int askSweepRepeatCount&quot;,&quot;int askSweepRepeatCountNarrow&quot;,&quot;bool isValid&quot;]]],
+ MarketEventLog: [[&quot;public&quot;,[&quot;explicit MarketEventLog(const QString&amp; logFilePath, qint64 retentionMs)&quot;,&quot;void record(const MarketEvent&amp; event)&quot;,&quot;void evictStale(qint64 currentTimestamp)&quot;,&quot;[[nodiscard]] int countNear(MarketEventType type, const QString&amp; side, double price, double priceTolerance) const&quot;]],[&quot;private&quot;,[&quot;void loadFromDisk()&quot;,&quot;void appendToDisk(const MarketEvent&amp; event) const&quot;,&quot;static QString typeToString(const MarketEventType&amp; event)&quot;,&quot;static std::optional&lt;MarketEventType&gt; typeFromString(const QString&amp; text)&quot;,&quot;static constexpr int kLogLineFieldCount = 5&quot;,&quot;QString m_logFilePath&quot;,&quot;qint64 m_retentionMs&quot;,&quot;std::deque&lt;MarketEvent&gt; m_events&quot;]]]
+};
+const uml = document.getElementById(&#x27;qt-uml&#x27;);
+const get = id =&gt; uml.querySelector(&#x27;#qt-&#x27; + id);
+const svg = get(&#x27;map&#x27;), pane = get(&#x27;viewport&#x27;), nav = uml.querySelector(&#x27;nav&#x27;);
+const legend = {
+ own:[&#x27;Композиция&#x27;,&#x27;◆&#x27;], qt:[&#x27;Qt-сигнал&#x27;,&#x27;→&#x27;], call:[&#x27;Вызов / зависимость&#x27;,&#x27;›&#x27;],
+ isa:[&#x27;Наследование&#x27;,&#x27;△&#x27;], assoc:[&#x27;Ассоциация&#x27;,&#x27;→&#x27;], flow:[&#x27;Поток данных&#x27;,&#x27;›&#x27;], plan:[&#x27;План&#x27;,&#x27;→&#x27;]
+};
+const svgNS=&#x27;http://www.w3.org/2000/svg&#x27;, W=1328, NW=210, NH=58;
+const el = (tag, attrs={}, label=&#x27;&#x27;) =&gt; {
+ const node=document.createElementNS(svgNS,tag);
+ for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+ if(label) node.textContent=label;
+ return node;
+};
+function addElement(parent, tag, value, className) {
+ const item=document.createElement(tag);
+ if(value) item.textContent=value;
+ if(className) item.className=className;
+ parent.append(item);
+ return item;
+}
+for(const [kind,[label,symbol]] of Object.entries(legend)) {
+ const entry=addElement(get(&#x27;legend&#x27;),&#x27;span&#x27;,&#x27;&#x27;,kind);
+ const icon=el(&#x27;svg&#x27;,{width:28,height:16,viewBox:&#x27;0 0 28 16&#x27;,&#x27;aria-hidden&#x27;:&#x27;true&#x27;});
+ icon.append(el(&#x27;path&#x27;,{d:&#x27;M2 8 H25&#x27;,class:&#x27;line&#x27;}),el(&#x27;text&#x27;,{x:kind===&#x27;own&#x27;?0:20,y:12,fill:&#x27;currentColor&#x27;,&#x27;font-size&#x27;:12},symbol));
+ entry.append(icon,document.createTextNode(label));
+}
+addElement(get(&#x27;legend&#x27;),&#x27;span&#x27;,&#x27;Номера раскрывают подписи связей&#x27;);
+let page=0, scale=1, fitMode=true, graphHeight=825, nodeItems=new Map(), edgeItems=[], picked=null;
+const tabs=views.map((view,i)=&gt;{
+ const b=addElement(nav,&#x27;button&#x27;,view.title,&#x27;btn&#x27;);
+ b.type=&#x27;button&#x27;; b.id=&#x27;qt-tab-&#x27;+i; b.setAttribute(&#x27;role&#x27;,&#x27;tab&#x27;); b.setAttribute(&#x27;aria-controls&#x27;,&#x27;qt-panel&#x27;);
+ b.addEventListener(&#x27;click&#x27;,()=&gt;draw(i)); return b;
+});
+function size(next, origin=[0,0], fit=false){
+ const before=scale, [x,y]=origin;
+ const left=pane.scrollLeft, top=pane.scrollTop;
+ fitMode=fit;
+ scale=Math.min(2.8,Math.max(.19,next));
+ svg.setAttribute(&#x27;width&#x27;,Math.round(W*scale)); svg.setAttribute(&#x27;height&#x27;,Math.round(graphHeight*scale));
+ get(&#x27;scale&#x27;).textContent=Math.round(scale*100)+&#x27;%&#x27;;
+ pane.scrollLeft=(left+x)*scale/before-x;
+ pane.scrollTop=(top+y)*scale/before-y;
+}
+function fit(){size((pane.clientWidth-2)/W,[0,0],true);pane.scrollLeft=0;}
+get(&#x27;fit&#x27;).onclick=fit;
+get(&#x27;minus&#x27;).onclick=()=&gt;size(scale/1.25,[pane.clientWidth/2,pane.clientHeight/2]);
+get(&#x27;plus&#x27;).onclick=()=&gt;size(scale*1.25,[pane.clientWidth/2,pane.clientHeight/2]);
+new ResizeObserver(()=&gt;{if(fitMode)fit();}).observe(pane);
+pane.addEventListener(&#x27;wheel&#x27;,e=&gt;{
+ if(!e.ctrlKey &amp;&amp; !e.metaKey)return;
+ e.preventDefault();const r=pane.getBoundingClientRect();
+ size(scale*Math.exp(-e.deltaY*.002),[e.clientX-r.left,e.clientY-r.top]);
+},{passive:false});
+let drag=null;
+pane.addEventListener(&#x27;pointerdown&#x27;,e=&gt;{
+ if(e.button!==0||e.target.closest(&#x27;.node,.edge&#x27;))return;
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:pane.scrollLeft,top:pane.scrollTop,moved:false};
+ pane.setPointerCapture(e.pointerId);pane.setAttribute(&#x27;data-dragging&#x27;,&#x27;&#x27;);
+});
+pane.addEventListener(&#x27;pointermove&#x27;,e=&gt;{
+ if(!drag||drag.id!==e.pointerId)return;
+ if(Math.abs(drag.x-e.clientX)+Math.abs(drag.y-e.clientY)&gt;4)drag.moved=true;
+ pane.scrollLeft=drag.left+drag.x-e.clientX;pane.scrollTop=drag.top+drag.y-e.clientY;
+});
+function stopDrag(e){
+ if(drag?.id!==e.pointerId)return;
+ if(!drag.moved&amp;&amp;e.type===&#x27;pointerup&#x27;)select(null);
+ drag=null;pane.removeAttribute(&#x27;data-dragging&#x27;);
+}
+pane.addEventListener(&#x27;pointerup&#x27;,stopDrag);
+pane.addEventListener(&#x27;pointercancel&#x27;,stopDrag);
+function endpoints(node,offset) {
+ const [,,,x,y]=node;
+ return [
+ [[x,y+NH/2+offset],[x-10,y+NH/2+offset]],
+ [[x+NW,y+NH/2+offset],[x+NW+10,y+NH/2+offset]],
+ [[x+NW/2+offset,y],[x+NW/2+offset,y-10]],
+ [[x+NW/2+offset,y+NH],[x+NW/2+offset,y+NH+10]]
+ ];
+}
+function cuts([x,y],[a,b],[,,,u,v],margin=4) {
+ const loX=u-margin,hiX=u+NW+margin,loY=v-margin,hiY=v+NH+margin;
+ if(x===a)return x&gt;loX&amp;&amp;x&lt;hiX&amp;&amp;Math.max(y,b)&gt;loY&amp;&amp;Math.min(y,b)&lt;hiY;
+ return y&gt;loY&amp;&amp;y&lt;hiY&amp;&amp;Math.max(x,a)&gt;loX&amp;&amp;Math.min(x,a)&lt;hiX;
+}
+function route(a,b,nodes,i,usage,placed) {
+ const preferredOffset=[0,-12,12,-20,20][i%5];
+ const gridX=[15,W-18], gridY=[55,graphHeight-14];
+ for(const [,,,x,y] of nodes) {gridX.push(x-13,x+NW+13);gridY.push(y-12,y+NH+12);}
+ const asSegment=(u,v)=&gt;{
+  const axis=u[0]===v[0]?0:1;
+  return {axis,lane:u[axis],start:Math.min(u[1-axis],v[1-axis]),end:Math.max(u[1-axis],v[1-axis])};
+ };
+ let best, min=Infinity;
+ const obstacles=nodes.filter(n=&gt;n!==a&amp;&amp;n!==b);
+ for(const offset of [preferredOffset,preferredOffset-5,preferredOffset+5])
+ for(const [p,s] of endpoints(a,offset)) for(const [q,t] of endpoints(b,-offset)){
+  const options=[[[t[0],s[1]]],[[s[0],t[1]]]];
+  for(const x of gridX)options.push([[x,s[1]],[x,t[1]]]);
+  for(const y of gridY)options.push([[s[0],y],[t[0],y]]);
+  for(const option of options){
+   const middle=[s,...option,t].filter((v,j,all)=&gt;!j||String(v)!==String(all[j-1]));
+   const points=[p,...middle,q];
+   let cost=points.length*8+(offset===preferredOffset?0:12);
+   for(let j=1;j&lt;points.length;j++){
+    const u=points[j-1],v=points[j],len=Math.abs(u[0]-v[0])+Math.abs(u[1]-v[1]);
+    if(len===0)continue;
+    if(j&gt;1&amp;&amp;cuts(u,v,a,1))cost+=2000;
+    if(j&lt;points.length-1&amp;&amp;cuts(u,v,b,1))cost+=2000;
+    for(const n of obstacles) if(cuts(u,v,n))cost+=3000;
+    const {axis,lane,start,end}=asSegment(u,v);
+    cost+=len;
+    for(const taken of usage[axis].get(lane)||[]){
+     const sharedLength=Math.min(end,taken.end)-Math.max(start,taken.start);
+     if(sharedLength&gt;0)cost+=350+sharedLength*12;
+    }
+   }
+   if(cost&lt;min){min=cost;best=points;}
+  }
+ }
+ const aligned=(a,b,c)=&gt; (a[0]===b[0]&amp;&amp;b[0]===c[0]&amp;&amp;(b[1]-a[1])*(c[1]-b[1])&gt;=0) ||
+                            (a[1]===b[1]&amp;&amp;b[1]===c[1]&amp;&amp;(b[0]-a[0])*(c[0]-b[0])&gt;=0);
+ const merged=[];
+ for(const p of best){
+  if(merged.length&gt;=2 &amp;&amp; aligned(merged.at(-2),merged.at(-1),p))merged.pop();
+  merged.push(p);
+ }
+ const segments=merged.slice(1).map((p,j)=&gt;{
+  const q=merged[j],d=Math.abs(p[0]-q[0])+Math.abs(p[1]-q[1]);
+  if(d&gt;0){
+   const {axis,lane,start,end}=asSegment(p,q);
+   const occupied=usage[axis].get(lane)||[];
+   occupied.push({start,end});
+   usage[axis].set(lane,occupied);
+  }
+  return {p,q,d};
+ }).sort((u,v)=&gt;v.d-u.d);
+ const centers=segments.filter(s=&gt;s.d&gt;=18).flatMap(({p,q})=&gt;[.50,.35,.65,.2,.8].map(t=&gt;[p[0]*t+q[0]*(1-t),p[1]*t+q[1]*(1-t)]));
+ const fits=([x,y])=&gt;x&gt;15&amp;&amp;x&lt;W-15&amp;&amp;y&gt;16&amp;&amp;y&lt;graphHeight-13 &amp;&amp;
+  !nodes.some(n=&gt;x&gt;n[3]-13&amp;&amp;x&lt;n[3]+NW+13&amp;&amp;y&gt;n[4]-10&amp;&amp;y&lt;n[4]+NH+10) &amp;&amp;
+  !placed.some(([u,v])=&gt;Math.abs(x-u)&lt;26&amp;&amp;Math.abs(y-v)&lt;20) &amp;&amp;
+  !views[page].groups.some((g)=&gt; y&gt;g[2]+7&amp;&amp;y&lt;g[2]+36&amp;&amp;x&lt;g[1]+g[0].length*8+30);
+ let badge=centers.find(fits), leader;
+ if(!badge){
+  const origins=centers.length?centers:[best[2]];
+  scan: for(const r of [13,20,27,35,45,56,70,90,110]){
+   for(const at of origins){
+    for(const [dx,dy] of [[0,-r],[0,r],[-r,0],[r,0],[-r,-r],[r,r],[-r,r],[r,-r]]){
+     const candidate=[at[0]+dx,at[1]+dy];
+     if(fits(candidate)){badge=candidate;leader=at;break scan;}
+    }
+   }
+  }
+ }
+ badge ||= centers[0] || best[2];
+ placed.push(badge);
+ return {d:merged.map(([x,y],j)=&gt;(j?&#x27;L&#x27;:&#x27;M&#x27;)+x+&#x27; &#x27;+y).join(&#x27; &#x27;),badge,leader};
+}
+const memberCard=get(&#x27;class-members&#x27;);
+let memberAnchor=null, memberHideTimer;
+function hideMembers(){
+ clearTimeout(memberHideTimer);
+ memberAnchor?.removeAttribute(&#x27;aria-describedby&#x27;);
+ memberAnchor=null;
+ memberCard.hidden=true;
+}
+function deferHideMembers(){
+ clearTimeout(memberHideTimer);
+ memberHideTimer=setTimeout(hideMembers,240);
+}
+function showMembers(anchor,name){
+ clearTimeout(memberHideTimer);
+ if(memberAnchor===anchor)return;
+ hideMembers();
+ memberAnchor=anchor;
+ memberCard.replaceChildren();
+ addElement(memberCard,&#x27;strong&#x27;,name);
+ for(const [visibility,entries] of classMembers[name]){
+  const section=addElement(memberCard,&#x27;section&#x27;);
+  addElement(section,&#x27;div&#x27;,visibility,&#x27;access&#x27;);
+  const list=addElement(section,&#x27;ul&#x27;);
+  const prefix=visibility===&#x27;private&#x27;?&#x27;− &#x27;:&#x27;+ &#x27;;
+  for(const entry of entries)addElement(addElement(list,&#x27;li&#x27;),&#x27;code&#x27;,prefix+entry);
+ }
+ memberCard.hidden=false;
+ memberCard.scrollTop=0;
+ const bounds=anchor.getBoundingClientRect();
+ const width=memberCard.offsetWidth, height=memberCard.offsetHeight;
+ const gap=8, screenWidth=document.documentElement.clientWidth, screenHeight=window.innerHeight;
+ const right=bounds.right+gap, left=bounds.left-width-gap;
+ let x=right+width&lt;=screenWidth-gap?right:Math.max(gap,left);
+ let y=Math.max(gap,Math.min(bounds.top,screenHeight-height-gap));
+ if(right+width&gt;screenWidth-gap &amp;&amp; left&lt;gap){
+  x=Math.max(gap,Math.min(bounds.left,screenWidth-width-gap));
+  const below=bounds.bottom+gap;
+  y=below+height&lt;=screenHeight-gap?below:Math.max(gap,bounds.top-height-gap);
+ }
+ memberCard.style.left=x+&#x27;px&#x27;;
+ memberCard.style.top=y+&#x27;px&#x27;;
+ anchor.setAttribute(&#x27;aria-describedby&#x27;,memberCard.id);
+}
+memberCard.addEventListener(&#x27;pointerenter&#x27;,()=&gt;clearTimeout(memberHideTimer));
+memberCard.addEventListener(&#x27;pointerleave&#x27;,deferHideMembers);
+pane.addEventListener(&#x27;scroll&#x27;,hideMembers,{passive:true});
+window.addEventListener(&#x27;resize&#x27;,hideMembers);
+
+function keyboardSelect(el,action){
+ el.setAttribute(&#x27;tabindex&#x27;,&#x27;0&#x27;);el.setAttribute(&#x27;role&#x27;,&#x27;button&#x27;);
+ el.addEventListener(&#x27;click&#x27;,action);
+ el.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Enter&#x27;||e.key===&#x27; &#x27;){e.preventDefault();action();}});
+}
+function markers(){
+ const defs=el(&#x27;defs&#x27;);
+ for(const k of Object.keys(legend)){
+  const mark=el(&#x27;marker&#x27;,{id:&#x27;qt-mark-&#x27;+k,class:k,markerWidth:12,markerHeight:10,refX:k===&#x27;own&#x27;?0:10,refY:5,orient:&#x27;auto&#x27;,markerUnits:&#x27;userSpaceOnUse&#x27;});
+  const d=k===&#x27;own&#x27;?&#x27;M0 5 L5 1 L11 5 L5 9 Z&#x27;:k===&#x27;isa&#x27;?&#x27;M10 5 L1 1 L1 9 Z&#x27;:&#x27;M2 1 L10 5 L2 9&#x27;;
+  mark.append(el(&#x27;path&#x27;,{d,fill:k===&#x27;own&#x27;?&#x27;currentColor&#x27;:k===&#x27;isa&#x27;?&#x27;var(--background)&#x27;:&#x27;none&#x27;,stroke:&#x27;currentColor&#x27;,&#x27;stroke-width&#x27;:.85}));
+  defs.append(mark);
+ }
+ return defs;
+}
+function select(choice, focusDetail=false){
+ picked=picked?.kind===choice?.kind&amp;&amp;picked?.id===choice?.id?null:choice;
+ const view=views[page], detail=get(&#x27;detail&#x27;);
+ const related=new Set(), lit=new Set();
+ if(picked?.kind===&#x27;edge&#x27;){
+  lit.add(picked.id);view.edges[picked.id].slice(0,2).forEach(n=&gt;related.add(n));
+ }
+ if(picked?.kind===&#x27;node&#x27;){
+  related.add(picked.id);
+  view.edges.forEach(([a,b],i)=&gt;{if(a===picked.id||b===picked.id){lit.add(i);related.add(a);related.add(b);}});
+ }
+ edgeItems.forEach((item,i)=&gt;{
+  [item.g,item.b].forEach(n=&gt;{n.toggleAttribute(&#x27;data-active&#x27;,lit.has(i));n.toggleAttribute(&#x27;data-dim&#x27;,!!picked&amp;&amp;!lit.has(i));});
+ });
+ for(const [id,item] of nodeItems){
+  item.toggleAttribute(&#x27;data-active&#x27;,related.has(id));
+  item.toggleAttribute(&#x27;data-dim&#x27;,!!picked&amp;&amp;!related.has(id));
+ }
+ detail.replaceChildren();
+ if(picked?.kind===&#x27;edge&#x27;)addElement(detail,&#x27;strong&#x27;,edgeLabel(view,picked.id));
+ else if(picked?.kind===&#x27;node&#x27;){
+  const n=view.nodes.find(n=&gt;n[0]===picked.id);
+  addElement(detail,&#x27;strong&#x27;,n[1]+&#x27; · &#x27;+n[2]);
+  for(const i of lit) addElement(detail,&#x27;div&#x27;,edgeLabel(view,i));
+ } else addElement(detail,&#x27;span&#x27;,&#x27;Выберите класс или номер связи. Esc снимает выделение.&#x27;,&#x27;muted&#x27;);
+ if(focusDetail){detail.tabIndex=-1; detail.focus({preventScroll:true});}
+}
+function edgeLabel(view,i){
+ const [a,b,k,label]=view.edges[i],name=id=&gt;view.nodes.find(n=&gt;n[0]===id)[1];
+ return (i+1)+&#x27;. &#x27;+name(a)+&#x27; &#x27;+(k===&#x27;own&#x27;?&#x27;◆&#x27;:k===&#x27;isa&#x27;?&#x27;▷&#x27;:&#x27;→&#x27;)+&#x27; &#x27;+name(b)+&#x27; · &#x27;+legend[k][0]+&#x27; · &#x27;+label;
+}
+function draw(index){
+ hideMembers();
+ page=index; picked=null;
+ const view=views[index], docs=notes[index];
+ tabs.forEach((b,i)=&gt;{b.setAttribute(&#x27;aria-selected&#x27;,String(i===index));b.classList.toggle(&#x27;active&#x27;,i===index);b.tabIndex=i===index?0:-1;});
+ get(&#x27;panel&#x27;).setAttribute(&#x27;aria-labelledby&#x27;,&#x27;qt-tab-&#x27;+index);
+ get(&#x27;section&#x27;).textContent=view.desc;
+ graphHeight=Math.max(...view.groups.map(g=&gt;g[2]+g[4]))+12;
+ svg.setAttribute(&#x27;viewBox&#x27;,&#x27;0 0 &#x27;+W+&#x27; &#x27;+graphHeight);
+ svg.replaceChildren(el(&#x27;title&#x27;,{id:&#x27;qt-map-title&#x27;},&#x27;QuantumTrader · &#x27;+view.title),markers());
+ for(const [title,x,y,w,h] of view.groups){
+  svg.append(el(&#x27;rect&#x27;,{x,y,width:w,height:h,rx:10,class:&#x27;group&#x27;}),el(&#x27;text&#x27;,{x:x+13,y:y+23,class:&#x27;group-name&#x27;},title));
+ }
+ const nodes=new Map(view.nodes.map(n=&gt;[n[0],n]));
+ const paths=el(&#x27;g&#x27;), cards=el(&#x27;g&#x27;), badges=el(&#x27;g&#x27;);
+ svg.append(paths,cards,badges);
+ const indexList=get(&#x27;index&#x27;).querySelector(&#x27;ol&#x27;), notesList=get(&#x27;notes&#x27;).querySelector(&#x27;dl&#x27;);
+ indexList.replaceChildren();notesList.replaceChildren();
+ get(&#x27;index&#x27;).querySelector(&#x27;summary&#x27;).textContent=&#x27;Все связи на схеме · &#x27;+view.edges.length;
+ nodeItems=new Map();const usage=[new Map(),new Map()],placed=[];
+ edgeItems=view.edges.map(([a,b,k,label],i)=&gt;{
+  const {d,badge:[x,y],leader}=route(nodes.get(a),nodes.get(b),view.nodes,i,usage,placed);
+  const g=el(&#x27;g&#x27;,{class:&#x27;edge &#x27;+k,&#x27;aria-hidden&#x27;:&#x27;true&#x27;});
+  const attrs={d,class:&#x27;line&#x27;};
+  attrs[k===&#x27;own&#x27;?&#x27;marker-start&#x27;:&#x27;marker-end&#x27;]=&#x27;url(#qt-mark-&#x27;+k+&#x27;)&#x27;;
+  const hit=el(&#x27;path&#x27;,{d,class:&#x27;hit&#x27;});
+  g.append(el(&#x27;path&#x27;,attrs),hit); paths.append(g);
+  const full=edgeLabel(view,i), badgeNode=el(&#x27;g&#x27;,{class:&#x27;edge cursor-interaction &#x27;+k,&#x27;aria-label&#x27;:full});
+  if(leader)badgeNode.append(el(&#x27;path&#x27;,{d:&#x27;M&#x27;+leader.join(&#x27; &#x27;)+&#x27; L&#x27;+x+&#x27; &#x27;+y,class:&#x27;line&#x27;}));
+  badgeNode.append(el(&#x27;rect&#x27;,{x:x-12,y:y-9,width:24,height:18,rx:6}),el(&#x27;text&#x27;,{x,y:y+4,&#x27;text-anchor&#x27;:&#x27;middle&#x27;},String(i+1)));
+  badges.append(badgeNode);
+  const action=()=&gt;select({kind:&#x27;edge&#x27;,id:i});
+  hit.addEventListener(&#x27;click&#x27;,action);keyboardSelect(badgeNode,action);
+  const row=addElement(indexList,&#x27;li&#x27;), button=addElement(row,&#x27;button&#x27;,full.slice(full.indexOf(&#x27;. &#x27;)+2),&#x27;btn btn-ghost&#x27;);
+  button.type=&#x27;button&#x27;;button.onclick=()=&gt;select({kind:&#x27;edge&#x27;,id:i},true);
+  return {g,b:badgeNode};
+ });
+ for(const [id,name,info,x,y] of view.nodes){
+  const g=el(&#x27;g&#x27;,{transform:&#x27;translate(&#x27;+x+&#x27; &#x27;+y+&#x27;)&#x27;,class:&#x27;node cursor-interaction&#x27;,&#x27;aria-label&#x27;:name+&#x27;. &#x27;+info});
+  if([&#x27;bus&#x27;,&#x27;ds&#x27;,&#x27;obh&#x27;,&#x27;fc&#x27;,&#x27;chart&#x27;].includes(id))g.setAttribute(&#x27;data-central&#x27;,&#x27;&#x27;);
+  const titleText=el(&#x27;text&#x27;,{x:12,y:23,class:&#x27;node-label&#x27;},name);
+  const detailText=el(&#x27;text&#x27;,{x:12,y:43,class:&#x27;node-info&#x27;},info);
+  g.append(el(&#x27;rect&#x27;,{width:NW,height:NH,rx:8}),titleText,detailText);
+  cards.append(g);
+  for (const line of [titleText,detailText]){
+    if(line.getComputedTextLength()&gt;NW-23){line.setAttribute(&#x27;textLength&#x27;,NW-23);line.setAttribute(&#x27;lengthAdjust&#x27;,&#x27;spacingAndGlyphs&#x27;);}
+  }
+  if(Object.hasOwn(classMembers,name)){
+   g.addEventListener(&#x27;pointerenter&#x27;,e=&gt;{if(e.pointerType!==&#x27;touch&#x27;)showMembers(g,name);});
+   g.addEventListener(&#x27;pointerleave&#x27;,deferHideMembers);
+   g.addEventListener(&#x27;focus&#x27;,()=&gt;showMembers(g,name));
+   g.addEventListener(&#x27;blur&#x27;,deferHideMembers);
+  }
+  keyboardSelect(g,()=&gt;select({kind:&#x27;node&#x27;,id}));
+  nodeItems.set(id,g);
+ }
+ for(const [label,body] of docs){addElement(notesList,&#x27;dt&#x27;,label);addElement(notesList,&#x27;dd&#x27;,body);}
+ fit();pane.scrollTop=0;select(null);
+}
+nav.addEventListener(&#x27;keydown&#x27;,e=&gt;{
+ const step=e.key===&#x27;ArrowLeft&#x27;?-1:e.key===&#x27;ArrowRight&#x27;?1:0;
+ if(!step)return;
+ e.preventDefault();const i=(page+step+views.length)%views.length;draw(i);tabs[i].focus();
+});
+uml.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Escape&#x27;){hideMembers();select(null);}});
+draw(0);
+})();
+&lt;/script&gt;
+
+&lt;script&gt;
+(() =&gt; {
+  let positioningReady = window.FloatingUIDOM
+    ? Promise.resolve(window.FloatingUIDOM)
+    : null;
+  const loadScript = (src) =&gt; new Promise((resolve, reject) =&gt; {
+    const script = document.createElement(&quot;script&quot;);
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = () =&gt; {
+      script.remove();
+      reject(new Error(&quot;Could not load tooltip positioning&quot;));
+    };
+    document.head.appendChild(script);
+  });
+  const loadPositioning = async () =&gt; {
+    const domUrl = &quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;;
+    const preload = document.createElement(&quot;link&quot;);
+    preload.rel = &quot;preload&quot;;
+    preload.as = &quot;script&quot;;
+    preload.href = domUrl;
+    document.head.appendChild(preload);
+    try {
+      if (window.FloatingUICore == null) {
+        await loadScript(&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;);
+      }
+      await loadScript(domUrl);
+      return window.FloatingUIDOM;
+    } finally {
+      preload.remove();
+    }
+  };
+  const getPositioning = () =&gt; positioningReady ??= loadPositioning().catch((error) =&gt; {
+    positioningReady = null;
+    throw error;
+  });
+  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  const hoverDelay = 700;
+  const skipDelay = 300;
+  let activeTrigger = null;
+  let pendingTrigger = null;
+  let tooltip = null;
+  let openTimeout = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let skipDelayUntil = 0;
+  let lastPointerWasTouch = false;
+  let pinnedByTouch = false;
+
+  const getTrigger = (event) =&gt; {
+    for (const target of event.composedPath()) {
+      if (target?.nodeType === Node.ELEMENT_NODE) {
+        const trigger = target.closest(&quot;[data-tooltip]&quot;);
+        if (trigger) return trigger;
+      }
+    }
+    return null;
+  };
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getPlacement = (trigger) =&gt; {
+    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
+    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
+  };
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const clearOpenTimeout = () =&gt; {
+    if (openTimeout != null) {
+      window.clearTimeout(openTimeout);
+      openTimeout = null;
+    }
+    pendingTrigger = null;
+  };
+  const closeTooltip = (activateSkipDelay = true) =&gt; {
+    clearOpenTimeout();
+    pinnedByTouch = false;
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+    if (activateSkipDelay) {
+      skipDelayUntil = Date.now() + skipDelay;
+    }
+  };
+  const updatePosition = (trigger, floating, { computePosition, flip, offset, shift, size }) =&gt; {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-width&quot;,
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-height&quot;,
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: &quot;fixed&quot;,
+    })
+      .then(({ x, y }) =&gt; {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = &quot;visible&quot;;
+      })
+      .catch(() =&gt; {
+        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
+          closeTooltip(false);
+        }
+      });
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    clearOpenTimeout();
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    const request = positionRequest;
+    void getPositioning().then((positioning) =&gt; {
+      if (request !== positionRequest || !trigger.isConnected) return;
+      autoUpdateCleanup = positioning.autoUpdate(trigger, floating, () =&gt; {
+        updatePosition(trigger, floating, positioning);
+      });
+    }).catch(() =&gt; {
+      if (request === positionRequest) closeTooltip(false);
+    });
+  };
+  const requestOpen = (trigger, immediate = false) =&gt; {
+    if (
+      getContent(trigger).length === 0 ||
+      activeTrigger === trigger ||
+      pendingTrigger === trigger
+    ) {
+      return;
+    }
+    clearOpenTimeout();
+    pendingTrigger = trigger;
+    const delay =
+      immediate || activeTrigger != null || Date.now() &lt; skipDelayUntil
+        ? 0
+        : hoverDelay;
+    if (delay === 0) {
+      openTooltip(trigger);
+      return;
+    }
+    openTimeout = window.setTimeout(() =&gt; {
+      openTimeout = null;
+      pendingTrigger = null;
+      openTooltip(trigger);
+    }, delay);
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    requestOpen(trigger);
+  };
+  const handlePointer = (event) =&gt; {
+    lastPointerWasTouch =
+      event.type === &quot;pointerdown&quot; &amp;&amp; event.pointerType === &quot;touch&quot;;
+  };
+  const handleTouchClick = (event) =&gt; {
+    const isTouch = event.pointerType === &quot;touch&quot; || lastPointerWasTouch;
+    lastPointerWasTouch = false;
+    if (!isTouch || event.detail === 0) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (
+      trigger == null ||
+      !trigger.isConnected ||
+      getContent(trigger).length === 0 ||
+      (pinnedByTouch &amp;&amp; activeTrigger === trigger)
+    ) {
+      if (pinnedByTouch) {
+        closeTooltip();
+      }
+      return;
+    }
+    openTooltip(trigger);
+    pinnedByTouch = activeTrigger === trigger;
+    window.setTimeout(() =&gt; {
+      if (activeTrigger === trigger &amp;&amp; !trigger.isConnected) {
+        closeTooltip(false);
+      }
+    }, 0);
+  };
+  const handleLeave = (event) =&gt; {
+    if (pinnedByTouch) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event);
+    if (trigger?.matches(&quot;:focus-visible&quot;)) {
+      requestOpen(trigger, true);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    lastPointerWasTouch = false;
+    const trigger = getTrigger(event);
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handlers = {
+    pointerover: handlePointerOpen,
+    pointerdown: handlePointer,
+    pointercancel: handlePointer,
+    click: handleTouchClick,
+    pointerout: handleLeave,
+    focusin: handleFocusIn,
+    focusout: handleLeave,
+    keydown: handleKeyDown,
+    contextmenu: handleContextMenu,
+  };
+  const roots = new Map();
+  const handledEvents = new WeakSet();
+  const handleEvent = (event) =&gt; {
+    if (handledEvents.has(event)) return;
+    handledEvents.add(event);
+    handlers[event.type](event);
+  };
+  const discoverRoots = (node) =&gt; {
+    if (node.shadowRoot) listen(node.shadowRoot);
+    for (const element of node.querySelectorAll(&quot;*&quot;)) {
+      if (element.shadowRoot) listen(element.shadowRoot);
+    }
+  };
+  const listen = (root) =&gt; {
+    if (roots.has(root)) return;
+    for (const type of Object.keys(handlers)) root.addEventListener(type, handleEvent);
+    const observer = new window.MutationObserver((records) =&gt; {
+      for (const { addedNodes } of records) {
+        for (const node of addedNodes) {
+          if (node.nodeType === Node.ELEMENT_NODE) discoverRoots(node);
+        }
+      }
+      for (const [root, cleanup] of roots) {
+        if (root.host &amp;&amp; !root.host.isConnected) {
+          cleanup();
+          roots.delete(root);
+        }
+      }
+      if (activeTrigger &amp;&amp; !activeTrigger.isConnected) closeTooltip(false);
+    });
+    observer.observe(root, { childList: true, subtree: true });
+    roots.set(root, () =&gt; {
+      observer.disconnect();
+      for (const type of Object.keys(handlers)) root.removeEventListener(type, handleEvent);
+    });
+    discoverRoots(root);
+  };
+  const destroy = () =&gt; {
+    closeTooltip(false);
+    lastPointerWasTouch = false;
+    for (const cleanup of roots.values()) cleanup();
+    roots.clear();
+    tooltip = null;
+  };
+
+  // Events between children of one shadow root never reach the document.
+  listen(document);
+  window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-tabs&quot;&gt;
+(() =&gt; {
+  const selector = &#x27;.nav[role=&quot;tablist&quot;] [role=&quot;tab&quot;]&#x27;;
+  const disabled = &#x27;:disabled,[aria-disabled=&quot;true&quot;]&#x27;;
+  const selectTab = (selected) =&gt; {
+    const panelId = selected.getAttribute(&quot;aria-controls&quot;);
+    for (const tab of selected.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;)) {
+      const active = tab === selected;
+      tab.classList.toggle(&quot;active&quot;, active);
+      tab.setAttribute(&quot;aria-selected&quot;, String(active));
+      const id = tab.getAttribute(&quot;aria-controls&quot;);
+      const panel = id &amp;&amp; document.getElementById(id);
+      if (panel != null) {
+        panel.hidden = id !== panelId;
+        if (!panel.hidden &amp;&amp; selected.id) {
+          panel.setAttribute(&quot;aria-labelledby&quot;, selected.id);
+        }
+      }
+    }
+  };
+  const interact = (event) =&gt; {
+    const tab = event.target?.closest?.(selector);
+    if (event.defaultPrevented || tab == null || tab.matches(disabled)) {
+      return;
+    }
+    if (event.type === &quot;click&quot;) {
+      selectTab(tab);
+      return;
+    }
+    const tabs = Array.from(
+      tab.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;),
+    ).filter((candidate) =&gt; !candidate.matches(disabled));
+    const current = tabs.indexOf(tab);
+    let next;
+    if (event.key === &quot;ArrowRight&quot; || event.key === &quot;ArrowDown&quot;) {
+      next = (current + 1) % tabs.length;
+    } else if (event.key === &quot;ArrowLeft&quot; || event.key === &quot;ArrowUp&quot;) {
+      next = (current + tabs.length - 1) % tabs.length;
+    } else if (event.key === &quot;Home&quot;) {
+      next = 0;
+    } else if (event.key === &quot;End&quot;) {
+      next = tabs.length - 1;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    tabs[next].focus();
+    selectTab(tabs[next]);
+  };
+
+  for (const list of document.querySelectorAll(&#x27;.nav[role=&quot;tablist&quot;]&#x27;)) {
+    const selected =
+      list.querySelector(&#x27;[role=&quot;tab&quot;][aria-selected=&quot;true&quot;]&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;].active&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;]&#x27;);
+    if (selected != null) {
+      selectTab(selected);
+    }
+  }
+  document.addEventListener(&quot;click&quot;, interact);
+  document.addEventListener(&quot;keydown&quot;, interact);
+  window.addEventListener(&quot;pagehide&quot;, () =&gt; {
+    document.removeEventListener(&quot;click&quot;, interact);
+    document.removeEventListener(&quot;keydown&quot;, interact);
+  }, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-carousel&quot;&gt;
+  (() =&gt; {
+    for (const root of document.querySelectorAll(&quot;.viz-carousel&quot;)) {
+      const panels = Array.from(
+        root.querySelectorAll(&quot;:scope &gt; [data-variant]&quot;),
+      );
+      if (panels.length === 0) {
+        continue;
+      }
+      root.setAttribute(&quot;role&quot;, &quot;group&quot;);
+      panels.forEach((panel, index) =&gt; {
+        panel.hidden = index !== 0;
+        panel.setAttribute(&quot;role&quot;, &quot;group&quot;);
+        if (!panel.hasAttribute(&quot;aria-label&quot;)) {
+          panel.setAttribute(&quot;aria-label&quot;, panel.dataset.variant);
+        }
+      });
+      root.dataset.activeVariant = panels[0].dataset.variant;
+      if (panels.length === 1) {
+        continue;
+      }
+
+      const controls = document.createElement(&quot;div&quot;);
+      controls.className = &quot;viz-carousel-controls&quot;;
+      // Portable copy of the settings dropdown&#x27;s legacy glyph; no 14px icon-package preset matches it.
+      // https://github.com/openai/openai/blob/master/codex/codex-apps/webview/src/icons/chevron.svg
+      controls.innerHTML = `
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-previous cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-left&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;details class=&quot;viz-carousel-picker&quot;&gt;
+        &lt;summary class=&quot;cursor-interaction&quot;&gt;
+          &lt;span class=&quot;viz-carousel-count tabular-nums&quot;&gt;&lt;/span&gt;
+          &lt;span class=&quot;viz-carousel-name&quot;&gt;&lt;/span&gt;
+          &lt;svg class=&quot;viz-carousel-caret&quot; width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 20 21&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+            &lt;path d=&quot;M15.2793 7.71101C15.539 7.45131 15.961 7.45131 16.2207 7.71101C16.4804 7.97071 16.4804 8.39272 16.2207 8.65242L10.4707 14.4024C10.211 14.6621 9.78902 14.6621 9.52932 14.4024L3.77932 8.65242L3.69436 8.54792C3.52385 8.28979 3.55205 7.93828 3.77932 7.71101C4.00659 7.48374 4.3581 7.45554 4.61623 7.62605L4.72073 7.71101L10 12.9903L15.2793 7.71101Z&quot; fill=&quot;currentColor&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;0.6&quot; /&gt;
+          &lt;/svg&gt;
+        &lt;/summary&gt;
+        &lt;div class=&quot;viz-carousel-options&quot;&gt;&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-next cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;`;
+      const previous = controls.querySelector(&quot;.viz-carousel-previous&quot;);
+      const next = controls.querySelector(&quot;.viz-carousel-next&quot;);
+      const picker = controls.querySelector(&quot;.viz-carousel-picker&quot;);
+      const summary = picker.querySelector(&quot;summary&quot;);
+      const count = controls.querySelector(&quot;.viz-carousel-count&quot;);
+      const name = controls.querySelector(&quot;.viz-carousel-name&quot;);
+      const options = controls.querySelector(&quot;.viz-carousel-options&quot;);
+      const status = document.createElement(&quot;span&quot;);
+      status.className = &quot;sr-only&quot;;
+      status.setAttribute(&quot;role&quot;, &quot;status&quot;);
+      status.setAttribute(&quot;aria-live&quot;, &quot;polite&quot;);
+      status.setAttribute(&quot;aria-atomic&quot;, &quot;true&quot;);
+      previous.setAttribute(
+        &quot;aria-label&quot;,
+        root.dataset.previousLabel ?? &quot;Previous variant&quot;,
+      );
+      next.setAttribute(&quot;aria-label&quot;, root.dataset.nextLabel ?? &quot;Next variant&quot;);
+
+      let active = 0;
+      let mousePointerId = null;
+      let summaryPointerHandled = false;
+      summary.addEventListener(&quot;pointerdown&quot;, (event) =&gt; {
+        summaryPointerHandled =
+          event.pointerType === &quot;mouse&quot; &amp;&amp; event.button === 0 &amp;&amp; !event.ctrlKey;
+        if (!summaryPointerHandled) {
+          return;
+        }
+        event.preventDefault();
+        summary.focus({ preventScroll: true });
+        picker.open = !picker.open;
+        mousePointerId = picker.open ? event.pointerId : null;
+      });
+      summary.addEventListener(&quot;click&quot;, (event) =&gt; {
+        if (summaryPointerHandled &amp;&amp; event.detail &gt; 0) {
+          event.preventDefault();
+        }
+      });
+      const choices = panels.map((panel, index) =&gt; {
+        const choice = document.createElement(&quot;button&quot;);
+        choice.type = &quot;button&quot;;
+        choice.className = &quot;cursor-interaction&quot;;
+        choice.textContent = panel.dataset.variant;
+        choice.addEventListener(&quot;click&quot;, () =&gt; {
+          select(index);
+          summary.focus();
+        });
+        choice.addEventListener(&quot;pointerup&quot;, (event) =&gt; {
+          if (
+            picker.open &amp;&amp;
+            event.pointerType === &quot;mouse&quot; &amp;&amp;
+            event.button === 0 &amp;&amp;
+            event.pointerId === mousePointerId
+          ) {
+            choice.click();
+          }
+        });
+        options.appendChild(choice);
+        return choice;
+      });
+      const select = (index) =&gt; {
+        const changed = active !== index;
+        active = index;
+        panels.forEach((panel, position) =&gt; {
+          panel.hidden = position !== active;
+          choices[position].setAttribute(
+            &quot;aria-current&quot;,
+            String(position === active),
+          );
+        });
+        root.dataset.activeVariant = panels[active].dataset.variant;
+        count.textContent = `${active + 1} / ${panels.length}`;
+        name.textContent = panels[active].dataset.variant;
+        picker.open = false;
+        mousePointerId = null;
+        if (changed) {
+          status.textContent = `${count.textContent}: ${name.textContent}`;
+        }
+      };
+      previous.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + panels.length - 1) % panels.length),
+      );
+      next.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + 1) % panels.length),
+      );
+      picker.addEventListener(&quot;keydown&quot;, (event) =&gt; {
+        if (event.key === &quot;Escape&quot; &amp;&amp; picker.open) {
+          event.preventDefault();
+          picker.open = false;
+          mousePointerId = null;
+          summary.focus();
+          return;
+        }
+        if (event.altKey || event.ctrlKey || event.metaKey) {
+          return;
+        }
+        const index = choices.indexOf(document.activeElement);
+        let nextIndex;
+        if (event.key === &quot;ArrowDown&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + 1) % choices.length;
+        } else if (event.key === &quot;ArrowUp&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + choices.length - 1) % choices.length;
+        } else if (picker.open &amp;&amp; event.key === &quot;Home&quot;) {
+          nextIndex = 0;
+        } else if (picker.open &amp;&amp; event.key === &quot;End&quot;) {
+          nextIndex = choices.length - 1;
+        } else {
+          return;
+        }
+        event.preventDefault();
+        picker.open = true;
+        choices[nextIndex].focus();
+      });
+      picker.addEventListener(&quot;focusout&quot;, (event) =&gt; {
+        if (!picker.contains(event.relatedTarget)) {
+          picker.open = false;
+          mousePointerId = null;
+        }
+      });
+      const dismiss = (event) =&gt; {
+        if (!summary.contains(event.target)) {
+          mousePointerId = null;
+        }
+        if (!picker.contains(event.target)) {
+          picker.open = false;
+        }
+      };
+      const endPointerSelection = () =&gt; {
+        mousePointerId = null;
+      };
+      const sizePicker = () =&gt; {
+        root.style.setProperty(
+          &quot;--viz-carousel-picker-height&quot;,
+          `${picker.open ? options.offsetHeight : 0}px`,
+        );
+      };
+      picker.addEventListener(&quot;toggle&quot;, sizePicker);
+      window.addEventListener(&quot;resize&quot;, sizePicker);
+      document.addEventListener(&quot;pointerdown&quot;, dismiss);
+      document.addEventListener(&quot;pointerup&quot;, endPointerSelection);
+      document.addEventListener(&quot;pointercancel&quot;, endPointerSelection);
+      window.addEventListener(&quot;blur&quot;, endPointerSelection);
+      window.addEventListener(
+        &quot;pagehide&quot;,
+        () =&gt; {
+          document.removeEventListener(&quot;pointerdown&quot;, dismiss);
+          document.removeEventListener(&quot;pointerup&quot;, endPointerSelection);
+          document.removeEventListener(&quot;pointercancel&quot;, endPointerSelection);
+          window.removeEventListener(&quot;blur&quot;, endPointerSelection);
+          window.removeEventListener(&quot;resize&quot;, sizePicker);
+        },
+        { once: true },
+      );
+      root.append(controls, status);
+      select(0);
+    }
+  })();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-lucide&quot; async src=&quot;https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const initialize = () =&gt; {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById(&quot;codex-visualization-lucide&quot;)
+    ?.addEventListener(&quot;load&quot;, initialize, { once: true });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+
+<script>(() => {
+  const frame = document.getElementById("codex-visualization");
+  if (!(frame instanceof HTMLIFrameElement)) {
+    return;
+  }
+  const isShare = document.documentElement.classList.contains(
+    "visualization-share-root",
+  );
+  let viewportHeight = globalThis.innerHeight;
+  let sizeFingerprint = null;
+  let sizeWriteTimeout;
+  let lastSize = null;
+  let pendingSize = null;
+  const storageKey = `codex:visualization-widget-state-v2:${JSON.stringify([
+    globalThis.location.pathname,
+    globalThis.location.search,
+  ])}`;
+  const sizeStorageKey = `${storageKey}:share-size-v1`;
+  const parseState = (serializedState) => {
+    if (
+      typeof serializedState !== "string" ||
+      new TextEncoder().encode(serializedState).length > 16 * 1024
+    ) {
+      throw new TypeError(
+        "Widget state must be a JSON object of at most 16 KiB",
+      );
+    }
+    /** @type {unknown} */
+    const state = JSON.parse(serializedState);
+    if (
+      state == null ||
+      typeof state !== "object" ||
+      Array.isArray(state) ||
+      ("imageIds" in state &&
+        (!Array.isArray(state.imageIds) || state.imageIds.length > 0))
+    ) {
+      throw new TypeError("Widget state must be a JSON object");
+    }
+    const storedState = { modelContent: null, privateContent: null, ...state };
+    const canonicalState = JSON.stringify(
+      storedState,
+      (_key, /** @type {unknown} */ value) => {
+        if (typeof value === "number" && !Number.isFinite(value)) {
+          throw new TypeError("Widget state must contain finite numbers");
+        }
+        return value;
+      },
+    );
+    if (new TextEncoder().encode(canonicalState).length > 16 * 1024) {
+      throw new TypeError(
+        "Widget state must be a JSON object of at most 16 KiB",
+      );
+    }
+    return storedState;
+  };
+  let storage = null;
+  let state = null;
+  try {
+    const localStorage = globalThis.localStorage;
+    const probeKey = `${storageKey}:probe`;
+    localStorage.setItem(probeKey, "1");
+    localStorage.removeItem(probeKey);
+    storage = localStorage;
+    const savedState = storage.getItem(storageKey);
+    if (savedState != null) {
+      try {
+        state = parseState(savedState);
+      } catch {
+        // Invalid saved state does not disable future writes.
+      }
+    }
+  } catch {
+    storage = null;
+  }
+  const persistSize = () => {
+    globalThis.clearTimeout(sizeWriteTimeout);
+    if (pendingSize == null) {
+      return;
+    }
+    try {
+      storage?.setItem(sizeStorageKey, pendingSize);
+    } catch {
+      // A denied or full cache must not affect the visualization.
+    }
+    pendingSize = null;
+  };
+  if (isShare) {
+    globalThis.addEventListener("pagehide", persistSize);
+  }
+  const initialGlobals = {
+    widgetState: state,
+    statePersistence: storage == null ? "none" : "local",
+  };
+
+  const channel = new MessageChannel();
+  channel.port1.addEventListener("message", (event) => {
+    const data = event.data;
+    if (typeof data !== "object" || data == null) {
+      return;
+    }
+    if (data.type === "widget-state-write") {
+      if (!Number.isSafeInteger(data.id) || data.id <= 0) {
+        return;
+      }
+      let ok = false;
+      try {
+        if (storage != null) {
+          const state = parseState(data.state);
+          storage.setItem(storageKey, JSON.stringify(state));
+          ok = true;
+        }
+      } catch {
+        // Storage denial, quota limits, and invalid state return a failed receipt.
+      }
+      channel.port1.postMessage({
+        type: "widget-state-result",
+        id: data.id,
+        ok,
+      });
+      return;
+    }
+    if (data.type === "height") {
+      const height = data.height;
+      if (
+        typeof height !== "number" ||
+        !Number.isFinite(height) ||
+        height < 0
+      ) {
+        return;
+      }
+      if (height <= 10_000) {
+        const width = isShare && storage != null ? frame.clientWidth : null;
+        frame.style.height = Math.ceil(height) + "px";
+        if (isShare && storage != null) {
+          const size = JSON.stringify({
+            fingerprint: sizeFingerprint,
+            width,
+            viewportHeight: globalThis.innerHeight,
+            dark: globalThis.matchMedia("(prefers-color-scheme: dark)").matches,
+            scale: globalThis.devicePixelRatio,
+            height: Math.ceil(height),
+          });
+          if (size !== lastSize) {
+            lastSize = size;
+            pendingSize = size;
+            globalThis.clearTimeout(sizeWriteTimeout);
+            sizeWriteTimeout = globalThis.setTimeout(persistSize, 100);
+          }
+        }
+      }
+      if (isShare) {
+        // Keep unusually tall content accessible without accepting an unbounded height.
+        if (height > 10_000 && Number.parseFloat(frame.style.height) === 0) {
+          frame.style.removeProperty("height");
+        }
+        frame.scrolling = height > 10_000 ? "auto" : "no";
+        document.documentElement.classList.add("visualization-share-ready");
+      }
+      return;
+    }
+    if (data.type === "scroll-to") {
+      const top = data.top;
+      if (
+        typeof top === "number" &&
+        Number.isFinite(top) &&
+        top >= 0 &&
+        globalThis.navigator.userActivation?.isActive === true
+      ) {
+        globalThis.scrollTo({
+          top: Math.ceil(
+            globalThis.scrollY + frame.getBoundingClientRect().top + top,
+          ),
+        });
+      }
+      return;
+    }
+    if (data.type === "open-external") {
+      const rawHref = data.href;
+      if (typeof rawHref !== "string") {
+        return;
+      }
+      let href;
+      try {
+        const url = new URL(rawHref, document.baseURI);
+        if (url.protocol !== "https:") {
+          return;
+        }
+        href = url.href;
+      } catch {
+        return;
+      }
+      if (globalThis.navigator.userActivation?.isActive === true) {
+        const anchor = document.createElement("a");
+        anchor.href = href;
+        anchor.rel = "noopener noreferrer";
+        anchor.target = "_blank";
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+      }
+      return;
+    }
+    if (data.type === "follow-up") {
+      const prompt = data.prompt;
+      if (
+        typeof prompt !== "string" ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      const title = data.title;
+      globalThis.prompt(typeof title === "string" ? title : prompt, prompt);
+    }
+  });
+  channel.port1.start();
+  const srcdoc = frame.dataset.srcdoc;
+  if (srcdoc == null) {
+    return;
+  }
+  globalThis.addEventListener("resize", () => {
+    const height = Number.parseFloat(frame.style.height);
+    if (!isShare && (!Number.isFinite(height) || height <= viewportHeight)) {
+      frame.style.removeProperty("height");
+    }
+    viewportHeight = globalThis.innerHeight;
+    channel.port1.postMessage({ type: "measure" });
+  });
+  frame.addEventListener(
+    "load",
+    () => {
+      frame.contentWindow?.postMessage(
+        { type: "codex-visualization-initialize" },
+        "*",
+        [channel.port2],
+      );
+    },
+    { once: true },
+  );
+  // Match the trusted bootstrap element, not the same text in an authored title.
+  const frameHtml = srcdoc.replace(
+    '<script type="application/json" id="codex-visualization-widget-state">__CODEX_VISUALIZATION_WIDGET_STATE__<\/script>',
+    () =>
+      '<script type="application/json" id="codex-visualization-widget-state">' +
+      JSON.stringify(initialGlobals).replaceAll("<", "\\u003c") +
+      "<\/script>",
+  );
+  if (isShare && storage != null) {
+    // Fingerprint the rendered document, including restored widget state, without
+    // storing its content. This is a layout cache, not a security identity.
+    let hash = 5381;
+    for (let index = 0; index < frameHtml.length; index += 1) {
+      hash = (hash * 33 + frameHtml.charCodeAt(index)) % 4_294_967_296;
+    }
+    sizeFingerprint = hash.toString(36);
+    try {
+      const size = JSON.parse(storage.getItem(sizeStorageKey) ?? "null");
+      if (
+        size?.fingerprint === sizeFingerprint &&
+        size.width === frame.clientWidth &&
+        size.viewportHeight === globalThis.innerHeight &&
+        size.dark ===
+          globalThis.matchMedia("(prefers-color-scheme: dark)").matches &&
+        size.scale === globalThis.devicePixelRatio &&
+        typeof size.height === "number" &&
+        Number.isFinite(size.height) &&
+        size.height >= 0 &&
+        size.height <= 10_000
+      ) {
+        frame.style.height = size.height + "px";
+      }
+    } catch {
+      // Ignore missing or invalid cache entries and measure the live frame.
+    }
+  }
+  frame.srcdoc = frameHtml;
+  delete frame.dataset.srcdoc;
+})();
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 #include<QString>
 #include<QVector>
-#include"OrderBookHistoryManager.h"
+#include"OrderBookFeatureHistoryManager.h"
 
 
 class OrderBookCsvExporter

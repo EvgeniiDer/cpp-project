@@ -17,7 +17,7 @@
 #include"../charts/ChartContainer.h"
 #include "ui/charts/orderbook/OrderBookContainer.h"
 #include "ui/charts/timeandsales/TimeAndSalesContainer.h"
-#include"../src/core/marketdata/DatasetTestCollector.h"
+#include"../src/core/marketdata/DatasetCollector.h"
 
 MainWindow::MainWindow(QWidget* parent)
 	: QMainWindow(parent)
@@ -33,7 +33,7 @@ MainWindow::MainWindow(QWidget* parent)
 	createMenus();
 
 	m_dataManager->connectTo("Bybit");
-	DatasetTestCollector* testCollector = new DatasetTestCollector(m_dataManager, "Bybit", "BTCUSDT", this);
+	DatasetCollector* testCollector = new DatasetCollector(m_dataManager, "Bybit", "BTCUSDT", this);
 }
 MainWindow::~MainWindow()
 {
