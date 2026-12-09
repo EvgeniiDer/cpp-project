@@ -24,7 +24,7 @@ private:
 	QString m_symbol;
 
 	OrderBookModel m_currentOrderBook;
-	OrderBookHistoryFeatureManager m_featureHistory;
+	OrderBookHistoryFeatureManager m_featureHistoryManager;
 	QTimer m_exportTimer;
 	QString m_runDirectory;
 	int m_exportCounter = 0;

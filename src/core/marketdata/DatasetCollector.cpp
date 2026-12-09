@@ -32,11 +32,11 @@ DatasetCollector::DatasetCollector(MarketDataManager* dataManager, const QString
 	,m_dataManager(dataManager)
 	,m_exchange(exchange)
 	,m_symbol(symbol)
-	,m_featureHistory(5, 5LL * 60 * 1000, this)
+	,m_featureHistoryManager(5, 5LL * 60 * 1000, this)
 {
 	double tickSize = m_dataManager ? m_dataManager->getTickSize(exchange, symbol) : 0.0; //
 	qDebug() << "[DatasetTestCollector] tickSize at start" << tickSize;
-	m_featureHistory.watch(exchange, symbol, tickSize);
+	m_featureHistoryManager.watch(exchange, symbol, tickSize);
 	QObject::connect(&EventBus::instance(), &EventBus::orderBookReceived, this, &DatasetCollector::onOrderBookReceived, Qt::UniqueConnection);
 	QObject::connect(&EventBus::instance(), &EventBus::instrumentTickSizesLoaded, this, &DatasetCollector::onTickSizesLoaded, Qt::UniqueConnection);
 	QObject::connect(&m_exportTimer, &QTimer::timeout, this, &DatasetCollector::onExportTimer);
@@ -78,7 +78,7 @@ void DatasetCollector::onOrderBookReceived(const QString& exchange, const QStrin
 	{
 		m_currentOrderBook.setData(snapshot);
 	}
-	m_featureHistory.recordState(snapshot.timestamp, m_currentOrderBook.snapshot());
+	m_featureHistoryManager.recordState(snapshot.timestamp, m_currentOrderBook.snapshot());
 }
 void DatasetCollector::onTickSizesLoaded(const QString& exchange, const QHash<QString, double>& tickSizes)
 {
@@ -88,13 +88,13 @@ void DatasetCollector::onTickSizesLoaded(const QString& exchange, const QHash<QS
 	}
 	if (tickSizes.contains(m_symbol))
 	{
-		m_featureHistory.watch(m_exchange, m_symbol, tickSizes.value(m_symbol));
+		m_featureHistoryManager.watch(m_exchange, m_symbol, tickSizes.value(m_symbol));
 		qDebug() << "[DatasetTestCollector] tickSize updated:  " << tickSizes.value(m_symbol);
 	}
 }
 void DatasetCollector::onExportTimer()
 {
-	QVector<OrderBookFeatureRow> rows = m_featureHistory.takeHistory();
+	QVector<OrderBookFeatureRow> rows = m_featureHistoryManager.takeHistory();
 	qDebug() << "[DatasetTestCollector] rows in window: " << rows.size();
 
 	if (rows.size() < 2)

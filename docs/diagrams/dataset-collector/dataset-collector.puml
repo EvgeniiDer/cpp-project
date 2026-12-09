@@ -1,0 +1,219 @@
+@startuml
+title DatasetCollector — сбор признаков стакана
+top to bottom direction
+hide empty members
+hide circle
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName SansSerif
+skinparam defaultFontColor #253449
+skinparam titleFontColor #162740
+skinparam titleFontSize 24
+skinparam shadowing false
+skinparam nodesep 28
+skinparam ranksep 50
+skinparam padding 4
+skinparam classBackgroundColor #F6F8FB
+skinparam classBorderColor #8192A8
+skinparam classAttributeFontColor #253449
+skinparam classAttributeIconSize 0
+skinparam arrowColor #52657E
+skinparam arrowFontColor #43536A
+skinparam arrowFontSize 11
+skinparam noteBackgroundColor #F7F9FC
+skinparam noteBorderColor #8192A8
+
+sprite composition <svg width="72" height="14" viewBox="0 0 72 14">
+    <path fill="#245C9C" d="M2 7L8 1L14 7L8 13Z M13 6H68V8H13Z"/>
+</svg>
+sprite realization <svg width="72" height="14" viewBox="0 0 72 14">
+    <path fill="#52657E" d="M2 6h6v2H2z M12 6h6v2h-6z M22 6h6v2h-6z M32 6h6v2h-6z M42 6h6v2h-6z M52 6h6v2h-6z"/>
+    <path fill="#52657E" d="M57 1L69 7L57 13Z"/>
+    <path fill="#FFFFFF" d="M58.5 3.4L65.7 7L58.5 10.6Z"/>
+</svg>
+sprite inheritance <svg width="72" height="14" viewBox="0 0 72 14">
+    <path fill="#52657E" d="M2 6H57V8H2Z"/>
+    <path fill="#52657E" d="M57 1L69 7L57 13Z"/>
+    <path fill="#FFFFFF" d="M58.5 3.4L65.7 7L58.5 10.6Z"/>
+</svg>
+sprite dependency <svg width="72" height="14" viewBox="0 0 72 14">
+    <path fill="#52657E" d="M2 6h6v2H2z M12 6h6v2h-6z M22 6h6v2h-6z M32 6h6v2h-6z M42 6h6v2h-6z M52 6h7v2h-7z M57 2L68 7L57 12L60 7Z"/>
+</svg>
+sprite association <svg width="72" height="14" viewBox="0 0 72 14">
+    <path fill="#52657E" d="M2 6H61V8H2Z M57 2L68 7L57 12L60 7Z"/>
+</svg>
+
+legend top left
+|= Обозначение |= Связь |
+| <$composition> | Композиция. Закрашенный ромб со стороны владельца. |
+| <$realization> | Реализация интерфейса. Пунктир с пустым треугольником. |
+| <$inheritance> | Наследование класса. Сплошная линия с пустым треугольником. |
+| <$dependency> | Зависимость. Пунктирная стрелка. |
+| <$association> | Направленная ассоциация. Сплошная стрелка. |
+| 1 · 0..1 · 0..* | Ровно один · необязательный объект · любое число объектов. |
+| + / − | Публичный / приватный член класса. |
+endlegend
+
+class DatasetCollector #E4EFFC {
+    .. Публичный конструктор ..
+    +DatasetCollector(dataManager, exchange, symbol, parent)
+    .. Публичные слоты Qt ..
+    +onOrderBookReceived(exchange, symbol, snapshot, isDelta) : void
+    +onTickSizesLoaded(exchange, tickSizes) : void
+    +onExportTimer() : void
+    .. Приватные поля ..
+    -m_dataManager : QPointer<MarketDataManager>
+    -m_currentOrderBook : OrderBookModel
+    -m_featureHistoryManager : OrderBookHistoryFeatureManager
+    -m_exportTimer : QTimer
+}
+
+class OrderBookHistoryFeatureManager #E4EFFC {
+    .. Публичные методы ..
+    +OrderBookHistoryFeatureManager(int, qint64, QObject*)
+    +watch(const QString&, const QString&, double) : void
+    +recordState(qint64, const OrderBookSnapshot&) : void
+    +takeHistory() const : QVector<OrderBookFeatureRow>
+    +clearHistory() : void
+    .. Публичный слот Qt ..
+    +onTradeReceived(exchange, symbol, tick) : void
+    .. Приватные методы ..
+    -evicOldRows(qint64) : void
+    -calcDepthImbalance(const OrderBookSnapshot&) const : float
+    .. Приватные поля ..
+    -m_prev1, m_prev2 : OrderBookSnapshot
+    -m_historyRows : deque<OrderBookFeatureRow>
+    -m_pendingTrades : vector<TradeTick>
+    -m_detectors : vector<unique_ptr<IOrderBookFeatureDetector>>
+    -m_eventLog : unique_ptr<MarketEventLog>
+}
+
+class OrderBookModel {
+    +setData(const OrderBookSnapshot&) : void
+    +applyDelta(const OrderBookSnapshot&) : void
+    +setDepth(int) : void
+    +snapshot() const : const OrderBookSnapshot&
+    +depth() const : int
+    +{static} calcMaxTotal(const vector<OrderBookLevel>&) : double
+    +{static} calcMaxQty(const vector<OrderBookLevel>&) : double
+}
+class MarketDataManager {
+    .. Вызовы из модуля ..
+    +getTickSize(const QString&, const QString&) const : double
+    +subscribeToStream(const MarketContext&) : void
+}
+class OrderBookCsvExporter {
+    +{static} exportToCsv(rows, filePath, horizonMs) : bool
+}
+class MarketEventLog #FFF2DA {
+    +MarketEventLog(const QString&, qint64)
+    +record(const MarketEvent&) : void
+    +evictStale(qint64) : void
+    +countNear(type, side, price, priceTolerance) const : int
+    -loadFromDisk() : void
+    -appendToDisk(const MarketEvent&) const : void
+    -{static} typeToString(const MarketEventType&) : QString
+    -{static} typeFromString(const QString&) : optional<MarketEventType>
+}
+class EventBus {
+    +{static} instance() : EventBus&
+    .. Сигналы модуля ..
+    +orderBookReceived(exchange, symbol, snapshot, isDelta)
+    +instrumentTickSizesLoaded(exchange, tickSizes)
+    +tradeReceived(exchange, symbol, tick)
+    .. Создание singleton ..
+    -EventBus(QObject*)
+    -~EventBus()
+}
+class QTimer <<Qt>>
+class OrderBookSnapshot <<struct>>
+class OrderBookFeatureRow <<struct>>
+class TradeTick <<struct>>
+class MarketEvent <<struct>>
+class DetectionContext <<struct>> {
+    +prevBook, currentBook : const OrderBookSnapshot*
+    +pendingTrades : const vector<TradeTick>*
+    +eventLog : MarketEventLog*
+}
+
+interface IOrderBookFeatureDetector #E7F3EE {
+    +~IOrderBookFeatureDetector()
+    +{abstract} detect(const DetectionContext&, OrderBookFeatureRow&) : void
+    +{abstract} name() const : QString
+    +reset() : void
+}
+
+class SpoofDetector #E7F3EE {
+    +detect(const DetectionContext&, OrderBookFeatureRow&) : void
+    +name() const : QString
+}
+class IcebergDetector #E7F3EE {
+    +detect(const DetectionContext&, OrderBookFeatureRow&) : void
+    +name() const : QString
+    +reset() : void
+    -processSide(bookLevels, sideState, ctx) : IcebergSideResult
+    -evictStaleLevels(qint64) : void
+    -{static} priceToTickKey(double, double) : qint64
+}
+class AggressiveIcebergDetector #E7F3EE {
+    +detect(const DetectionContext&, OrderBookFeatureRow&) : void
+    +name() const : QString
+    -{static} countRepeatsAndRecord(ctx, side, anchorPrice, sweptQty) : RepeatCounts
+    -{static} zoneTolerance(const DetectionContext&, int) : double
+    -processSide(prevLevels, currentLevels, ctx, aggressorIsBuy) const : SweepSideResult
+    -{static} findQtyAtPrice(levels, price, tolerance) : double
+}
+
+note right of DatasetCollector
+    **Создание в MainWindow**
+    setupNetworking() создаёт MarketDataManager.
+    Конструктор MainWindow передаёт его коллектору.
+
+    Модель стакана, менеджер истории и таймер
+    создаются как поля коллектора.
+    Таймер запускается на 60 секунд.
+end note
+
+DatasetCollector *-down- "1" OrderBookHistoryFeatureManager #245C9C : поле, создаётся в конструкторе\n5 уровней / 5 минут истории
+DatasetCollector *-- "1" OrderBookModel #245C9C : m_currentOrderBook
+DatasetCollector *-- "1" QTimer #245C9C : m_exportTimer
+DatasetCollector --> "0..1" MarketDataManager : получает в конструкторе
+DatasetCollector ..> EventBus : подписывается в конструкторе
+DatasetCollector ..> OrderBookCsvExporter : вызывает в onExportTimer()
+DatasetCollector ..> OrderBookFeatureRow : получает копию строк в onExportTimer()
+DatasetCollector ..> OrderBookSnapshot : получает в onOrderBookReceived()
+
+OrderBookHistoryFeatureManager *-down- "3" IOrderBookFeatureDetector #245C9C : m_detectors\nmake_unique в конструкторе
+OrderBookHistoryFeatureManager *-- "0..1" MarketEventLog #245C9C : m_eventLog\nсоздаёт или заменяет в watch()
+OrderBookHistoryFeatureManager *-- "0..*" OrderBookFeatureRow #245C9C : m_historyRows\nсоздаёт строку в recordState()
+OrderBookHistoryFeatureManager *-- "0..*" TradeTick #245C9C : m_pendingTrades
+OrderBookHistoryFeatureManager *-- "2" OrderBookSnapshot #245C9C : m_prev1 и m_prev2
+OrderBookHistoryFeatureManager ..> EventBus : подписка на tradeReceived\nв конструкторе
+OrderBookHistoryFeatureManager ..> DetectionContext : recordState() создаёт\nлокальный ctx
+note right of OrderBookHistoryFeatureManager
+    **Подключение детекторов**
+    Конструктор создаёт SpoofDetector,
+    IcebergDetector и AggressiveIcebergDetector
+    в этом порядке.
+
+    **Что делает recordState()**
+    1. Создаёт локальный const DetectionContext ctx.
+    2. Вызывает detector->detect(ctx, row)
+       для каждого детектора.
+    3. Сохраняет row и вызывает evicOldRows().
+end note
+
+IOrderBookFeatureDetector <|.down. SpoofDetector
+IOrderBookFeatureDetector <|.down. IcebergDetector
+IOrderBookFeatureDetector <|.down. AggressiveIcebergDetector
+IOrderBookFeatureDetector ..> DetectionContext : detect() принимает ctx\nкак const DetectionContext&
+IOrderBookFeatureDetector ..> OrderBookFeatureRow : detect() записывает признаки\nв outRow по ссылке
+
+DetectionContext ..> OrderBookSnapshot : текущий и предыдущий снимки
+DetectionContext ..> TradeTick : сделки из буфера
+DetectionContext --> "0..1" MarketEventLog : eventLog = m_eventLog.get()\nпри создании ctx в recordState()
+AggressiveIcebergDetector ..> MarketEventLog : через ctx.eventLog\ndetect() → evictStale()\ncountRepeatsAndRecord() → countNear(), record()
+
+OrderBookModel *-- "1" OrderBookSnapshot #245C9C : m_snapshot
+MarketEventLog *-- "0..*" MarketEvent #245C9C : m_events
+OrderBookCsvExporter ..> OrderBookFeatureRow : читает строки
+@enduml
