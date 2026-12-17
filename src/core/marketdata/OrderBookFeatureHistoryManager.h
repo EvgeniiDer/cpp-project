@@ -1,11 +1,13 @@
 #pragma once
 #include<QObject>
 #include<QString>
-#include<QVector>
+#include<cstddef>
+#include<optional>
 #include<QDateTime>
 #include<deque>
 #include<memory>
 #include"log/MarketEventLog.h"
+#include"core/network/common/NetworkTypes.h"
 
 #include "detectors/IOrderBookFeatureDetector.h"
 #include"types/OrderBookDataTypes.h"
@@ -24,21 +26,21 @@ class OrderBookHistoryFeatureManager: public QObject
 {
 	Q_OBJECT
 public:
-	explicit OrderBookHistoryFeatureManager(int depthLevels = 5, qint64 retentionsMs = OrderBookConfig::kDefaultRetentionMs, QObject* parent = nullptr);
-	void watch(const QString& exchange, const QString& symbol, double tickSize);
+	explicit OrderBookHistoryFeatureManager(int depthLevels = 5,QObject* parent = nullptr);
+	void watch(const MarketInstrument& instrument, double tickSize);
 	void recordState(qint64 currentTimestamp, const OrderBookSnapshot& currentBook);
-	QVector<OrderBookFeatureRow>takeHistory()const;
-	void clearHistory();
+	const std::deque<OrderBookFeatureRow>& pendingExportRows() const noexcept;
+	void discardExportedRows(std::size_t count);
 public slots:
 	void onTradeReceived(const QString& exchange, const QString& symbol, const TradeTick& tick);
 
 private:
-	void evicOldRows(qint64 currentTimestamp);
 	float calcDepthImbalance(const OrderBookSnapshot& book)const;
 
 	int m_depthLevels;
-	qint64 m_retentionMs;
-	std::deque<OrderBookFeatureRow> m_historyRows;
+	std::deque<OrderBookFeatureRow> m_pendingExportRows;
+
+	std::optional<qint64> m_lastExportTimestamp;
 
 	OrderBookSnapshot m_prev1;
 	OrderBookSnapshot m_prev2;

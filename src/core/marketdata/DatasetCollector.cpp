@@ -4,10 +4,13 @@
 #include"core/managers/MarketDataManager.h"
 #include<QDebug>
 #include<QDir>
+#include<QFileInfo>
 #include<QTemporaryDir>
 
 namespace 
 {
+	constexpr  qint64 kTargetHorizonsMs = 60'000;
+	
 	QString createRunDirectory()
 	{
 		const QString rootPath = QDir::current().absoluteFilePath(QStringLiteral("dataset"));
@@ -16,7 +19,7 @@ namespace
 			qWarning() << "[DatasetCollector] Cannot create dataset directory: " << rootPath;
 			return QString{};/// \return пустая строка (null) при ошибке
 		}
-		QTemporaryDir runDirectory(QDir(rootPath).filePath(QStringLiteral("run-xxxxxx")));
+		QTemporaryDir runDirectory(QDir(rootPath).filePath(QStringLiteral("run-XXXXXX")));
 		if (!runDirectory.isValid())
 		{
 			qWarning() << "[DatasetCollectory] Cannot create run directory in" << rootPath << runDirectory.errorString();
@@ -30,13 +33,12 @@ namespace
 DatasetCollector::DatasetCollector(MarketDataManager* dataManager, const QString& exchange, const QString& symbol, QObject* parent)
 	:QObject(parent)
 	,m_dataManager(dataManager)
-	,m_exchange(exchange)
-	,m_symbol(symbol)
-	,m_featureHistoryManager(5, 5LL * 60 * 1000, this)
+	,m_instrument{exchange, symbol, QStringLiteral("PERP")}
+	,m_featureHistoryManager(5,5LL * 60 * 1000,this)
 {
 	double tickSize = m_dataManager ? m_dataManager->getTickSize(exchange, symbol) : 0.0; //
 	qDebug() << "[DatasetTestCollector] tickSize at start" << tickSize;
-	m_featureHistoryManager.watch(exchange, symbol, tickSize);
+	m_featureHistoryManager.watch(m_instrument, tickSize);
 	QObject::connect(&EventBus::instance(), &EventBus::orderBookReceived, this, &DatasetCollector::onOrderBookReceived, Qt::UniqueConnection);
 	QObject::connect(&EventBus::instance(), &EventBus::instrumentTickSizesLoaded, this, &DatasetCollector::onTickSizesLoaded, Qt::UniqueConnection);
 	QObject::connect(&m_exportTimer, &QTimer::timeout, this, &DatasetCollector::onExportTimer);
@@ -46,7 +48,7 @@ DatasetCollector::DatasetCollector(MarketDataManager* dataManager, const QString
 	MarketContext ctx;
 	ctx.exchange = exchange;
 	ctx.symbol = symbol;
-	ctx.marketType = "PERP";
+	ctx.marketType = m_instrument.marketType;
 	ctx.streamType = StreamType::OrderBook;
 	if (m_dataManager)
 	{
@@ -55,7 +57,7 @@ DatasetCollector::DatasetCollector(MarketDataManager* dataManager, const QString
 	MarketContext tradesCtx;
 	tradesCtx.exchange = exchange;
 	tradesCtx.symbol = symbol;
-	tradesCtx.marketType = "PERP";
+	tradesCtx.marketType = m_instrument.marketType;
 	tradesCtx.streamType = StreamType::Trades;
 	if (m_dataManager)
 	{
@@ -63,10 +65,10 @@ DatasetCollector::DatasetCollector(MarketDataManager* dataManager, const QString
 	}
 	qDebug() << "[DatasetTestCollector] working dir:" << QDir::currentPath();
 }
-
+DatasetCollector::~DatasetCollector() = default;
 void DatasetCollector::onOrderBookReceived(const QString& exchange, const QString& symbol, const OrderBookSnapshot& snapshot, bool isDelta)
 {
-	if (exchange != m_exchange || symbol != m_symbol)
+	if (exchange != m_instrument.exchange || symbol != m_instrument.symbol)
 	{
 		return;
 	}
@@ -82,14 +84,14 @@ void DatasetCollector::onOrderBookReceived(const QString& exchange, const QStrin
 }
 void DatasetCollector::onTickSizesLoaded(const QString& exchange, const QHash<QString, double>& tickSizes)
 {
-	if (exchange != m_exchange)
+	if (exchange != m_instrument.exchange)
 	{
 		return;
 	}
-	if (tickSizes.contains(m_symbol))
+	if (const auto tickSize = tickSizes.constFind(m_instrument.symbol); tickSize != tickSizes.cend())
 	{
-		m_featureHistoryManager.watch(m_exchange, m_symbol, tickSizes.value(m_symbol));
-		qDebug() << "[DatasetTestCollector] tickSize updated:  " << tickSizes.value(m_symbol);
+		m_featureHistoryManager.watch(m_instrument, tickSize.value());
+		qDebug() << "[DatasetTestCollector] tickSize updated:  " << tickSize.value();
 	}
 }
 void DatasetCollector::onExportTimer()
@@ -97,11 +99,19 @@ void DatasetCollector::onExportTimer()
 	QVector<OrderBookFeatureRow> rows = m_featureHistoryManager.takeHistory();
 	qDebug() << "[DatasetTestCollector] rows in window: " << rows.size();
 
-	if (rows.size() < 2)
+	if (rows.size() < 2)//target нужно хотя бы 2 значения
 	{
 		return;
 	}
-	const QString path = QString("dataset_test_%1.csv").arg(++m_exportCounter);
+	if (m_runDirectory.isEmpty())
+	{
+		m_runDirectory = createRunDirectory();
+		if (m_runDirectory.isEmpty())
+		{
+			return;
+		}
+	}
+	const QString path = QDir(m_runDirectory).filePath(QStringLiteral("dataset_test_%1.csv").arg(++m_exportCounter));
 	bool ok = OrderBookCsvExporter::exportToCsv(rows, path, 60 * 1000);
 	qDebug() << "[DatasetTestCollector] export" << path << (ok ? "Ok" : "FAILED");
 }

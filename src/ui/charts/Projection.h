@@ -12,6 +12,7 @@ namespace chart
 	public:
 		explicit Projection(const ChartContext& context)
 		: m_viewport(context.viewport)
+		, m_mvpMatrix(context.mvpMatrix)
 		, m_width(context.widgetWidth)
 		, m_height(context.widgetHeight)
 		, m_plotArea(0, 0, static_cast<qreal>(context.widgetWidth) - context.priceAxisWidth, static_cast<qreal>(context.widgetHeight) - context.timeAxisHeight){}
@@ -22,11 +23,11 @@ namespace chart
 		};
 		[[nodiscard]] double indexToX(double index)const noexcept
 		{
-			return(index - m_viewport.candleIndexMin) / m_viewport.width() * m_width;
+			return toPixel(index, 0).x();
 		}
 		[[nodiscard]] double priceToY(double price)const noexcept
 		{
-			return m_height - (price - m_viewport.priceMin) / m_viewport.height() * m_height;
+			return toPixel(0, price).y();
 		}
 		[[nodiscard]] double xToIndex(double x)const noexcept
 		{
@@ -36,14 +37,12 @@ namespace chart
 		{
 			return m_viewport.priceMin + (m_height - y) / m_height * m_viewport.height();
 		}
-		[[nodiscard]] QPointF toPixel(double index, double price)const noexcept
-		{
-			return { indexToX(index), priceToY(price) };
-		}
+		[[nodiscard]] QPointF toPixel(double index, double price) const noexcept;
 		[[nodiscard]] const QRectF& plotArea()const noexcept { return m_plotArea; }
 		[[nodiscard]] const Viewport& viewport()const noexcept { return m_viewport; }
 	private:
 		Viewport m_viewport;
+		QMatrix4x4 m_mvpMatrix;
 		int m_width;
 		int m_height;
 		QRectF m_plotArea;

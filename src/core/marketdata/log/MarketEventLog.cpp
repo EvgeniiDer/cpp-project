@@ -1,18 +1,33 @@
 #include"MarketEventLog.h"
-#include<Qfile>
-#include<QTextstream>
+#include<QFile>
+#include<QTextStream>
 #include<QStringList>
 #include<QDebug>
+#include<QDir>
+#include<QStandardPaths>
+#include<cmath>
+#include<iterator>
+#include<utility>
 
 namespace
 {
 	constexpr int kPricePrecision = 17;
 }
 
-MarketEventLog::MarketEventLog(const QString& logFilePath, qint64 retentionMs)
-	:m_logFilePath(logFilePath), m_retentionMs(retentionMs)
+MarketEventLog::MarketEventLog(const QString& logFilePath, qint64 retentionMs, EventHandler onEvent)
+	:m_logFilePath(logFilePath), m_retentionMs(retentionMs), m_onEvent(std::move(onEvent))
 {
 	loadFromDisk();
+}
+
+QString MarketEventLog::eventLogPath(const QString& exchange, const QString& symbol)
+{
+#ifdef PROJECT_LOG_DIR
+	const QDir dir(QString::fromUtf8(PROJECT_LOG_DIR));
+#else
+	const QDir dir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + "/event_logs");
+#endif
+	return dir.filePath(exchange + "_" + symbol + "_events.csv");
 }
 
 QString MarketEventLog::typeToString(const MarketEventType& event)
@@ -40,20 +55,20 @@ std::optional<MarketEventType> MarketEventLog::typeFromString(const QString& tex
 	return std::nullopt;
 }
 
-void MarketEventLog::loadFromDisk()
+std::vector<MarketEvent> MarketEventLog::readEvents(const QString& logFilePath)
 {
-	QFile file(m_logFilePath);
+	QFile file(logFilePath);
 	if (!file.exists())
 	{
-		//file not exists
-		return;
+		return {};
 	}
 	if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
 	{
-		qWarning() << "[MarketEventLog] Failed to open for reading: " << m_logFilePath;
-		return;
+		qWarning() << "[MarketEventLog] Failed to open for reading: " << logFilePath;
+		return {};
 	}
 
+	std::vector<MarketEvent> events;
 	QTextStream in(&file);
 	while (!in.atEnd())
 	{
@@ -90,14 +105,15 @@ void MarketEventLog::loadFromDisk()
 			qWarning() << "[MarketEventLog] Skipping line with bad numbers:" << line;
 			continue;
 		}
-		m_events.push_back(event);
+		events.push_back(std::move(event));
 	}
-	file.close();
+	return events;
+}
 
-
-	// Файл мог копиться неделями - сразу отрезаем всё, что старше
-	// retentionMs относительно момента загрузки (а не относительно
-	// timestamp последней записи - именно "сейчас" нам и важно).
+void MarketEventLog::loadFromDisk()
+{
+	auto events = readEvents(m_logFilePath);
+	m_events.assign(std::make_move_iterator(events.begin()), std::make_move_iterator(events.end()));
 	if (!m_events.empty())
 	{
 		evictStale(m_events.back().timestamp);
@@ -137,6 +153,10 @@ void MarketEventLog::record(const MarketEvent& event)
 	m_events.push_back(event);
 	evictStale(event.timestamp);
 	appendToDisk(event);
+	if (m_onEvent)
+	{
+		m_onEvent(event);
+	}
 }
 
 int MarketEventLog::countNear(MarketEventType type, const QString& side, double price, double priceTolerance) const

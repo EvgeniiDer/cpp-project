@@ -1,69 +1,28 @@
 #include"OrderBookCsvExporter.h"
-#include<QFile>
+#include<QSaveFile>
+#include<algorithm>
 #include<QTextStream>
 #include<QDateTime>
 #include"CsvColumns.h"
 
 namespace
 {
-	int computeTarget(const QVector<OrderBookFeatureRow>& rows, int currentIndex, qint64 horizonMs)
+	int computeTarget(const std::deque<OrderBookFeatureRow>& rows, std::size_t currentIndex, qint64 horizonMs)
 	{
 		const OrderBookFeatureRow& current = rows[currentIndex];
-		const qint64 targetTs = current.timestamp + horizonMs;
-		/*============================================================
-		std::lower_bound с кастомным компаратором — краткая памятка
-		============================================================
 
-		1. Сигнатура:
-		   auto it = std::lower_bound(first, last, value, comp);
-
-		2. Что делает:
-		   - Ищет первый элемент в диапазоне [first, last), который НЕ МЕНЬШЕ value.
-		   - Диапазон должен быть ОТСОРТИРОВАН по правилу comp.
-
-		3. Компаратор comp — это бинарный предикат (2 аргумента):
-		   - Первый аргумент — элемент контейнера.
-		   - Второй аргумент — значение value (искомое).
-		   - Возвращает true, если элемент СТРОГО МЕНЬШЕ value.
-		   - В нашем случае: comp(row, ts) = row.timestamp < ts.
-
-		4. Как работает:
-		   - Алгоритм выполняет бинарный поиск, используя comp for (int i = 0; i < rows.size() - 1; ++i)
-	{
-		int target = computeTarget(rows[i], rows[i + 1]);
-		out << rowToCsvLine(rows[i], target);
-	}
-для сравнения.
-		   - Если comp(mid, value) == true -> идём вправо.
-		   - Если false -> идём влево (или нашли границу).
-
-		5. Возвращаемое значение:
-		   - Итератор на первый элемент, для которого comp(element, value) == false.
-		   - Если все элементы < value, возвращается last.
-
-		6. Пример из кода:
-		   Ищем первый снимок, время которого >= targetTs.
-		   Компаратор: row.timestamp < ts (где ts = targetTs).
-
-		============================================================
-		Запомнить:
-		- ts внутри лямбды — это НЕ захваченная переменная, а параметр,
-		  которому алгоритм подставляет value при каждом вызове.
-		- Никаких трёх аргументов! Компаратор строго бинарный.
-		============================================================*/
-		QVector<OrderBookFeatureRow>::const_iterator it = std::lower_bound(
-			rows.begin() + currentIndex + 1,
-			rows.end(),
-			targetTs,
-			[](const OrderBookFeatureRow& row, qint64 ts)
-			{
-				return row.timestamp < ts;
-			});
-		if (it == rows.end())
+		if (current.timestamp > std::numeric_limits<qint64>::max() - horizonMs)
 		{
 			return -1;
 		}
-		return(it->midPrice > current.midPrice) ? 1 : 0;
+		const qint64 targetTs = current.timestamp + horizonMs;
+
+		const std::deque<OrderBookFeatureRow>::difference_type offset = static_cast<std::deque<OrderBookFeatureRow>::difference_type>(currentIndex + 1);
+		const auto it = std::lower_bound(
+		rows.back() + offset,
+		rows.end(),
+		)
+	
 	}
 	const std::vector<CsvColumn>& featureColumns()
 	{

@@ -115,3 +115,8 @@ add_qt_test(AggressiveIcebergDetectorTest
 add_qt_test(DetectorMathTest)
 add_qt_test(MarketEventLogTest
             src/core/marketdata/log/MarketEventLog.cpp)
+add_qt_test(SweepLayerTest
+            src/ui/charts/CandleTimeAxis.cpp
+            src/ui/charts/Projection.cpp
+            src/ui/charts/layers/SweepLayer.cpp)
+target_link_libraries(SweepLayerTest PRIVATE Qt6::Gui)

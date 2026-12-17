@@ -49,6 +49,7 @@ private slots:
 
 	////--- record
 	void record_event_isVisibleInCountNear();
+	void record_notifiesAfterWriting();
 	void record_event_survivesReload();
 	void record_price_keepsPrecisionAfterReload();
 	void record_oldEvent_isEvictedByNewer();
@@ -63,7 +64,44 @@ private slots:
 	void load_badNumber_lineIsSkipped();
 	void load_unknownType_behavesAsDecided();
 	void load_oldEvents_evictedAsDecided();
+	void readEvents_readsFullHistoryWithoutCreatingFiles();
 };
+
+void MarketEventLogTest::record_notifiesAfterWriting()
+{
+	QTemporaryDir dir;
+	QVERIFY(dir.isValid());
+	const QString path = dir.filePath("events.csv");
+	int calls = 0;
+	MarketEventLog log(path, kDay, [&](const MarketEvent& event)
+	{
+		++calls;
+		const auto saved = MarketEventLog::readEvents(path);
+		QCOMPARE(saved.size(), std::size_t(1));
+		QCOMPARE(saved.front().timestamp, event.timestamp);
+		QCOMPARE(saved.front().price, event.price);
+	});
+
+	log.record(marketEvent(QStringLiteral("ask"), 105.0));
+
+	QCOMPARE(calls, 1);
+}
+
+void MarketEventLogTest::readEvents_readsFullHistoryWithoutCreatingFiles()
+{
+	QTemporaryDir dir;
+	QVERIFY(dir.isValid());
+	const QString path = dir.filePath("events.csv");
+	QVERIFY(MarketEventLog::readEvents(path).empty());
+	QVERIFY(!QFile::exists(path));
+	QVERIFY(writeTextFile(path, "1000,bid,sweep,100,1\n100000,ask,sweep,105,1\n"));
+
+	MarketEventLog log(path, 1000);
+	QCOMPARE(log.countNear(MarketEventType::Sweep, QStringLiteral("bid"), 100.0, kZoneTolerance), 0);
+	const auto history = MarketEventLog::readEvents(path);
+	QCOMPARE(history.size(), std::size_t(2));
+	QCOMPARE(history.front().timestamp, 1000);
+}
 
 ////--- constructor
 void MarketEventLogTest::load_oldEvents_evictedAsDecided()

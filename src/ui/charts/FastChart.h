@@ -12,11 +12,13 @@ class CandleLayer;
 class GridLayer;
 class AxisLayer;
 class CrosshairLayer;
+class SweepLayer;
 class IChartLayer;
 class LinkManager;
 class MarketDataManager;
 
 struct Candle;
+struct MarketEvent;
 
 
 class FastChart : public QOpenGLWidget, protected QOpenGLFunctions
@@ -65,6 +67,8 @@ private:
 	chart::DragState getZoneAt(const QPointF& pos);
 	chart::DragState m_dragState = chart::DragState::None;
 	QMatrix4x4 calculateMvpMatrix();
+	void loadSweepHistory();
+	void onMarketEventDetected(const MarketInstrument& instrument, const MarketEvent& event);
 
 	chart::ChartSettings m_settings;
 	chart::CameraStat m_cam;
@@ -82,6 +86,7 @@ private:
 
 	//LAYERS!!! 
 	CandleLayer* m_candleLayer = nullptr;
+	SweepLayer* m_sweepLayer = nullptr;
 	GridLayer* m_gridLayer = nullptr;
 	AxisLayer* m_axisLayer = nullptr;
 	CrosshairLayer* m_crosshairLayer = nullptr;

@@ -7,6 +7,7 @@
 #include<vector>
 
 struct Candle;
+struct ChartInterval;
 
 namespace chart
 {
@@ -52,8 +53,8 @@ namespace chart
 	    float priceAxisWidth = 0.0f;
 	    float timeAxisHeight = 0.0f;
 
-		const std::vector<Candle>* candles = nullptr;
-		qint64 candleDurationSec = 0;
+		const std::vector<Candle>& candles;
+		const ChartInterval& candleInterval;
 	};
 	struct CameraStat
 	{

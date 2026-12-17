@@ -3,7 +3,7 @@
 #include<algorithm>
 #include<cmath>
 #include<QDir>
-#include<QStandardPaths>
+#include<QFileInfo>
 
 
 #include"core/events/EventBus.h"
@@ -14,20 +14,9 @@
 namespace 
 {
 	constexpr  qint64 kEventLogRetentionMs = 60LL * 60 * 1000; // 1hour
-	QString eventLogPath(const QString& exchange, const QString& symbol)
-	{
-#ifdef PROJECT_LOG_DIR
-		const QString dir = QString::fromUtf8(PROJECT_LOG_DIR);
-#else
-		const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + "/event_logs";
-#endif
-		QDir().mkpath(dir);
-		return dir + "/" + exchange + "_" + symbol + "_events.csv";
-	}
-
 }
-OrderBookHistoryFeatureManager::OrderBookHistoryFeatureManager(int depthLevels, qint64 retentionsMs,  QObject* parent)
-	: QObject(parent), m_depthLevels(depthLevels), m_retentionMs(retentionsMs)
+OrderBookHistoryFeatureManager::OrderBookHistoryFeatureManager(int depthLevels,QObject* parent)
+	: QObject(parent), m_depthLevels(depthLevels)
 {
 	m_detectors.push_back(std::make_unique<SpoofDetector>());
 	m_detectors.push_back(std::make_unique<IcebergDetector>());
@@ -36,18 +25,24 @@ OrderBookHistoryFeatureManager::OrderBookHistoryFeatureManager(int depthLevels, 
 	QObject::connect(&EventBus::instance(), &EventBus::tradeReceived, this, &OrderBookHistoryFeatureManager::onTradeReceived, Qt::UniqueConnection);
 }
 
-void OrderBookHistoryFeatureManager::watch(const QString& exchange, const QString& symbol, double tickSize)
+void OrderBookHistoryFeatureManager::watch(const MarketInstrument& instrument, double tickSize)
 {
-	m_watchedExchange = exchange;
-	m_watchedSymbol = symbol;
+	m_watchedExchange = instrument.exchange;
+	m_watchedSymbol = instrument.symbol;
 	m_tickSize = tickSize;
 	// Очищаем буфер накопленных сделок, чтобы не смешивать данные разных инструментов.
 	// Это критично при переключении символов, иначе старые трейды могут быть ошибочно
 	// учтены при анализе нового стакана.
 	m_pendingTrades.clear();
 	m_tickSizeWarned = false;
-	m_eventLog = std::make_unique<MarketEventLog>(eventLogPath(exchange, symbol), kEventLogRetentionMs);
-	qDebug() << "[OrderBookHistoryManager] event log:" << eventLogPath(exchange, symbol);
+	const QString logPath = MarketEventLog::eventLogPath(instrument.exchange, instrument.symbol);
+	QDir().mkpath(QFileInfo(logPath).absolutePath());
+	m_eventLog = std::make_unique<MarketEventLog>(logPath, kEventLogRetentionMs,
+		[instrument](const MarketEvent& event)
+		{
+			emit EventBus::instance().marketEventDetected(instrument, event);
+		});
+	qDebug() << "[OrderBookHistoryManager] event log:" << logPath;
 	for (std::unique_ptr<IOrderBookFeatureDetector>& detector : m_detectors)
 	{
 		detector->reset();
@@ -61,54 +56,20 @@ void OrderBookHistoryFeatureManager::onTradeReceived(const QString& exchange, co
 	}
 	m_pendingTrades.push_back(tick);
 }
-void OrderBookHistoryFeatureManager::clearHistory()
+const std::deque<OrderBookFeatureRow>& OrderBookHistoryFeatureManager::pendingExportRows() const noexcept
 {
-	m_historyRows.clear();
-	m_hasPrev1 = false;
-	m_hasPrev2 = false;
-	m_pendingTrades.clear();
-	for (auto& detector : m_detectors)
+	return m_pendingExportRows;
+}
+
+void OrderBookHistoryFeatureManager::discardExportedRows(std::size_t count)
+{
+	Q_ASSERT(count <= m_pendingExportRows.size());
+	for (std::size_t i = 0; i < count; ++i)
 	{
-		detector->reset();
+		m_pendingExportRows.pop_front();
 	}
 }
-QVector<OrderBookFeatureRow> OrderBookHistoryFeatureManager::takeHistory()const
-{
-	QVector<OrderBookFeatureRow> result;
-	result.reserve(static_cast<int>(m_historyRows.size()));
-	for (const OrderBookFeatureRow& row : m_historyRows)
-	{
-		result.append(row);
-	}
-	return result;
-}
-void OrderBookHistoryFeatureManager::evicOldRows(const qint64 currentTimestamp)
-{
-	const qint64 cutoff = currentTimestamp - m_retentionMs;
-	while (!m_historyRows.empty() && m_historyRows.front().timestamp < cutoff)
-	{
-		m_historyRows.pop_front();
-	}
-}
-float OrderBookHistoryFeatureManager::calcDepthImbalance(const OrderBookSnapshot& book) const
-{
-	double bidSum = 0.0, askSum = 0.0;
-	const int levels = m_depthLevels;
-	for (int i = 0; i < levels; ++i)
-	{
-		if (i < static_cast<int>(book.bids.size()))
-		{
-			bidSum += book.bids[i].qty;
-		}
-		if (i < static_cast<int>(book.asks.size()))
-		{
-			askSum += book.asks[i].qty;
-		}
-	}
-	return(bidSum + askSum > 0.0)
-		? static_cast<float>((bidSum - askSum) / (bidSum + askSum))
-		: 0.0f;
-}
+
 /**
  * Преобразует цену (например, ask) в целочисленный номер тика (ключ уровня).
  * Это нужно, чтобы избежать неточностей сравнения double и использовать целые ключи
@@ -200,8 +161,11 @@ void OrderBookHistoryFeatureManager::recordState(qint64 currentTimestamp, const 
 		detector->detect(ctx, row);
 	}
 
-	m_historyRows.push_back(row);
-	evicOldRows(currentTimestamp);
+	if (!m_lastExportTimestamp || row.timestamp >= *m_lastExportTimestamp)
+	{
+		m_pendingExportRows.push_back(row);
+		m_lastExportTimestamp = row.timestamp;
+	}
 
 	m_prev2 = m_prev1;
 	m_prev1 = currentBook;

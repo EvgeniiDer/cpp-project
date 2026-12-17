@@ -1,12 +1,14 @@
 #pragma once
 
-#include<QString>
-#include<QVector>
+#include<cstddef>
+#include<optional>
+#include<deque>
 #include"OrderBookFeatureHistoryManager.h"
 
 
 class OrderBookCsvExporter
 {
 public:
-	static bool exportToCsv(const QVector<OrderBookFeatureRow>& rows, const QString& filePath, qint64 horizonMs);
+	static std::optional<std::size_t> exportToCsv(const std::deque<OrderBookFeatureRow>& rows, const QString& filePath, qint64 horizonMs);
 };
+

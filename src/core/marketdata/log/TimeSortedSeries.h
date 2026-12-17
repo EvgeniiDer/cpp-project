@@ -20,7 +20,7 @@ requires std::predicate<SameItem, const T&, const T&>
 class TimeSortedSeries
 {
 public:
-	using const_iterator = typename std::vector<t>::const_iterator;
+	using const_iterator = typename std::vector<T>::const_iterator;
 	[[nodiscard]] bool empty()const noexcept { return m_items.empty(); }
 	[[nodiscard]] std::size_t size() const noexcept { return m_items.size(); }
 	void clear() noexcept { m_items.clear(); }
@@ -61,7 +61,7 @@ public:
 	// Заменить всё содержимое (например, историей из файла)
 	void assign(std::vector<T> items)
 	{
-		std::stable_sort(items.begin(), items.end(), earlier());
+		std::stable_sort(items.begin(), items.end(), earlier);
 		m_items.clear();
 		m_items.reserve(items.size());
 		for (T& item : items)
@@ -72,7 +72,11 @@ public:
 	// Элементы с from <= timestamp <= to
 	[[nodiscard]] std::pair<const_iterator, const_iterator> between(qint64 from, qint64 to)const
 	{
-		const auto first ==
+		const auto first = std::lower_bound(m_items.cbegin(), m_items.cend(), from,
+			[](const T& item, qint64 time) { return item.timestamp < time; });
+		const auto last = std::upper_bound(first, m_items.cend(), to,
+			[](qint64 time, const T& item) { return time < item.timestamp; });
+		return { first, last };
 	}
 private:
 	static bool earlier(const T& a, const T& b) { return  a.timestamp < b.timestamp; }

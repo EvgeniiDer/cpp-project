@@ -6,6 +6,7 @@
 #include<utility>
 
 #include "core/network/common/NetworkTypes.h"
+#include "core/marketdata/log/MarketEventLog.h"
 #include "../src/core/marketdata/types/OrderBookDataTypes.h"
 #include<QHash>
 
@@ -30,6 +31,7 @@ signals:
 	void instrumentTickSizesLoaded(const QString& exchange, const QHash<QString, double>& tickSizes);
 	void orderBookReceived(const QString& exchange, const QString& symbol, const OrderBookSnapshot& snapshot, bool isDelta);
 	void tradeReceived(const QString& exchange, const QString& symbol, const TradeTick& tick);
+	void marketEventDetected(const MarketInstrument& instrument, const MarketEvent& event);
 private:
 	explicit EventBus(QObject* parent = nullptr);
 	~EventBus() override = default;

@@ -1,4 +1,16 @@
 #include "CandleTimeAxis.h"
+#include <QDateTime>
+#include <QTimeZone>
+
+qint64 chart::CandleTimeAxis::candleCloseTimestampMs(const Candle& candle) const
+{
+	if (m_calendarMonths > 0)
+	{
+		return QDateTime::fromSecsSinceEpoch(candle.timestamp, QTimeZone::UTC)
+			.addMonths(m_calendarMonths).toMSecsSinceEpoch();
+	}
+	return candleOpenTimestampMs(candle) + m_durationMs;
+}
 
 std::optional<double> chart::CandleTimeAxis::indexAt(qint64 eventMs) const
 {
@@ -23,8 +35,9 @@ std::optional<double> chart::CandleTimeAxis::indexAt(qint64 eventMs) const
 	// 4. Берём свечу слева. Если nextCandle == end(), это последняя свеча.
 	const auto prevCandle = std::prev(nextCandle);
 	// 5. Если свеча уже закончилась, событие попало в пропуск или за конец истории.
-	const qint64 elapsedMs = eventMs - candleOpenTimestampMs(*prevCandle);
-	if (elapsedMs >= m_durationMs)
+	const qint64 openMs = candleOpenTimestampMs(*prevCandle);
+	const qint64 closeMs = candleCloseTimestampMs(*prevCandle);
+	if (eventMs >= closeMs)
 	{
 		return std::nullopt;
 	}
@@ -44,17 +57,21 @@ std::optional<double> chart::CandleTimeAxis::indexAt(qint64 eventMs) const
 	// 2. index - 0.5 = 0.50 — начало её временного участка.
 	// 3. 15 000 / 60 000 = 0.25 — прошла четверть свечи.
 	// 4. X = 0.50 + 0.25 = 0.75 — сюда ставим точку sweep.
-	return index - 0.5 + static_cast<double>(elapsedMs) / static_cast<double>(m_durationMs);
+	return index - 0.5 + static_cast<double>(eventMs - openMs) / static_cast<double>(closeMs - openMs);
 }
 // Возвращает диапазон времени в мс от открытия первой выбранной свечи
 // до конца последней. Индексы ограничиваются загруженной историей.
 std::pair<qint64, qint64> chart::CandleTimeAxis::visibleTimeRange(const Viewport& viewport) const
 {
+	if (!isValid())
+	{
+		return {};
+	}
 	const int last = static_cast<int>(m_candles.size()) - 1;
 	// Для начала диапазона времени округляем координату левого края окна вниз.
     // Если окно уходит левее загруженных свечей, берём время первой свечи.
 	const auto first = static_cast<std::size_t>(std::clamp(static_cast<int>(std::floor(viewport.candleIndexMin)), 0, last));
 	const auto end = static_cast<std::size_t>(std::clamp(static_cast<int>(std::ceil(viewport.candleIndexMax)), 0, last));
-	return { candleOpenTimestampMs(m_candles[first]), candleOpenTimestampMs(m_candles[end]) + m_durationMs };
+	return { candleOpenTimestampMs(m_candles[first]), candleCloseTimestampMs(m_candles[end]) };
 }
 

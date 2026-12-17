@@ -3,6 +3,7 @@
 #include<QMouseEvent>
 #include<qmatrix4x4>
 #include"layers/CandleLayer.h"
+#include"layers/SweepLayer.h"
 #include"layers/GridLayer.h"
 #include"layers/AxisLayer.h"
 #include"layers/CrosshairLayer.h"
@@ -27,6 +28,10 @@ FastChart::FastChart(QWidget* parent) : QOpenGLWidget(parent)
 	std::unique_ptr<CandleLayer> candleLayer = std::make_unique<CandleLayer>();
 	m_candleLayer = candleLayer.get();
 	m_layers.push_back(std::move(candleLayer));
+
+	auto sweepLayer = std::make_unique<SweepLayer>();
+	m_sweepLayer = sweepLayer.get();
+	m_layers.push_back(std::move(sweepLayer));
 
 	std::unique_ptr<AxisLayer> axisLayer = std::make_unique<AxisLayer>();
 	m_axisLayer = axisLayer.get();
@@ -132,8 +137,8 @@ void FastChart::paintGL()
 		height(),  //int widgetHeight
 		m_settings.priceAxisWidth, //float priceAxisWidth
 		m_settings.timeAxisHeight,  //float timeAxisHeight
-		&m_candleLayer->getCandles(),
-		m_currentInterval.toSeconds()
+		m_candleLayer->getCandles(),
+		m_currentInterval
 	};
 
 	for (const std::unique_ptr<IChartLayer>& layer : m_layers)
@@ -200,6 +205,7 @@ void FastChart::switchSymbol(const QString& exchangeName, const QString& symbol,
 	{
 		m_candleLayer->setCandles({});
 	}
+	loadSweepHistory();
 	MarketContext ctx;
 	ctx.chartId = m_chartId;
 	ctx.exchange = m_exchangeName;
@@ -473,6 +479,8 @@ void FastChart::setContext(MarketDataManager* manager, const QString& exchangeNa
 
 	QObject::connect(&EventBus::instance(), &EventBus::deepHistoryReady, this, &FastChart::onDeepHistoryReceived, Qt::UniqueConnection);
 	QObject::connect(&EventBus::instance(), &EventBus::liveCandleReceived, this, &FastChart::onLiveCandleReceived, Qt::UniqueConnection);
+	QObject::connect(&EventBus::instance(), &EventBus::marketEventDetected, this, &FastChart::onMarketEventDetected, Qt::UniqueConnection);
+	loadSweepHistory();
 
 	MarketContext ctx;
 	ctx.chartId = m_chartId;
@@ -484,6 +492,28 @@ void FastChart::setContext(MarketDataManager* manager, const QString& exchangeNa
 
 	m_dataManager->requestHistory(ctx);//RestApi request
 	m_dataManager->subscribeToStream(ctx);//WebSocket request
+}
+
+void FastChart::loadSweepHistory()
+{
+	// Старые файлы журнала не содержат категорию и записывались для PERP.
+	if (m_marketType == QStringLiteral("PERP"))
+	{
+		m_sweepLayer->setEvents(MarketEventLog::readEvents(MarketEventLog::eventLogPath(m_exchangeName, m_symbol)));
+	}
+	else
+	{
+		m_sweepLayer->setEvents({});
+	}
+}
+
+void FastChart::onMarketEventDetected(const MarketInstrument& instrument, const MarketEvent& event)
+{
+	if (instrument.exchange == m_exchangeName && instrument.symbol == m_symbol
+		&& instrument.marketType == m_marketType && m_sweepLayer->addEvent(event))
+	{
+		update();
+	}
 }
 
 void FastChart::switchInterval(const ChartInterval& newInterval)
