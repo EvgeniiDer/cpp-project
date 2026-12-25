@@ -70,6 +70,26 @@ void OrderBookHistoryFeatureManager::discardExportedRows(std::size_t count)
 	}
 }
 
+float OrderBookHistoryFeatureManager::calcDepthImbalance(const OrderBookSnapshot& book) const
+{
+	double bidSum = 0.0, askSum = 0.0;
+	const int levels = m_depthLevels;
+
+	for (int i = 0; i < levels; ++i)
+	{
+		if (i < static_cast<int>(book.bids.size()))
+		{
+			bidSum += book.bids[i].qty;
+		}
+		if (i < static_cast<int>(book.asks.size()))
+		{
+			askSum += book.asks[i].qty;
+		}
+	}
+	return(bidSum + askSum > 0.0) ? static_cast<float>((bidSum - askSum) / (bidSum + askSum)) : 0.0f;
+	return 0.0f;
+}
+
 /**
  * Преобразует цену (например, ask) в целочисленный номер тика (ключ уровня).
  * Это нужно, чтобы избежать неточностей сравнения double и использовать целые ключи

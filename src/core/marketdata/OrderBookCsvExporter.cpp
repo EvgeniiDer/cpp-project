@@ -18,10 +18,21 @@ namespace
 		const qint64 targetTs = current.timestamp + horizonMs;
 
 		const std::deque<OrderBookFeatureRow>::difference_type offset = static_cast<std::deque<OrderBookFeatureRow>::difference_type>(currentIndex + 1);
-		const auto it = std::lower_bound(
-		rows.back() + offset,
-		rows.end(),
-		)
+
+		const std::deque<OrderBookFeatureRow>::const_iterator it = std::lower_bound(
+			rows.begin() + offset,
+			rows.end(),
+			targetTs,
+			[](const OrderBookFeatureRow& row, qint64 ts)
+			{
+				return row.timestamp < ts;
+			});
+		if (it == rows.end())
+		{
+			return -1;
+		}
+
+		return(it->midPrice > current.midPrice) ? 1 : 0;
 	
 	}
 	const std::vector<CsvColumn>& featureColumns()
@@ -73,35 +84,42 @@ namespace
 	}
 }
 
-bool OrderBookCsvExporter::exportToCsv(const QVector<OrderBookFeatureRow>& rows, const QString& filePath, qint64 horizonMs)
+std::optional<std::size_t> OrderBookCsvExporter::exportToCsv(const std::deque<OrderBookFeatureRow>& rows, const QString& filePath, qint64 horizonMs)
 {
-	if (rows.size() < 2) return false;
-	QFile file(filePath);
+	if (horizonMs <= 0)
+	{
+		return std::nullopt;
+	}
+	if (rows.size() < 2 || computeTarget(rows, 0, horizonMs) < 0)
+	{
+		return std::size_t{ 0 };
+	}
+	QSaveFile file(filePath);
 	if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
 	{
-		return false;
+		return std::nullopt;
 	}
 
 	QTextStream out(&file);
-    out << CsvColumns::header(featureColumns())
-    << ",target\n";
+	out << CsvColumns::header(featureColumns()) << ", target\n";
 
-	for (int i = 0; i < rows.size(); ++i)
+	std::size_t written = 0;
+
+	for (;written < rows.size(); ++written)
 	{
-		int target = computeTarget(rows, i, horizonMs);
+		const int target = computeTarget(rows, written, horizonMs);
 		if (target < 0)
 		{
-			continue; //данных нету
+			break;
 		}
-		out << rowToCsvLine(rows[i], target);
+		out << rowToCsvLine(rows[written], target);
 	}
-
-	if (out.status() != QTextStream::Ok)
+	out.flush();
+	if (out.status() != QTextStream::Ok || !file.commit())
 	{
-		return false;
+		return std::nullopt;
 	}
-	file.close();
-	return (file.error() == QFile::NoError);
+	return written;
 }
 
 

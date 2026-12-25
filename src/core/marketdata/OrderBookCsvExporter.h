@@ -9,6 +9,6 @@
 class OrderBookCsvExporter
 {
 public:
-	static std::optional<std::size_t> exportToCsv(const std::deque<OrderBookFeatureRow>& rows, const QString& filePath, qint64 horizonMs);
+	[[nodiscard]]	static std::optional<std::size_t> exportToCsv(const std::deque<OrderBookFeatureRow>& rows, const QString& filePath, qint64 horizonMs);
 };
 

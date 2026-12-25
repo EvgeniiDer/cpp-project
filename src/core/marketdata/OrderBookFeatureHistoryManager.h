@@ -35,7 +35,7 @@ public slots:
 	void onTradeReceived(const QString& exchange, const QString& symbol, const TradeTick& tick);
 
 private:
-	float calcDepthImbalance(const OrderBookSnapshot& book)const;
+	 float calcDepthImbalance(const OrderBookSnapshot& book)const;
 
 	int m_depthLevels;
 	std::deque<OrderBookFeatureRow> m_pendingExportRows;

@@ -6,6 +6,7 @@
 #include<QDir>
 #include<QFileInfo>
 #include<QTemporaryDir>
+#include<deque>
 
 namespace 
 {
@@ -34,7 +35,7 @@ DatasetCollector::DatasetCollector(MarketDataManager* dataManager, const QString
 	:QObject(parent)
 	,m_dataManager(dataManager)
 	,m_instrument{exchange, symbol, QStringLiteral("PERP")}
-	,m_featureHistoryManager(5,5LL * 60 * 1000,this)
+	,m_featureHistoryManager(5,this)
 {
 	double tickSize = m_dataManager ? m_dataManager->getTickSize(exchange, symbol) : 0.0; //
 	qDebug() << "[DatasetTestCollector] tickSize at start" << tickSize;
@@ -96,7 +97,7 @@ void DatasetCollector::onTickSizesLoaded(const QString& exchange, const QHash<QS
 }
 void DatasetCollector::onExportTimer()
 {
-	QVector<OrderBookFeatureRow> rows = m_featureHistoryManager.takeHistory();
+	const std::deque<OrderBookFeatureRow>& rows = m_featureHistoryManager.pendingExportRows();
 	qDebug() << "[DatasetTestCollector] rows in window: " << rows.size();
 
 	if (rows.size() < 2)//target нужно хотя бы 2 значения
@@ -111,9 +112,22 @@ void DatasetCollector::onExportTimer()
 			return;
 		}
 	}
-	const QString path = QDir(m_runDirectory).filePath(QStringLiteral("dataset_test_%1.csv").arg(++m_exportCounter));
-	bool ok = OrderBookCsvExporter::exportToCsv(rows, path, 60 * 1000);
-	qDebug() << "[DatasetTestCollector] export" << path << (ok ? "Ok" : "FAILED");
+	const QString path = QDir(m_runDirectory).filePath(QStringLiteral("dataset_test_%1.csv").arg(m_exportCounter + 1));
+	const auto written = OrderBookCsvExporter::exportToCsv(rows, path, kTargetHorizonsMs);
+
+	if (!written)
+	{
+		qWarning() << "[DatasetTestCollector] export failed:" << path;
+		return;
+	}
+
+	if (*written == 0)
+	{
+		return;
+	}
+	m_featureHistoryManager.discardExportedRows(*written);
+	++m_exportCounter;
+	qDebug() << "[DatasetTestCollector] export" << *written << "rows to" << path;
 }
 
 
