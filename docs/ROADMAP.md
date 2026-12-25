@@ -220,7 +220,7 @@ Bybit WebSocket -> EventBus (orderBookReceived, tradeReceived)
  -> детекторы (SpoofDetector, IcebergDetector, AggressiveIcebergDetector)
  -> заполняют OrderBookFeatureRow (одна строка признаков на кадр)
  -> раз в минуту DatasetTestCollector::onExportTimer -> OrderBookCsvExporter
- -> dataset_test_N.csv (рабочая папка exe: out/build/windows-x64-debug)
+ -> dataset/run-XXXXXX/dataset_test_N.csv (относительно рабочей папки процесса)
 Отдельная ветка: AggressiveIcebergDetector -> MarketEventLog -> logs/<биржа>_<символ>_events.csv
 
 ### За что отвечает каждый класс
@@ -346,8 +346,18 @@ AggressiveIcebergDetector -> MarketEventLog::record(event)
       строкам датасета (строки внутри события сильно коррелируют)
 
 ### Прочее
-- [ ] dataset_test_N.csv пишется в рабочую папку exe (out/build/windows-x64-debug);
-      вынести в отдельную папку (как PROJECT_LOG_DIR) и добавить в .gitignore
+- [x] Сохранять CSV каждого прогона в отдельной папке `dataset/run-XXXXXX/`.
+      Правило `dataset_test_*.csv` в .gitignore охватывает и эти файлы.
+- [x] Устранить повторную выгрузку строк из пятиминутного окна (P1 №3,
+      [ревью DatasetCollector](DatasetCollectorReview.md), коммит `309f767`).
+      Экспортёр возвращает число строк после успешного `QSaveFile::commit()`.
+      Коллектор удаляет столько строк с начала очереди и увеличивает номер файла.
+      Кадры, ожидающие target, остаются в очереди.
+- [ ] Продолжить с `tests/DatasetCollectorCsvTest.cpp` и регистрации цели
+      `DatasetCollectorCsvTest` в CMakeLists.txt. Проверить два соседних CSV,
+      повтор таймера без новых кадров и повтор после ошибки записи с тем же номером.
+      Проверить сохранность файлов двух запусков. Перед проверкой имени колонки
+      убрать пробел перед `target` в заголовке CSV.
 
 ---
 Статусы взяты из src/README.md и из работы над тестами; README мог устареть,
