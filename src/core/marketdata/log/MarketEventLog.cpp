@@ -1,5 +1,6 @@
 #include"MarketEventLog.h"
 #include<QFile>
+#include<QFileInfo>
 #include<QTextStream>
 #include<QStringList>
 #include<QDebug>
@@ -17,6 +18,11 @@ namespace
 MarketEventLog::MarketEventLog(const QString& logFilePath, qint64 retentionMs, EventHandler onEvent)
 	:m_logFilePath(logFilePath), m_retentionMs(retentionMs), m_onEvent(std::move(onEvent))
 {
+	const QString logDirectory = QFileInfo(m_logFilePath).absolutePath();
+	if (!QDir().mkpath(logDirectory))
+	{
+		qWarning() << "[MarketEventLog] Cannot create log directory:" << logDirectory;
+	}
 	loadFromDisk();
 }
 

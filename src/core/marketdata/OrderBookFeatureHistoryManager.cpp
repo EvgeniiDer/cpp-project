@@ -2,8 +2,6 @@
 #include<QDebug>
 #include<algorithm>
 #include<cmath>
-#include<QDir>
-#include<QFileInfo>
 
 
 #include"core/events/EventBus.h"
@@ -36,7 +34,6 @@ void OrderBookHistoryFeatureManager::watch(const MarketInstrument& instrument, d
 	m_pendingTrades.clear();
 	m_tickSizeWarned = false;
 	const QString logPath = MarketEventLog::eventLogPath(instrument.exchange, instrument.symbol);
-	QDir().mkpath(QFileInfo(logPath).absolutePath());
 	m_eventLog = std::make_unique<MarketEventLog>(logPath, kEventLogRetentionMs,
 		[instrument](const MarketEvent& event)
 		{
@@ -127,6 +124,10 @@ void OrderBookHistoryFeatureManager::recordState(qint64 currentTimestamp, const 
 	}
 	double bestBid = currentBook.bids[0].price;
 	double bestAsk = currentBook.asks[0].price;
+	if (!std::isfinite(bestBid) || !std::isfinite(bestAsk) || bestBid <= 0.0 || bestAsk <= 0.0)
+	{
+		return;
+	}
 	double spread = bestAsk - bestBid;
 	if (spread <= 0.0)
 	{

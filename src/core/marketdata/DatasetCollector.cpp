@@ -113,7 +113,7 @@ void DatasetCollector::onExportTimer()
 		}
 	}
 	const QString path = QDir(m_runDirectory).filePath(QStringLiteral("dataset_test_%1.csv").arg(m_exportCounter + 1));
-	const auto written = OrderBookCsvExporter::exportToCsv(rows, path, kTargetHorizonsMs);
+	const auto written = OrderBookCsvExporter::exportToCsv(rows, path, kTargetHorizonsMs, m_instrument);
 
 	if (!written)
 	{

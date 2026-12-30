@@ -3,8 +3,10 @@
 #include <qcontainerinfo.h>
 
 #include"DetectorMath.h"
-#include "simdjson.h"
-
+//#include "simdjson.h"
+#include <algorithm>
+#include <cmath>
+#include <cstdlib>
 QString IcebergDetector::name() const
 {
 	return QStringLiteral("IcebergDetector");
