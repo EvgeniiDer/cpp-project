@@ -192,8 +192,9 @@ core/storage/BinaryStorage.h, core/network/finam, ui/watchlist, ui/portfolio.
 - [x] AggressiveIcebergDetector (в src/README.md ещё помечен как "в планах")
 - [x] OrderBookCsvExporter: sweep-поля (8 колонок, таблица CsvColumns)
 - [ ] OrderBookCsvExporter: поля Iceberg (в таблице featureColumns() это 1 строка на поле)
-- [ ] train_catboost.py: убрать классификатор SPOOF_SIDES, обучать на
-      price-movement target, сигналы использовать как input features
+- [ ] `ml/train_catboost.py`: перейти от меток спуфинга (`SPOOF_SIDES`) к прогнозу
+      движения цены. Использовать сигналы детекторов как признаки. Исключить
+      `target_timestamp`, `price_change_pct` и `target` из входных признаков.
 - [ ] ALOR/MOEX-коннектор (JWT, часы сессий)
 
 ### Этапы 1-3 (по src/README.md)
@@ -215,24 +216,25 @@ core/storage/BinaryStorage.h, core/network/finam, ui/watchlist, ui/portfolio.
 
 ### Путь данных от биржи до файлов
 Bybit WebSocket -> EventBus (orderBookReceived, tradeReceived)
- -> DatasetTestCollector (только Bybit BTCUSDT, создаётся в MainWindow)
- -> OrderBookHistoryManager::recordState (на каждый кадр стакана)
+ -> DatasetCollector (Bybit BTCUSDT PERP, создаётся в MainWindow)
+ -> OrderBookHistoryFeatureManager::recordState (на каждый кадр стакана)
  -> детекторы (SpoofDetector, IcebergDetector, AggressiveIcebergDetector)
  -> заполняют OrderBookFeatureRow (одна строка признаков на кадр)
- -> раз в минуту DatasetTestCollector::onExportTimer -> OrderBookCsvExporter
+ -> раз в минуту DatasetCollector::onExportTimer -> OrderBookCsvExporter
  -> dataset/run-XXXXXX/dataset_test_N.csv (относительно рабочей папки процесса)
 Отдельная ветка: AggressiveIcebergDetector -> MarketEventLog -> logs/<биржа>_<символ>_events.csv
 
 ### За что отвечает каждый класс
-- DatasetTestCollector: подписки на потоки, таймер экспорта. Не считает признаки.
-- OrderBookHistoryManager: склеивает кадры, сделки и детекторы, хранит окно истории.
+- DatasetCollector: подписки на потоки, таймер экспорта и нумерация файлов.
+- OrderBookHistoryFeatureManager: передаёт кадры и сделки детекторам, хранит очередь строк до подтверждения записи.
 - Детекторы: каждый считает свои поля строки признаков (IOrderBookFeatureDetector).
 - MarketEventLog: журнал событий для счётчиков повторов (память + файл). Не знает про CSV.
 - OrderBookFeatureRow: одна строка признаков. Это НЕ события и НЕ файл, а данные.
 - CsvColumns.h: фабрика колонок: make (поле структуры), timeColumn (из timestamp).
-- OrderBookCsvExporter: featureColumns() = единственная таблица колонок, из неё и
-  заголовок, и значения. Новая колонка = одна строка. target считается отдельно
-  (computeTarget: цена через 60 с выше или нет).
+- OrderBookCsvExporter: `featureColumns()` задаёт колонки исходного кадра.
+  `exportToCsv()` формирует заголовок, `rowToCsvLine()` добавляет к признакам
+  инструмент и метку. `computeTarget()` находит первый кадр с временем
+  `timestamp >= время исходного кадра + 60 000 мс` и сравнивает середины стакана.
 
 ### Три разных файла, не путать
 1. dataset_test_N.csv - признаки на каждый кадр, для обучения CatBoost
@@ -345,7 +347,7 @@ AggressiveIcebergDetector -> MarketEventLog::record(event)
 - [ ] Оценка на уровне событий (изменение цены через 60 с после каждого sweep), а не по
       строкам датасета (строки внутри события сильно коррелируют)
 
-### Прочее
+### DatasetCollector — выгрузка CSV и разделение выборок
 - [x] Сохранять CSV каждого прогона в отдельной папке `dataset/run-XXXXXX/`.
       Правило `dataset_test_*.csv` в .gitignore охватывает и эти файлы.
 - [x] Устранить повторную выгрузку строк из пятиминутного окна (P1 №3,
@@ -353,11 +355,41 @@ AggressiveIcebergDetector -> MarketEventLog::record(event)
       Экспортёр возвращает число строк после успешного `QSaveFile::commit()`.
       Коллектор удаляет столько строк с начала очереди и увеличивает номер файла.
       Кадры, ожидающие target, остаются в очереди.
-- [ ] Продолжить с `tests/DatasetCollectorCsvTest.cpp` и регистрации цели
-      `DatasetCollectorCsvTest` в CMakeLists.txt. Проверить два соседних CSV,
-      повтор таймера без новых кадров и повтор после ошибки записи с тем же номером.
-      Проверить сохранность файлов двух запусков. Перед проверкой имени колонки
-      убрать пробел перед `target` в заголовке CSV.
+- [x] Выделить `MarketDataCore` для приложения и `DatasetCollectorCsvTest`,
+      зарегистрировать тест в CMake и настроить поиск DLL Qt для CTest в Windows.
+- [x] Проверить в [DatasetCollectorCsvTest](../tests/DatasetCollectorCsvTest.cpp)
+      соседние CSV без повторов, таймер без новых кадров, повтор после ошибки
+      записи с тем же номером и сохранность файлов двух запусков.
+- [x] Выгружать `timestamp`, `exchange`, `market_type` и `symbol`. Убрать пробел
+      перед `target`. Проверять заголовок и значения в каждой строке CSV.
+- [x] Проверять обе лучшие цены перед расчётом середины стакана. Пропускать
+      кадры с неположительными и неконечными ценами.
+- [x] Перенести создание каталога журнала в `MarketEventLog` и предупреждать
+      при ошибке создания каталога.
+- [x] Вернуть из `computeTarget()` фактическое время будущего кадра и процент
+      изменения `midPrice` в `std::optional<PriceTarget>` (коммит `153e060`).
+      Бинарный `target` равен 1 при росте и 0 при снижении или без движения.
+
+**На чём остановились — [ревью DatasetCollector, P1 №3](DatasetCollectorReview.md#3-csv-перезаписываются-а-train-и-test-получают-общие-строки).**
+На коммите `153e060` прошли 5 из 5 тестов CTest. В CSV пока записывается только
+бинарная метка. Время и процент уже есть в `PriceTarget`.
+
+- [ ] **Следующий шаг.** В [OrderBookCsvExporter.cpp](../src/core/marketdata/OrderBookCsvExporter.cpp)
+      передать в `rowToCsvLine()` весь `PriceTarget` через `*result`. Обновить
+      заголовок и порядок значений в конце строки CSV:
+      `exchange,market_type,symbol,target_timestamp,price_change_pct,target`.
+      Записать `result.timestamp` в миллисекундах и `result.priceChangedPct` со знаком.
+- [ ] В `checkCsv()` находить `exchange` по имени вместо `header.size() - 4`.
+      Проверить новые колонки и добавить сценарий с кадрами на 0-й, 59-й и 70-й
+      секундах. При `midPrice` 100 → 110 → 98 для первой строки ожидаем
+      `target_timestamp = kStartTimestampMs + 70'000`, `price_change_pct = -2`,
+      `target = 0`. Запустить `DatasetCollectorCsvTest`, затем весь CTest.
+- [ ] В [train_catboost.py](../ml/train_catboost.py) читать файлы из
+      `dataset/run-*/`, различать одноимённые CSV разных прогонов и делить
+      выборки по биржевому времени. Для обучения на движении цены оставлять
+      только строки с `target_timestamp < начало проверочного периода`.
+      Проверить, что обучающая и проверочная выборки не пересекаются по
+      идентификаторам строк и времени.
 
 ---
 Статусы взяты из src/README.md и из работы над тестами; README мог устареть,
